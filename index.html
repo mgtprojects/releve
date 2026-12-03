@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mermoz Relève</title>
+<style>
+/* Layout: professional-network structure. Fixed top nav, centred three-column body:
+   company + priorities (left), deck / pipeline / compare (centre), buyer profile (right).
+   Flat white cards on warm grey, system type, round avatars, pill buttons. The swipe card is the only loud element. */
+:root {
+  --bg: #F4F2EE;
+  --surface: #FFFFFF;
+  --hover: #F5F5F3;
+  --ink: #191919;
+  --ink-2: #5F5F5F;
+  --ink-3: #8C8C8C;
+  --line: #E8E5DF;
+  --line-2: #D9D5CD;
+  --brand: #1A47A8;
+  --brand-hover: #0F388C;
+  --brand-soft: #EBF1FB;
+  --like: #0A7B4F;
+  --like-soft: #E6F4ED;
+  --pass: #C4262E;
+  --pass-soft: #FCECEC;
+  --save: #A26100;
+  --save-soft: #FCF2E1;
+  --font: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --card: 0 0 0 1px rgba(0, 0, 0, .08);
+  --pop: 0 0 0 1px rgba(0, 0, 0, .08), 0 8px 28px rgba(0, 0, 0, .16);
+  --r: 8px;
+  --nav-h: 56px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 14px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 5px 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  border: 1px solid transparent; background: none; transition: background .12s, box-shadow .12s, color .12s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-outline { color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.btn-outline:hover { background: var(--brand-soft); box-shadow: inset 0 0 0 2px var(--brand); }
+.btn-quiet { color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-quiet:hover { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.btn-text { color: var(--ink-2); padding-inline: 8px; }
+.btn-text:hover { background: var(--hover); color: var(--ink); }
+.btn-block { width: 100%; }
+.icon-only { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 0; background: none; color: var(--ink-2); display: inline-grid; place-items: center; }
+.icon-only:hover { background: var(--hover); color: var(--ink); }
+
+/* ---------- Top nav ---------- */
+.nav { height: var(--nav-h); background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 30; }
+.nav-in {
+  max-width: 1360px; height: 100%; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 9px; margin-right: auto; text-decoration: none; color: inherit; }
+.logo-mark { width: 34px; height: 34px; border-radius: 6px; background: var(--brand); display: grid; place-items: center; flex: none; }
+.logo-text { display: grid; line-height: 1.05; }
+.logo-text b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.logo-text small { font-size: 11px; color: var(--ink-3); }
+.nav-items { display: flex; height: 100%; }
+.nav-item {
+  position: relative; border: 0; background: none; min-width: 84px; padding: 0 10px; height: 100%;
+  display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--ink-2); font-size: 12px;
+}
+.nav-item:hover { color: var(--ink); }
+.nav-item[aria-selected="true"] { color: var(--ink); }
+.nav-item[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--ink); }
+.nav-icon { position: relative; display: grid; place-items: center; }
+.nav-badge { position: absolute; top: -5px; right: -9px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--pass); color: #fff; font-size: 11px; font-weight: 600; line-height: 17px; text-align: center; }
+.nav-item.only-mobile { display: none; }
+.nav-sep { width: 1px; height: 32px; background: var(--line); }
+.nav-reset { font-size: 13px; }
+
+/* ---------- Layout ---------- */
+.layout {
+  max-width: 1360px; margin: 0 auto; height: calc(100dvh - var(--nav-h));
+  display: grid; grid-template-columns: 290px minmax(0, 1fr) 400px; gap: 24px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.col-left, .col-right, .col-main { min-height: 0; overflow-y: auto; padding-block: 24px; scrollbar-width: thin; scrollbar-color: #D2CEC6 transparent; }
+.col-left, .col-right { display: flex; flex-direction: column; gap: 8px; }
+.col-main { min-width: 0; }
+
+.card { background: var(--surface); border-radius: var(--r); box-shadow: var(--card); overflow: hidden; flex: none; }
+.card-pad { padding: 16px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 0; }
+.card-head h2, .card-head h3 { font-size: 16px; }
+.card-sub { padding: 2px 16px 0; font-size: 12px; color: var(--ink-3); }
+.divider { height: 1px; background: var(--line); margin: 0; border: 0; }
+
+/* ---------- Avatars ---------- */
+.av { position: relative; overflow: hidden; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 600; letter-spacing: .01em; }
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.logo-tile { flex: none; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; border-radius: 6px; }
+
+/* ---------- Left column: company ---------- */
+.company-banner { height: 58px; background: #DCE3EE; position: relative; }
+.company-banner::after {
+  content: ""; position: absolute; inset: 0; opacity: .55;
+  background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(26, 71, 168, .08) 22px 23px);
+}
+.company-id { padding: 0 16px 14px; }
+.company-id .logo-tile { width: 64px; height: 64px; font-size: 22px; margin-top: -32px; position: relative; z-index: 1; border: 3px solid var(--surface); box-sizing: content-box; }
+.company-id h2 { font-size: 18px; line-height: 1.25; margin-top: 10px; }
+.company-id .sector { font-size: 14px; color: var(--ink); margin-top: 2px; }
+.company-id .loc { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.company-id .desc { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.stat-rows { padding: 8px 0; }
+.stat-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 16px; font-size: 12px; color: var(--ink-2); }
+.stat-row b { color: var(--brand); font-weight: 600; }
+.company-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 10px 16px; font-size: 12px; color: var(--ink-2); }
+.company-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.company-foot svg.ok { color: var(--like); }
+
+.prio-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.prio-list li { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-top: 1px solid var(--line); min-height: 42px; }
+.prio-t { flex: 1; min-width: 0; font-size: 14px; }
+.lvl-tag { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.lvl-tag.essential { color: var(--brand); }
+.lvl-tag.important { color: var(--ink-2); font-weight: 500; }
+.lvl-tag.preferred { color: var(--ink-3); font-weight: 400; }
+.lvl-select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.prio-add { display: flex; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+.prio-add input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink); }
+.prio-add input:focus { outline: none; box-shadow: 0 0 0 1px var(--brand); border-color: var(--brand); }
+.prio-note { padding: 0 16px 14px; font-size: 12px; color: var(--ink-3); }
+.prio-empty { color: var(--ink-3); font-size: 13px; }
+
+.person-list { list-style: none; margin: 8px 0 0; padding: 0 0 6px; }
+.person-row { display: flex; align-items: center; gap: 10px; padding: 8px 16px; width: 100%; border: 0; background: none; text-align: left; }
+.person-row:hover { background: var(--hover); }
+.person-row .nm { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.person-row .st { font-size: 12px; color: var(--ink-2); }
+.person-row > div:not(.av) { min-width: 0; flex: 1; }
+.person-row .chev { color: var(--ink-3); }
+.empty-note { padding: 8px 16px 16px; font-size: 13px; color: var(--ink-3); }
+.disclaimer { font-size: 11px; color: var(--ink-3); text-align: center; padding: 0 8px; margin: 0; max-width: 46ch; }
+.col-left .disclaimer { text-align: left; }
+.left-foot { padding: 6px 8px; font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- Discover ---------- */
+.discover { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.deck-meta { width: var(--w); max-width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+.deck-meta b { color: var(--ink); font-weight: 600; }
+.deck {
+  --h: min(600px, calc(100dvh - var(--nav-h) - 210px));
+  position: relative; height: var(--h); width: calc(var(--h) * 0.68); max-width: 100%;
+}
+.discover { --w: calc(min(600px, calc(100dvh - var(--nav-h) - 210px)) * 0.68); }
+.card-s {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 14px 36px -10px rgba(0, 0, 0, .3); background: #1d2433;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  transform-origin: 50% 90%; transition: transform .35s cubic-bezier(.2,.8,.25,1); will-change: transform;
+}
+.card-s.top { cursor: grab; }
+.card-s.top.dragging { cursor: grabbing; transition: none; }
+.card-s:not(.top) .card-ui { visibility: hidden; }
+.bars { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 5; }
+.bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.32); }
+.bars i.on { background: #fff; }
+.slide { position: absolute; inset: 0; display: none; }
+.slide.on { display: block; }
+.portrait { position: absolute; inset: 0; overflow: hidden; }
+.portrait .initials { position: absolute; right: -4%; top: 10%; font-weight: 700; font-size: calc(var(--h) * 0.46); line-height: .8; letter-spacing: -0.05em; color: rgba(255,255,255,.12); }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: auto 0 0 0; height: 62%; background: linear-gradient(to top, rgba(10,12,18,.92) 10%, rgba(10,12,18,.5) 55%, rgba(10,12,18,0)); }
+.card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 20px 36px; color: #fff; display: grid; gap: 8px; }
+.card-name { font-weight: 700; font-size: 28px; line-height: 1.1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.card-name .age { font-weight: 400; font-size: 22px; opacity: .9; }
+.card-place { font-size: 13px; opacity: .82; display: flex; align-items: center; gap: 5px; }
+.card-headline { font-size: 15px; line-height: 1.35; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); white-space: nowrap; }
+.chip.check { background: rgba(10,123,79,.35); border-color: rgba(110,220,170,.4); }
+.fit-badge {
+  position: absolute; top: 24px; left: 12px; z-index: 6; border: 0;
+  display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  background: rgba(10,12,18,.5); backdrop-filter: blur(8px); color: #fff; text-align: left;
+}
+.fit-badge:hover { background: rgba(10,12,18,.7); }
+.fit-badge .lbl { font-size: 11px; line-height: 1.2; opacity: .9; }
+.fit-badge .lbl b { display: block; font-size: 13px; font-weight: 600; }
+.type-chip { position: absolute; top: 28px; right: 12px; z-index: 4; font-size: 12px; font-weight: 600; color: #fff; padding: 4px 10px; border-radius: 999px; background: rgba(10,12,18,.5); backdrop-filter: blur(8px); }
+.inner { position: absolute; inset: 0; padding: 80px 22px 28px; color: #fff; display: flex; flex-direction: column; gap: 16px; }
+.inner-k { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); }
+.inner-title { font-weight: 700; font-size: 22px; line-height: 1.2; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.12); border-radius: 12px; overflow: hidden; }
+.stat { background: rgba(10,12,18,.5); padding: 12px 12px 10px; display: grid; gap: 1px; }
+.stat .v { font-weight: 700; font-size: 22px; line-height: 1.15; }
+.stat .k { font-size: 12px; opacity: .72; }
+.inner-row { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; }
+.inner-row svg { flex: none; margin-top: 1px; opacity: .85; }
+.quote { font-weight: 600; font-size: 19px; line-height: 1.35; }
+.quote::before { content: "\201C"; }
+.quote::after { content: "\201D"; }
+.kv { display: grid; gap: 10px; margin-top: auto; }
+.kv div { display: grid; gap: 1px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; }
+.kv span { font-size: 12px; opacity: .62; }
+.values-big { display: flex; flex-wrap: wrap; gap: 8px; }
+.values-big span { font-weight: 600; font-size: 16px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.stamp { position: absolute; top: 70px; z-index: 6; pointer-events: none; font-weight: 800; font-size: 28px; letter-spacing: .04em; line-height: 1; padding: 6px 14px; border: 4px solid; border-radius: 10px; opacity: 0; text-transform: uppercase; }
+.stamp.like { left: 20px; color: #46DDA3; border-color: #46DDA3; transform: rotate(-14deg); }
+.stamp.pass { right: 20px; color: #FF6B70; border-color: #FF6B70; transform: rotate(14deg); }
+.stamp.save { left: 50%; top: auto; bottom: 150px; color: #FFC24D; border-color: #FFC24D; transform: translateX(-50%) rotate(-6deg); }
+.tap-hint { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(255,255,255,.5); z-index: 3; pointer-events: none; }
+.card-more { position: absolute; right: 16px; bottom: 26px; z-index: 6; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: var(--ink); display: none; place-items: center; }
+
+.controls { display: flex; align-items: flex-start; gap: 18px; }
+.ctl-wrap { display: grid; justify-items: center; gap: 6px; }
+.ctl-wrap > span { font-size: 12px; color: var(--ink-2); }
+.ctl { border: 0; border-radius: 50%; background: var(--surface); display: grid; place-items: center; box-shadow: var(--card), 0 2px 8px rgba(0,0,0,.08); transition: transform .15s ease; }
+.ctl:hover { transform: scale(1.07); }
+.ctl:active { transform: scale(.94); }
+.ctl:disabled { opacity: .4; cursor: default; transform: none; }
+.ctl.sm { width: 46px; height: 46px; }
+.ctl.lg { width: 62px; height: 62px; }
+.ctl.pass { color: var(--pass); }
+.ctl.like { color: var(--like); }
+.ctl.save { color: var(--save); }
+.ctl.undo { color: var(--ink-3); }
+.keys { font-size: 12px; color: var(--ink-3); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.keys kbd { font-family: inherit; font-size: 11px; background: var(--surface); box-shadow: var(--card); border-radius: 4px; padding: 0 5px; margin-right: 4px; color: var(--ink-2); }
+.deck-empty { position: absolute; inset: 0; border-radius: 16px; background: var(--surface); box-shadow: var(--card); display: grid; place-items: center; text-align: center; padding: 28px; }
+.deck-empty > div { display: grid; gap: 12px; justify-items: center; max-width: 280px; }
+.deck-empty h3 { font-size: 20px; }
+
+/* ---------- Pipeline ---------- */
+.page-head { padding: 18px 20px 14px; display: grid; gap: 4px; }
+.page-head h1 { font-size: 20px; }
+.page-head p { color: var(--ink-2); font-size: 14px; max-width: 70ch; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 20px 14px; }
+.filter { border: 0; border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); background: var(--surface); display: inline-flex; gap: 6px; align-items: center; }
+.filter:hover { box-shadow: inset 0 0 0 1px var(--ink-2); color: var(--ink); background: var(--hover); }
+.filter[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: none; }
+.filter .c { font-weight: 400; opacity: .8; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.prow { display: flex; gap: 14px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); cursor: pointer; }
+.prow:hover { background: #FAFAF8; }
+.prow.sel { background: var(--brand-soft); }
+.prow-main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.prow .nm { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.prow .hl { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .mt { font-size: 12px; color: var(--ink-3); }
+.prow .status { font-size: 13px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.prow-side { display: grid; justify-items: end; gap: 8px; flex: none; }
+.stage-tag { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.stage-tag b { color: var(--ink); font-weight: 600; }
+.rows-empty { padding: 28px 20px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-3); font-size: 14px; }
+
+/* ---------- Compare ---------- */
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 14px; }
+.cmp th, .cmp td { padding: 11px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; width: 220px; min-width: 200px; font-weight: 400; }
+.cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
+.cmp th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 180px; min-width: 160px; font-size: 13px; color: var(--ink-2); }
+.cmp thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); vertical-align: middle; }
+.cmp thead th:first-child { left: 0; z-index: 3; font-size: 13px; color: var(--ink-3); }
+.cmp .sec th { white-space: nowrap; overflow: visible; font-size: 15px; font-weight: 600; color: var(--ink); padding-top: 20px; padding-bottom: 8px; }
+.cmp .sec td { padding-top: 20px; padding-bottom: 8px; }
+.cmp-buyer { display: flex; gap: 10px; align-items: center; background: none; border: 0; padding: 0; text-align: left; }
+.cmp-buyer b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.cmp-buyer small { font-size: 12px; color: var(--ink-3); }
+.cmp-buyer:hover b { color: var(--brand); text-decoration: underline; }
+.score { display: grid; gap: 5px; }
+.score .n { font-weight: 600; }
+.score .n em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--like); margin-left: 6px; }
+.thin { height: 4px; border-radius: 4px; background: #EDEBE6; overflow: hidden; max-width: 160px; }
+.thin i { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+.raise { font-weight: 600; }
+
+/* ---------- Right column: profile ---------- */
+.pf-banner { height: 72px; }
+.pf-id { padding: 0 16px 16px; }
+.pf-id .av { margin-top: -48px; border: 4px solid var(--surface); box-sizing: content-box; }
+.pf-id h2 { font-size: 20px; line-height: 1.25; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.pf-id h2 svg { color: var(--ink-2); flex: none; }
+.pf-id .hl { font-size: 14px; margin-top: 2px; }
+.pf-id .mt { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.verif { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 12px; color: var(--like); font-weight: 600; }
+.verif span { display: inline-flex; gap: 4px; align-items: center; }
+.pf-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.close-row { display: none; }
+
+.fit-sum { display: flex; gap: 16px; align-items: center; padding: 12px 16px 4px; }
+.fit-num { font-size: 32px; font-weight: 700; line-height: 1; }
+.fit-num small { font-size: 16px; font-weight: 600; }
+.fit-sum p { font-size: 13px; color: var(--ink-2); }
+.fit-rows { padding: 8px 16px 14px; display: grid; gap: 10px; }
+.fit-row { display: grid; gap: 4px; }
+.fit-row .r { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+.fit-row .r b { color: var(--ink); font-weight: 600; }
+.track { height: 6px; border-radius: 6px; background: #EDEBE6; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 6px; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--brand); font-weight: 600; font-size: 14px; }
+.link-btn:hover { text-decoration: underline; }
+.callout { display: flex; gap: 10px; padding: 14px 16px; font-size: 14px; }
+.callout svg { flex: none; margin-top: 1px; }
+.callout b { display: block; font-weight: 600; }
+.callout p { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.callout.amber svg { color: var(--save); }
+.callout.red svg { color: var(--pass); }
+
+.hi-list, .exp-list, .qa-list { list-style: none; margin: 0; padding: 4px 16px 14px; }
+.hi-list li { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: 14px; }
+.hi-list li svg { flex: none; color: var(--ink-2); margin-top: 1px; }
+.exp-list li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.exp-list li:first-child { border-top: 0; }
+.org-tile { width: 44px; height: 44px; border-radius: 4px; background: #EEECE7; color: var(--ink-3); display: grid; place-items: center; flex: none; }
+.exp-list .role { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.exp-list .org { font-size: 13px; }
+.exp-list .yr { font-size: 12px; color: var(--ink-3); }
+.sub-head { padding: 12px 16px 0; font-size: 14px; font-weight: 600; }
+.qa-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.qa-list li:first-child { border-top: 0; }
+.qa-list .q { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.qa-list .a { font-size: 14px; margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 4px; }
+.pills span { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); }
+.pf-foot { font-size: 12px; color: var(--ink-3); padding: 4px 8px 8px; }
+
+/* thread */
+.stage-line { padding: 10px 16px 0; display: grid; gap: 6px; }
+.stage-line .t { font-size: 13px; color: var(--ink-2); }
+.stage-line .t b { color: var(--ink); }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.seg i { height: 4px; border-radius: 4px; background: #EDEBE6; }
+.seg i.on { background: var(--brand); }
+.thread-body { padding: 12px 16px 16px; display: grid; gap: 12px; }
+.shared { border: 1px solid var(--line); border-radius: var(--r); }
+.shared-h { padding: 10px 12px 0; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.shared .qa-list { padding: 0 12px 4px; }
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg .body { flex: 1; min-width: 0; }
+.msg .who { font-size: 13px; font-weight: 600; }
+.msg .who span { font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 4px; }
+.msg .txt { font-size: 14px; margin-top: 1px; }
+.waiting { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.waiting i { width: 7px; height: 7px; border-radius: 50%; background: var(--save); animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.ask-inline { display: grid; gap: 8px; }
+.ask-inline label { font-size: 14px; font-weight: 600; }
+.ask-inline label small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; }
+.ask-inline textarea, .field input, .field textarea { font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; resize: vertical; }
+.ask-inline textarea:focus, .field input:focus, .field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+.suggest button { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: var(--surface); color: var(--ink-2); text-align: left; }
+.suggest button:hover { box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); }
+.meeting { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); }
+.cal { width: 44px; border-radius: 6px; overflow: hidden; text-align: center; box-shadow: var(--card); flex: none; }
+.cal span { display: block; background: var(--pass); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 1px 0; }
+.cal b { display: block; font-size: 18px; padding: 1px 0 2px; }
+.meeting .t { font-weight: 600; font-size: 14px; }
+.meeting .s { font-size: 12px; color: var(--ink-2); }
+.legal { font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; align-items: flex-start; }
+.legal svg { flex: none; color: var(--like); }
+.checklist { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--r); }
+.checklist li { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 9px 12px; border-top: 1px solid var(--line); }
+.checklist li:first-child { border-top: 0; }
+.checklist li i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2); flex: none; display: grid; place-items: center; }
+.checklist li.done i { background: var(--like); border-color: var(--like); color: #fff; }
+.checklist li.now i { border-color: var(--brand); }
+.checklist li.now span { font-weight: 600; }
+.checklist li span { flex: 1; }
+.checklist li em { font-style: normal; font-size: 12px; color: var(--ink-3); }
+
+/* ---------- Modals ---------- */
+.modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; animation: fadeIn .18s ease; }
+@keyframes fadeIn { from { opacity: 0; } }
+.modal { width: min(560px, 100%); background: var(--surface); border-radius: 10px; box-shadow: var(--pop); display: flex; flex-direction: column; max-height: calc(100dvh - 48px); }
+.modal-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 14px 24px; border-bottom: 1px solid var(--line); }
+.modal-h h2 { font-size: 20px; }
+.modal-b { padding: 16px 24px; overflow-y: auto; display: grid; gap: 14px; }
+.modal-f { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--line); }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field span { font-size: 13px; color: var(--ink-2); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.fx-top { display: flex; gap: 16px; align-items: center; }
+.fx-top .fit-num { font-size: 40px; }
+.fx-top p { font-size: 14px; color: var(--ink-2); }
+.fx-h { font-size: 15px; font-weight: 600; }
+.fx-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fx-table td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.fx-table td:not(:first-child) { text-align: right; white-space: nowrap; padding-left: 12px; }
+.fx-table td.w { color: var(--ink-3); font-size: 13px; }
+.fx-table tr.total td { border-bottom: 0; font-weight: 600; }
+.fx-pri { list-style: none; margin: 0; padding: 0; }
+.fx-pri li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fx-pri li:last-child { border-bottom: 0; }
+.fx-pri .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-top: 1px; }
+.fx-pri .ic.meets { background: var(--like-soft); color: var(--like); }
+.fx-pri .ic.partial { background: var(--save-soft); color: var(--save); }
+.fx-pri .ic.conflict { background: var(--pass-soft); color: var(--pass); }
+.fx-pri .ic.open { background: #EEECE7; color: var(--ink-3); }
+.fx-pri .tx { flex: 1; min-width: 0; }
+.fx-pri .tx b { font-weight: 600; font-size: 14px; }
+.fx-pri .tx b small { font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
+.fx-pri .tx p { font-size: 13px; color: var(--ink-2); }
+.fx-pri .pts { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.fx-result { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-radius: var(--r); background: var(--brand-soft); font-size: 14px; }
+.fx-result b { font-size: 18px; }
+
+/* match overlay */
+.overlay { position: fixed; inset: 0; z-index: 60; background: radial-gradient(90% 80% at 50% 30%, rgba(26,71,168,.97), rgba(10,18,40,.98)); display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); color: #fff; overflow-y: auto; animation: fadeIn .3s ease; }
+.match-box { width: min(500px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
+.match-title { font-weight: 700; font-size: clamp(36px, 7vw, 52px); line-height: 1; letter-spacing: -0.02em; }
+.match-sub { font-size: 15px; opacity: .88; max-width: 42ch; }
+.pair { display: flex; align-items: center; }
+.pair > * { border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.pair > *:first-child { transform: rotate(-6deg); z-index: 1; }
+.pair > *:last-child { transform: rotate(6deg); margin-left: -16px; }
+.pair .logo-tile { width: 104px; height: 104px; border-radius: 18px; font-size: 34px; background: #fff; color: var(--brand); }
+.pair .av { width: 104px; height: 104px; font-size: 36px; }
+.tip { width: 100%; display: flex; gap: 12px; text-align: left; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+.tip svg { flex: none; margin-top: 1px; }
+.tip b { display: block; font-size: 15px; margin-bottom: 2px; }
+.match-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.match-actions .btn-primary { background: #fff; color: var(--brand); min-height: 44px; padding-inline: 22px; font-size: 15px; }
+.match-actions .btn-primary:hover { background: #EEF3FF; }
+.match-actions .btn-text { color: #fff; opacity: .85; min-height: 44px; font-size: 15px; }
+.match-actions .btn-text:hover { background: rgba(255,255,255,.1); color: #fff; opacity: 1; }
+
+.toast { position: fixed; left: 24px; bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 70; background: var(--surface); color: var(--ink); box-shadow: var(--pop); border-radius: var(--r); padding: 12px 16px; font-size: 14px; display: flex; gap: 10px; align-items: center; max-width: min(420px, calc(100% - 32px)); opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast svg { color: var(--like); flex: none; }
+.toast.show { opacity: 1; transform: none; }
+.scrim { display: none; }
+
+
+/* ---------- Conversation ---------- */
+.convo { display: flex; flex-direction: column; height: 100%; min-height: 480px; }
+.convo-h { display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 8px; border-bottom: 1px solid var(--line); }
+.convo-who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; border: 0; background: none; padding: 4px 6px; border-radius: 8px; text-align: left; }
+.convo-who:hover { background: var(--hover); }
+.convo-who span { min-width: 0; display: grid; }
+.convo-who b { font-size: 16px; font-weight: 600; }
+.convo-who small { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-actions { flex: none; }
+.convo-stage { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 20px; font-size: 12px; color: var(--ink-2); background: #FAFAF8; border-bottom: 1px solid var(--line); }
+.convo-stage b { color: var(--ink); }
+.convo-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 18px; }
+.day-sep { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.day-sep::before, .day-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.shared-card { border: 1px solid var(--line); border-radius: var(--r); background: #FAFAF8; }
+.shared-top { display: flex; gap: 8px; align-items: center; padding: 10px 14px; font-size: 13px; cursor: pointer; list-style: none; }
+.shared-top::-webkit-details-marker { display: none; }
+.shared-top b { flex: 1; }
+.shared-top .tog { color: var(--ink-3); display: grid; transition: transform .15s; }
+.shared-card[open] .shared-top { padding-bottom: 2px; }
+.shared-card[open] .tog { transform: rotate(90deg); }
+.shared-top svg { color: var(--like); }
+.shared-card .qa-list { padding: 0 14px 6px; }
+.cmsg { display: flex; gap: 12px; align-items: flex-start; }
+.cmsg-b { flex: 1; min-width: 0; }
+.cmsg .who { font-size: 14px; font-weight: 600; }
+.cmsg .who span { font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.cmsg p { font-size: 14px; margin-top: 2px; max-width: 62ch; }
+.relay { font-size: 11px; color: var(--like); display: inline-flex; gap: 4px; align-items: center; margin-top: 4px; }
+.sys-msg { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink-2); padding: 10px 12px; border-radius: var(--r); background: var(--brand-soft); }
+.sys-msg svg { flex: none; color: var(--brand); margin-top: 2px; }
+.sys-msg span { flex: 1; }
+.sys-msg time { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.dots { display: inline-flex; gap: 4px; padding: 10px 12px; border-radius: 14px; background: #F0EFEB; margin-top: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); animation: blink 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+.convo-empty { font-size: 14px; color: var(--ink-2); text-align: center; max-width: 46ch; margin: 8px auto; }
+.composer { border-top: 1px solid var(--line); padding: 12px 16px 14px; display: grid; gap: 10px; }
+.composer textarea { font: inherit; font-size: 14px; padding: 10px 12px; border: 0; border-radius: 6px; background: #F4F3F0; color: var(--ink); width: 100%; resize: none; min-height: 64px; }
+.composer textarea:focus { outline: none; box-shadow: 0 0 0 1px var(--brand); background: var(--surface); }
+.composer-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.composer-f .btn { margin-left: auto; }
+.composer-f .faint { font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+.prow.unread .nm::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pass); margin-left: 8px; vertical-align: middle; }
+.prow.unread .status { color: var(--ink); font-weight: 600; }
+.toast .av { flex: none; }
+@media (max-width: 860px) {
+  .convo { min-height: 0; }
+  .convo-h { padding-right: 10px; }
+  .convo-actions .btn { padding-inline: 12px; font-size: 13px; }
+  .convo-stage, .convo-body { padding-left: 14px; padding-right: 14px; }
+  .composer { padding: 10px 12px 12px; }
+  .composer-f .faint { display: none; }
+  .convo-who small { display: none; }
+}
+@media (max-width: 480px) {
+  .convo-actions .lbl { display: none; }
+  .convo-actions .btn { width: 40px; height: 40px; padding: 0; }
+  .convo-who b { font-size: 15px; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1220px) {
+  .layout { grid-template-columns: 270px minmax(0, 1fr); }
+  .col-right { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 50; background: var(--bg); padding: 0 12px 24px; transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.8,.25,1); }
+  .col-right.open { transform: none; box-shadow: -16px 0 48px rgba(0,0,0,.2); }
+  .close-row { display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 3; padding: 10px 0 6px; background: var(--bg); }
+  .close-row button { background: var(--surface); box-shadow: var(--card); }
+  .card-more { display: grid; }
+  .inner { padding-bottom: 70px; }
+  .scrim.show { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 45; }
+}
+@media (max-width: 860px) {
+  :root { --nav-h: 52px; }
+  .layout { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - var(--nav-h) - 58px - env(safe-area-inset-bottom, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .col-main { padding-block: 12px; }
+  .col-left { position: fixed; top: 0; left: 0; bottom: 0; width: min(340px, 90%); z-index: 50; background: var(--bg); padding: 12px; transform: translateX(-100%); transition: transform .28s cubic-bezier(.2,.8,.25,1); }
+  .col-left.open { transform: none; box-shadow: 16px 0 48px rgba(0,0,0,.2); }
+  .nav-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .nav-items { position: fixed; left: 0; right: 0; bottom: 0; height: calc(58px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; z-index: 40; }
+  .nav-item { flex: 1; min-width: 0; }
+  .nav-item[aria-selected="true"]::after { top: 0; bottom: auto; }
+  .nav-item.only-mobile { display: grid; }
+  .nav-sep { display: none; }
+  .keys, .deck-meta { display: none; }
+  .deck { --h: min(560px, calc(100dvh - var(--nav-h) - 58px - 130px)); width: min(calc(var(--h) * 0.68), 100%); }
+  .discover { gap: 16px; }
+  .toast { left: 16px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .prow { padding: 12px 14px; align-items: flex-start; }
+  .prow-side { display: none; }
+  .page-head, .filters { padding-left: 14px; padding-right: 14px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filter { flex: none; }
+}
+@media (max-width: 480px) {
+  .card-name { font-size: 25px; }
+  .controls { gap: 14px; }
+  .ctl-wrap > span { display: none; }
+  .logo-text small { display: none; }
+  .field-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1v14.2l-6-3.9-6 3.9V5.5a1 1 0 0 1 1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.6a3 3 0 0 1 0 5.8M18 14.3c1.7.6 2.7 2.2 3 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 13l4-4 3 1 3-3 6 6-5 5H9l-5-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="16" rx="2.5" fill="currentColor"/><path d="M3.5 7v11.5A2.5 2.5 0 0 0 6 21h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pipeline" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="10" width="13" height="4" rx="1.5" fill="currentColor"/><rect x="3" y="16" width="8" height="4" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="9.5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="16" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21M2.5 21h19M7.5 8h4M7.5 12h4M7.5 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9L12 4.5 21.5 9 12 13.5 2.5 9zM6.5 11v5c1.5 1.6 3.4 2.5 5.5 2.5s4-.9 5.5-2.5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A6.5 6.5 0 1 0 17.5 17.5M4 10.5h9M4 13.5h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16l4-5 3 3 5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4l8.5 5.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="20" cy="16" r="8" fill="none" stroke="#9DB6F2" stroke-width="2.6"/></svg></span>
+      <span class="logo-text"><b>relève</b><small>by Mermoz</small></span>
+    </div>
+    <nav class="nav-items" role="tablist" aria-label="Sections">
+      <button class="nav-item" role="tab" data-tab="discover" aria-selected="true"><span class="nav-icon"><svg width="24" height="24"><use href="#i-cards"/></svg></span>Discover</button>
+      <button class="nav-item" role="tab" data-tab="matches" aria-selected="false"><span class="nav-icon"><svg width="24" height="24"><use href="#i-pipeline"/></svg><span class="nav-badge" id="matchBadge">0</span></span>Pipeline</button>
+      <button class="nav-item" role="tab" data-tab="compare" aria-selected="false"><span class="nav-icon"><svg width="24" height="24"><use href="#i-columns"/></svg></span>Compare</button>
+      <button class="nav-item only-mobile" id="menuBtn"><span class="nav-icon"><svg width="24" height="24"><use href="#i-building"/></svg></span>Company</button>
+    </nav>
+    <span class="nav-sep"></span>
+    <button class="btn btn-text nav-reset" id="resetBtn">Reset demo</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="col-left" id="side" aria-label="Your company">
+    <section class="card" id="company"></section>
+    <section class="card" id="prioCard"></section>
+    <section class="card" id="convCard"></section>
+    <div class="left-foot"><span>8 buyers applied this month</span></div>
+    <p class="disclaimer">Concept prototype for a university business case competition. Not affiliated with or endorsed by Mermoz. All buyers and companies shown are fictional.</p>
+  </aside>
+
+  <main class="col-main" id="view"></main>
+
+  <aside class="col-right" id="panel" aria-label="Buyer profile"></aside>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* ============================================================
+   DATA
+   All buyers are fictional. Set `photo: "photos/lucie.jpg"` on any
+   buyer to replace the monogram portrait with a real image.
+   ============================================================ */
+const DEFAULT_SELLER = {
+  name: "Ateliers Vercors",
+  sector: "Precision machining & sheet metal",
+  city: "Grenoble, Isère",
+  staff: "46",
+  founded: "1987",
+  revenue: "€7.8M",
+  desc: "Family-run machining shop serving aerospace, energy and medical clients. Four apprentices trained every year.",
+  priorities: [
+    { t: "Keep all 46 jobs", level: "essential", key: "jobs" },
+    { t: "Stay in Isère", level: "essential", key: "region" },
+    { t: "12–18 month handover", level: "important", key: "handover" },
+    { t: "Keep the Vercors name", level: "important", key: "name" },
+    { t: "Apprenticeships continue", level: "preferred", key: "apprentices" }
+  ]
+};
+const LEVELS = ["essential", "important", "preferred"];
+const LEVEL_LABEL = { essential: "Essential", important: "Important", preferred: "Preferred" };
+const clone = o => JSON.parse(JSON.stringify(o));
+function loadSeller() {
+  try { const s = JSON.parse(localStorage.getItem("releve-seller-v2")); if (s && s.name && Array.isArray(s.priorities)) return s; } catch (e) {}
+  return clone(DEFAULT_SELLER);
+}
+function saveSeller() { try { localStorage.setItem("releve-seller-v2", JSON.stringify(SELLER)); } catch (e) {} }
+let SELLER = loadSeller();
+const sellerInitials = () => SELLER.name.split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "?";
+
+const STAGES = [
+  { key: "screening", name: "Screening", desc: "Review buyer profiles" },
+  { key: "exchange",  name: "Exchange",  desc: "Extended answers and your questions" },
+  { key: "meeting",   name: "Meeting",   desc: "Introductions mediated by Mermoz" },
+  { key: "agreement", name: "Agreement", desc: "Formal commitment" }
+];
+
+const BUYERS = [
+  {
+    id: "lucie", name: "Lucie Marchand", first: "Lucie", initials: "LM", age: "46", city: "Lyon", hue: 214, photo: null,
+    type: "Individual buyer", typeLong: "Individual buyer · Management buy-in",
+    headline: "Former COO of a €220M industrial components group",
+    fit: { overall: 92, capability: 94, vision: 90, values: 93 },
+    verified: ["Identity", "Financing pre-assessed", "References"],
+    cap: { years: "22", team: "380", pnl: "€85M", equity: "€1.2M", financing: "€4–6M", deals: "Led 2 acquisitions and 1 plant turnaround" },
+    exp: [
+      { y: "2017–2025", r: "Chief Operating Officer", o: "Industrial components group · €220M · 4 plants" },
+      { y: "2010–2017", r: "Plant Director", o: "Automotive supplier · Annecy · 240 staff" },
+      { y: "2003–2010", r: "Production Engineer → Ops Manager", o: "Precision parts manufacturer · Lyon" }
+    ],
+    edu: "INSA Lyon, mechanical engineering",
+    vision: {
+      culture: "I’d spend my first three months on the shop floor, on every shift. The culture is what your people already do well. My job is to protect it, not redesign it.",
+      employees: "No redundancies in the first 24 months, and I’m happy to put that in writing in the sale agreement.",
+      first: "Listen and learn. Then digitise quoting and scheduling, which is where most firms your size lose margin.",
+      five: "Grow aerospace from 20% to 35% of revenue without leaving the Grenoble site.",
+      change: "Formalise the apprenticeship programme and add a second shift only if orders justify it.",
+      timing: "Ready to sign within 12 months",
+      handover: "Would like you to stay 12–18 months as chair or adviser"
+    },
+    values: {
+      top: ["Loyalty", "Craftsmanship", "Transparency"],
+      why: "I’ve run plants for other people for twenty years. I want to build something I’m personally accountable for.",
+      never: "The name on the building and the people who made it.",
+      outside: "Ski-touring in Belledonne. I volunteer as a mentor at a technical high school."
+    },
+    watch: { tone: "amber", t: "First time as an owner", d: "Strong operator, but she hasn’t run a company as its owner before. Worth asking how she’d handle her first difficult year." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2020 we lost 30% of volume in six weeks. We froze hiring and capex but kept every apprentice and every training budget. We were back to full staffing by mid-2021." },
+      { q: "How would you introduce yourself to the team on day one?", a: "With you next to me. I’d ask you to introduce me, then I’d spend the day on the floor with each shift lead rather than give a speech." },
+      { q: "What would make you walk away from the deal?", a: "If the seller didn’t want to stay involved at all. Your relationships with clients are half the value of the company." }
+    ]
+  },
+  {
+    id: "karim", name: "Karim Benali", first: "Karim", initials: "KB", age: "52", city: "Valence", hue: 168, photo: null,
+    type: "Management team", typeLong: "Management team · 3 partners",
+    headline: "Industrial director at an aerospace Tier-2 supplier, buying with two partners",
+    fit: { overall: 88, capability: 91, vision: 85, values: 88 },
+    verified: ["Identity", "Financing pre-assessed", "References"],
+    cap: { years: "27", team: "220", pnl: "€48M", equity: "€900K", financing: "€3–5M", deals: "Integrated 1 acquired machining shop" },
+    exp: [
+      { y: "2014–now", r: "Industrial Director", o: "Aerospace Tier-2 supplier · Drôme · 220 staff" },
+      { y: "2006–2014", r: "Workshop Manager", o: "Precision machining SME · Valence" },
+      { y: "1998–2006", r: "CNC Programmer", o: "Started as an apprentice machinist" }
+    ],
+    edu: "BTS mechanical production, executive programme at EM Lyon",
+    vision: {
+      culture: "A machining shop runs on pride in the work. I’d keep the team leads in place and give them more say in scheduling.",
+      employees: "Every job stays. My two partners cover sales and finance, so nobody in the office is duplicated.",
+      first: "Bring in aerospace certifications (EN 9100) so the shop can bid for the work I know is out there.",
+      five: "Double aerospace revenue and hire 10–15 people locally.",
+      change: "Invest in one 5-axis machine in year one. Everything else waits until I understand the place.",
+      timing: "Ready to sign in 12–24 months",
+      handover: "Would like you to stay 12 months, ideally one day a week after that"
+    },
+    values: {
+      top: ["Rigour", "Respect", "Patience"],
+      why: "I started as an apprentice. Owning a shop like yours is the job I’ve been training for my whole life.",
+      never: "The apprenticeship places. That’s how I got my start.",
+      outside: "Coaches his son’s rugby team. Restores old motorbikes."
+    },
+    watch: { tone: "amber", t: "Three partners to align", d: "Decision-making is shared with two partners. Ask how disagreements between them are settled." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "We lost a major client in 2019. We moved people to other lines instead of letting them go and used the quiet months for training." },
+      { q: "How would you introduce yourself to the team on day one?", a: "I’d run a machine for the first hour. People need to see I know the job." },
+      { q: "What would make you walk away from the deal?", a: "If the books were hiding problems. I can fix almost anything I know about." }
+    ]
+  },
+  {
+    id: "thomas", name: "Thomas Reynaud", first: "Thomas", initials: "TR", age: "34", city: "Paris → Grenoble", hue: 262, photo: null,
+    type: "Search fund", typeLong: "Search fund · 14 investors",
+    headline: "Search-fund entrepreneur, former strategy consultant and scale-up operator",
+    fit: { overall: 78, capability: 72, vision: 84, values: 79 },
+    verified: ["Identity", "Financing pre-assessed"],
+    cap: { years: "9", team: "60", pnl: "€12M", equity: "€3M", financing: "€3–4M", deals: "No completed acquisition yet" },
+    exp: [
+      { y: "2024–now", r: "Searcher", o: "Self-funded search, backed by 14 investors" },
+      { y: "2020–2024", r: "Head of Operations", o: "Industrial-tech scale-up · 60 staff" },
+      { y: "2016–2020", r: "Strategy Consultant", o: "Manufacturing practice" }
+    ],
+    edu: "HEC Paris MBA, École Centrale engineering",
+    vision: {
+      culture: "I’m moving my family to Grenoble for this. I want to be part of the company, not run it from a dashboard.",
+      employees: "All jobs kept. I’d add a profit-sharing scheme so everyone benefits from growth.",
+      first: "Learn from you and the team. Fix sales: today almost all new business comes from your personal network.",
+      five: "Grow revenue to €12M through new clients in medical and energy.",
+      change: "Build a small sales team. Introduce an ERP once the team is ready for it.",
+      timing: "Ready to sign within 6 months",
+      handover: "Would like you to stay 24 months, and keep a minority stake if you wish"
+    },
+    values: {
+      top: ["Ambition", "Learning", "Family"],
+      why: "I want to commit to one company for the next 15 years, not advise fifty of them for two weeks each.",
+      never: "The quality standards that won you your clients.",
+      outside: "Two young kids, marathon runner, plays the piano badly."
+    },
+    watch: { tone: "amber", t: "Limited shop-floor experience", d: "Strong on strategy and finance, lighter on running a factory. He asks you to stay 24 months, which fits that gap." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "At the scale-up we cut marketing spend by half to protect the engineering team. It was the right call for the product." },
+      { q: "How would you introduce yourself to the team on day one?", a: "Honestly: I know less about machining than anyone in the room, and I’m here to learn it from them." },
+      { q: "What would make you walk away from the deal?", a: "If more than one big client were planning to leave when you do." }
+    ]
+  },
+  {
+    id: "delorme", name: "Anne Delorme", first: "Anne", initials: "AD", age: "58", city: "Annecy", hue: 24, photo: null,
+    type: "Family office", typeLong: "Family office · 3 SMEs owned",
+    headline: "Third-generation industrial family that owns three SMEs in Savoie",
+    fit: { overall: 84, capability: 89, vision: 80, values: 83 },
+    verified: ["Identity", "Proof of funds", "References"],
+    cap: { years: "31", team: "310", pnl: "€62M (group)", equity: "€8M", financing: "Not needed", deals: "Acquired 3 companies since 2008, sold none" },
+    exp: [
+      { y: "2008–now", r: "Managing Partner", o: "Delorme family holding · 3 industrial SMEs" },
+      { y: "1996–2008", r: "CEO", o: "Family bar-turning company · Vallée de l’Arve" },
+      { y: "1993–1996", r: "Finance Manager", o: "Regional bank, SME lending" }
+    ],
+    edu: "ESC Grenoble",
+    vision: {
+      culture: "Each of our companies keeps its own name, its own manager and its own way of working. We share purchasing and nothing else.",
+      employees: "We have never made a redundancy after an acquisition. Our average employee has been with us for 14 years.",
+      first: "Appoint a site manager with you, ideally someone already on your team.",
+      five: "Nothing dramatic. Steady investment in machines and people.",
+      change: "Very little. We buy companies that already work.",
+      timing: "Flexible, anywhere from 6 months to 3 years",
+      handover: "As long as you want to stay, and you choose your successor with us"
+    },
+    values: {
+      top: ["Long-term", "Discretion", "Heritage"],
+      why: "Our family has built companies for three generations. We buy to keep, not to resell.",
+      never: "The founder’s name. All three companies we own still carry theirs.",
+      outside: "Sits on the board of a regional mountain-rescue foundation."
+    },
+    watch: { tone: "amber", t: "Hands-off owner", d: "They won’t run the company day to day. Your successor as site manager matters more than the buyer here." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2009 we cut dividends to zero for two years so we didn’t have to touch headcount." },
+      { q: "How would you introduce yourself to the team on day one?", a: "We wouldn’t. You would, and you’d tell them that nothing changes on Monday." },
+      { q: "What would make you walk away from the deal?", a: "A seller in a hurry. Good transitions take time." }
+    ]
+  },
+  {
+    id: "julien", name: "Julien Mercier", first: "Julien", initials: "JM", age: "41", city: "Lyon", hue: 352, photo: null,
+    type: "Buy-and-build", typeLong: "PE-backed buy-and-build platform",
+    headline: "CEO of a private-equity-backed machining platform, 5 companies acquired",
+    fit: { overall: 61, capability: 90, vision: 58, values: 42 },
+    verified: ["Identity", "Proof of funds"],
+    cap: { years: "17", team: "290", pnl: "€54M", equity: "Fund-backed", financing: "Committed", deals: "5 acquisitions in 4 years" },
+    exp: [
+      { y: "2021–now", r: "CEO", o: "Machining platform backed by a mid-market PE fund" },
+      { y: "2014–2021", r: "M&A Director", o: "Industrial group, Lyon" },
+      { y: "2008–2014", r: "Transaction Services", o: "Big Four audit firm" }
+    ],
+    edu: "ESSEC, CFA",
+    vision: {
+      culture: "We bring a shared management system. Teams keep local autonomy on production.",
+      employees: "Production roles are kept. Some finance and admin roles would be consolidated in Lyon.",
+      first: "Integrate purchasing, finance and IT into the group within 6 months.",
+      five: "Exit the platform at a valuation 3x entry, in line with the fund’s plan.",
+      change: "Pricing, purchasing and reporting. The Vercors brand would move under the group name over time.",
+      timing: "Ready to sign within 3–6 months",
+      handover: "3 months of handover"
+    },
+    values: {
+      top: ["Performance", "Speed", "Scale"],
+      why: "Consolidation creates value in a fragmented sector. Your company fits our platform.",
+      never: "Production quality.",
+      outside: "Sailing, Lyon business angels network."
+    },
+    watch: { tone: "red", t: "Conflicts with 3 of your priorities", d: "Plans to move admin roles to Lyon, phase out the Vercors name and resell within 5 years." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "We merged back offices across three acquisitions and saved €1.4M a year. Production headcount was unchanged." },
+      { q: "How would you introduce yourself to the team on day one?", a: "A group town hall with the integration plan and timeline." },
+      { q: "What would make you walk away from the deal?", a: "EBITDA margin below 9% after adjustments." }
+    ]
+  },
+  {
+    id: "duo", name: "Sophie Garnier & Hugo Lambert", first: "Sophie & Hugo", initials: "SH", age: "39 & 42", city: "Chambéry", hue: 140, photo: null,
+    type: "Co-buyers", typeLong: "Co-buyers · engineer couple",
+    headline: "Two engineering managers from electrical equipment, buying together",
+    fit: { overall: 81, capability: 76, vision: 86, values: 88 },
+    verified: ["Identity", "Financing pre-assessed", "References"],
+    cap: { years: "16 & 19", team: "45 & 70", pnl: "€9M", equity: "€650K", financing: "€3–4M", deals: "No acquisition yet" },
+    exp: [
+      { y: "2018–now", r: "Sophie: Engineering Manager", o: "Electrical equipment group · Grenoble site" },
+      { y: "2016–now", r: "Hugo: Production Manager", o: "Industrial switchgear plant · 70 staff" },
+      { y: "2009–2016", r: "Both: Methods & quality engineers", o: "Automotive and energy suppliers" }
+    ],
+    edu: "Grenoble INP (both)",
+    vision: {
+      culture: "We met on a factory floor. We’d run the company as a pair: Hugo on production, Sophie on clients and engineering.",
+      employees: "Every job kept. We’d create an employee share scheme within three years.",
+      first: "Earn trust. Then win back the energy-sector clients Sophie knows well.",
+      five: "Become the regional reference for small-batch precision parts in energy and medical.",
+      change: "Lean methods on the floor, introduced with the team, not imposed.",
+      timing: "Ready to sign within 12 months",
+      handover: "Would like you to stay 18 months"
+    },
+    values: {
+      top: ["Teamwork", "Quality", "Roots"],
+      why: "We want our children to grow up seeing that you can build something real where you live.",
+      never: "The site in Isère. We live 40 minutes away.",
+      outside: "Climbing, a vegetable garden that is too big, two kids."
+    },
+    watch: { tone: "amber", t: "Smaller financing base", d: "Equity of €650K is at the low end. Mermoz leasing on machines could close the gap." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "Hugo reduced scrap by 22% instead of cutting overtime. Same savings, nobody lost income." },
+      { q: "How would you introduce yourself to the team on day one?", a: "As two engineers who chose this company because of its people, and who need their help." },
+      { q: "What would make you walk away from the deal?", a: "If one of us stopped believing in it. We decide together or not at all." }
+    ]
+  },
+  {
+    id: "amandine", name: "Amandine Roux", first: "Amandine", initials: "AR", age: "44", city: "Saint-Étienne", hue: 196, photo: null,
+    type: "Industrial buyer", typeLong: "Industrial buyer · neighbouring SME",
+    headline: "CEO and owner of a 70-person sheet-metal company in the Loire",
+    fit: { overall: 86, capability: 93, vision: 82, values: 81 },
+    verified: ["Identity", "Financing pre-assessed", "References"],
+    cap: { years: "20", team: "70", pnl: "€11M", equity: "€1.5M", financing: "€4–5M", deals: "Bought her own company from its founder in 2015" },
+    exp: [
+      { y: "2015–now", r: "CEO & Owner", o: "Sheet-metal company · Saint-Étienne · 70 staff" },
+      { y: "2009–2015", r: "Sales Director", o: "Same company, under its founder" },
+      { y: "2005–2009", r: "Key Account Manager", o: "Steel distributor" }
+    ],
+    edu: "Mines Saint-Étienne",
+    vision: {
+      culture: "I took over from a founder myself, so I know what this moment feels like. Both sites keep their own teams and identity.",
+      employees: "All jobs kept at both sites. Some of your machinists could train mine, and the reverse.",
+      first: "Cross-sell: my clients need machined parts, yours need sheet metal.",
+      five: "A two-site group of about 120 people with one shared sales team.",
+      change: "Shared sales and purchasing. Production stays separate.",
+      timing: "Ready to sign within 12 months",
+      handover: "Would like you to stay 12 months"
+    },
+    values: {
+      top: ["Proximity", "Craft", "Independence"],
+      why: "Independent mid-sized firms are disappearing into groups. I’d rather build one of our own.",
+      never: "The independence of the company. No outside fund on the cap table.",
+      outside: "Runs a regional network of women industrial leaders."
+    },
+    watch: { tone: "amber", t: "Two sites, one CEO", d: "She’d split her time between Saint-Étienne and Grenoble. Ask who runs your site day to day." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2023, with steel prices up 40%, I renegotiated supply contracts and kept prices to clients flat. Margins took the hit, not the team." },
+      { q: "How would you introduce yourself to the team on day one?", a: "As someone who was in your position ten years ago, on the other side of the table." },
+      { q: "What would make you walk away from the deal?", a: "If your team leads didn’t want to stay." }
+    ]
+  },
+  {
+    id: "henri", name: "Henri Vasseur", first: "Henri", initials: "HV", age: "61", city: "Bordeaux", hue: 44, photo: null,
+    type: "Individual buyer", typeLong: "Individual buyer · former CEO",
+    headline: "Former CEO of a €140M packaging manufacturer, looking for a last project",
+    fit: { overall: 70, capability: 92, vision: 70, values: 66 },
+    verified: ["Identity", "Proof of funds", "References"],
+    cap: { years: "36", team: "900", pnl: "€140M", equity: "€2.5M", financing: "€2–3M", deals: "Led 4 acquisitions, 1 sale to a group" },
+    exp: [
+      { y: "2012–2024", r: "CEO", o: "Packaging manufacturer · €140M · 900 staff" },
+      { y: "2002–2012", r: "Managing Director", o: "Plastics division of an industrial group" },
+      { y: "1988–2002", r: "Plant & operations roles", o: "Chemicals and packaging" }
+    ],
+    edu: "Arts et Métiers",
+    vision: {
+      culture: "A smaller company should feel like a family. I’d keep it that way.",
+      employees: "Jobs kept. I’d add a strong second-in-command from day one.",
+      first: "Recruit a deputy who can take over from me in time.",
+      five: "Have the company ready for its next owner.",
+      change: "Management processes and reporting.",
+      timing: "Ready to sign within 6 months",
+      handover: "6 months of handover"
+    },
+    values: {
+      top: ["Experience", "Mentoring", "Independence"],
+      why: "I’m not ready to retire. I want to put 35 years of experience into one company I own.",
+      never: "The quality of service to clients.",
+      outside: "Grandfather of four. Keen sailor."
+    },
+    watch: { tone: "red", t: "Short ownership horizon", d: "Plans to hold for 7–10 years and relocate from Bordeaux. Your company would face a second transition." },
+    deep: [
+      { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2012 I closed one of five plants and moved 80% of its staff to the other sites." },
+      { q: "How would you introduce yourself to the team on day one?", a: "With a clear plan and an open-door policy." },
+      { q: "What would make you walk away from the deal?", a: "A price that doesn’t reflect the investment the company needs." }
+    ]
+  }
+];
+const B = Object.fromEntries(BUYERS.map(b => [b.id, b]));
+
+/* How each buyer's answers line up with the seller's default priorities.
+   meets = no effect, partial / conflict = points off, weighted by how much the priority matters. */
+const PRI = {
+  lucie: {
+    jobs: ["meets", "Commits in writing to no redundancies for 24 months."],
+    region: ["meets", "Plans to grow on the Grenoble site."],
+    handover: ["meets", "Wants you to stay 12–18 months as chair or adviser."],
+    name: ["meets", "Would keep the name on the building."],
+    apprentices: ["meets", "Would formalise the apprenticeship programme."]
+  },
+  karim: {
+    jobs: ["meets", "Every job stays; partners cover sales and finance."],
+    region: ["meets", "Keeps the shop in Grenoble and hires locally."],
+    handover: ["meets", "12 months, then one day a week."],
+    name: ["open", "Not discussed yet."],
+    apprentices: ["meets", "Keeps all four places and adds one."]
+  },
+  thomas: {
+    jobs: ["meets", "All jobs kept, plus profit-sharing."],
+    region: ["meets", "Moving his family to Grenoble."],
+    handover: ["partial", "Asks you to stay 24 months, longer than you planned."],
+    name: ["open", "Not discussed yet."],
+    apprentices: ["open", "Not discussed yet."]
+  },
+  delorme: {
+    jobs: ["meets", "No redundancy after any of their acquisitions."],
+    region: ["meets", "Each company keeps its own site and manager."],
+    handover: ["meets", "You stay as long as you want."],
+    name: ["meets", "All their companies keep their founders’ names."],
+    apprentices: ["open", "Not discussed yet."]
+  },
+  julien: {
+    jobs: ["conflict", "Finance and admin roles would move to Lyon."],
+    region: ["partial", "Production stays, but the office moves to Lyon."],
+    handover: ["conflict", "Only 3 months of handover."],
+    name: ["conflict", "The Vercors name moves under the group brand."],
+    apprentices: ["open", "Not discussed yet."]
+  },
+  duo: {
+    jobs: ["meets", "Every job kept, with an employee share scheme."],
+    region: ["meets", "They live 40 minutes away."],
+    handover: ["meets", "Would like you to stay 18 months."],
+    name: ["open", "Not discussed yet."],
+    apprentices: ["open", "Not discussed yet."]
+  },
+  amandine: {
+    jobs: ["meets", "All jobs kept at both sites."],
+    region: ["partial", "She would split her time with Saint-Étienne."],
+    handover: ["meets", "Would like you to stay 12 months."],
+    name: ["meets", "Both sites keep their own identity."],
+    apprentices: ["open", "Not discussed yet."]
+  },
+  henri: {
+    jobs: ["meets", "Jobs kept, with a deputy hired from day one."],
+    region: ["partial", "Would need to relocate from Bordeaux."],
+    handover: ["conflict", "Only 6 months of handover."],
+    name: ["open", "Not discussed yet."],
+    apprentices: ["open", "Not discussed yet."]
+  }
+};
+const WEIGHTS = { capability: 0.4, vision: 0.3, values: 0.3 };
+const PENALTY = {
+  conflict: { essential: 8, important: 4, preferred: 2 },
+  partial: { essential: 3, important: 2, preferred: 1 }
+};
+function fit(b) {
+  const base = b.fit.capability * WEIGHTS.capability + b.fit.vision * WEIGHTS.vision + b.fit.values * WEIGHTS.values;
+  const adj = SELLER.priorities.map(p => {
+    const a = p.key && PRI[b.id] && PRI[b.id][p.key];
+    const status = a ? a[0] : "open";
+    const note = a ? a[1] : "New priority. Mermoz will ask every buyer about it.";
+    const pts = PENALTY[status] ? PENALTY[status][p.level] : 0;
+    return { p, status, note, pts };
+  });
+  const off = adj.reduce((s, x) => s + x.pts, 0);
+  return { base, adj, off, overall: Math.max(0, Math.round(base - off)) };
+}
+
+/* What each buyer says when the seller asks about a topic (simulated replies, relayed by Mermoz) */
+const TALK = {
+  lucie: {
+    jobs: "No redundancies for at least 24 months, and I’m happy for that to go into the sale agreement. Your team is the reason I’m interested.",
+    region: "The company stays in Grenoble. I’d grow it from there, not move it.",
+    handover: "I’d love you to stay 12 to 18 months, as chair or adviser. Your client relationships matter as much as the machines.",
+    name: "The name stays on the building. It’s what your clients know.",
+    apprentices: "I’d keep all four places and make the programme more formal, with a mentor for each apprentice.",
+    other: "That’s a fair concern. In short: I’d keep what works and earn the team’s trust before changing anything. I’d like to go through it properly when we meet."
+  },
+  karim: {
+    jobs: "Every job stays. My partners take sales and finance, so nobody in the office gets duplicated.",
+    region: "The shop stays in Grenoble. I’d hire locally, 10 to 15 people over five years.",
+    handover: "Twelve months full-time would be ideal, then one day a week if you’re up for it.",
+    name: "I hadn’t thought about it, but I see no reason to change it. Clients know Vercors.",
+    apprentices: "That’s where I started. All four places stay, and I’d add one in CNC programming.",
+    other: "Good question. My partners and I would want to go through it with you in person. Nothing gets decided without you in the first year."
+  },
+  thomas: {
+    jobs: "All jobs stay, and I’d add profit-sharing so everyone benefits if we grow.",
+    region: "I’m moving my family to Grenoble for this. The company isn’t going anywhere.",
+    handover: "I’d ask you for 24 months if you’re willing. I know that’s longer than you planned, so let’s find what works for you.",
+    name: "I’d keep it. Changing a name that clients trust makes no sense.",
+    apprentices: "I’d keep them. I’d also like to learn the trade alongside them in my first months.",
+    other: "Honest answer: I don’t know yet. I’d want to learn it from you and the team before deciding anything."
+  },
+  delorme: {
+    jobs: "We have never made a redundancy after an acquisition, and we don’t intend to start.",
+    region: "Each of our companies stays where it is, with its own manager. Grenoble stays Grenoble.",
+    handover: "You stay as long as you want, and you help us choose your successor.",
+    name: "Yes. All three companies we own still carry their founders’ names. It’s written into our family charter.",
+    apprentices: "We’d continue them. Two of our site managers started as apprentices.",
+    other: "We would decide that with you and your future site manager. We don’t make big changes in the first years."
+  },
+  julien: {
+    jobs: "Production roles are safe. Some finance and admin roles would be consolidated in Lyon, with relocation offered.",
+    region: "Production stays in Grenoble. Back-office functions would move to our Lyon headquarters.",
+    handover: "We usually plan three months of handover. We could add a short consulting period after that.",
+    name: "Over time the company would move under the group brand. That matters for our commercial strategy.",
+    apprentices: "That would be decided by the local site manager, within the group’s training budget.",
+    other: "Our integration team covers that in the 100-day plan. Happy to share the template."
+  },
+  duo: {
+    jobs: "Every job stays. We’d also like to set up an employee share scheme within three years.",
+    region: "We live 40 minutes away. The company stays exactly where it is.",
+    handover: "Eighteen months would be ideal for us. We’d learn a lot from you.",
+    name: "We’d keep it. We fell for the company, not just the business.",
+    apprentices: "Absolutely. We’d like to take on one more once we’re settled.",
+    other: "We talked about it last night and we’d rather answer together when we meet. Short version: we’d decide it with the team."
+  },
+  amandine: {
+    jobs: "All jobs stay at both sites. Your machinists might even train some of mine.",
+    region: "Your site stays in Grenoble with its own team. I’d split my week between the two sites.",
+    handover: "Twelve months would work well. I went through this myself with my company’s founder.",
+    name: "Both companies keep their names and identity. That was the deal I got too, and it worked.",
+    apprentices: "Yes, and I’d share the programme across both sites.",
+    other: "I’ve been on your side of this conversation before. Let’s talk about it openly when we meet."
+  },
+  henri: {
+    jobs: "Jobs are kept. I’d also hire a strong deputy from day one.",
+    region: "I would relocate from Bordeaux. The company stays where it is.",
+    handover: "Six months is what I had in mind. I have the experience to take over quickly.",
+    name: "I don’t see a need to change it.",
+    apprentices: "I’d review it with the new deputy, but I see the value.",
+    other: "In my experience these things are best settled with clear processes. I’d put a plan in place in the first quarter."
+  }
+};
+const TOPICS = [
+  ["apprentices", /apprentic|trainee|training|young/i],
+  ["name", /\bname\b|brand|vercors/i],
+  ["handover", /\bstay\b|handover|hand over|transition|my role|how long|after the sale|retire/i],
+  ["region", /\bsite\b|move|relocat|grenoble|is[eè]re|region|local|factory|premises/i],
+  ["jobs", /employ|\bjobs?\b|staff|team|redundan|lay ?off|people|workers|wages/i]
+];
+function replyFor(id, text) {
+  const m = state.matches[id];
+  m.used = m.used || [];
+  const hit = TOPICS.find(([k, re]) => re.test(text) && !m.used.includes(k));
+  const key = hit ? hit[0] : (m.used.includes("other") ? null : "other");
+  if (!key) return "Let’s go into that properly when we meet. Mermoz can set up a meeting whenever you’re ready.";
+  m.used.push(key);
+  return TALK[id][key];
+}
+
+/* Seeded demo state: two buyers already further down the funnel */
+function initialState() {
+  return {
+    tab: "discover",
+    deck: ["lucie", "thomas", "julien", "duo", "amandine", "henri"],
+    pos: 0,
+    slide: 0,
+    history: [],
+    saved: [],
+    selected: null,
+    convo: null,
+    seenTip: false,
+    editPri: false,
+    filter: "all",
+    matches: {
+      karim: {
+        stage: "meeting", order: 1, used: ["apprentices"],
+        meeting: { mon: "JAN", day: "14", t: "Introductory meeting · Thu 14 Jan, 10:00", s: "At Ateliers Vercors, mediated by your Mermoz adviser" },
+        msgs: [
+          { who: "me", t: "Mon", text: "What happens to the four apprentices we train each year?" },
+          { who: "them", t: "Tue", text: "They’re the future of the shop. I’d keep all four places and add one in CNC programming. I started as an apprentice myself." },
+          { who: "sys", t: "Wed", text: "Meeting confirmed: Thu 14 Jan, 10:00 at Ateliers Vercors, with your Mermoz adviser as mediator." }
+        ]
+      },
+      delorme: {
+        stage: "exchange", order: 2, used: ["name"],
+        msgs: [
+          { who: "me", t: "Yesterday", text: "Would you keep the Vercors name?" },
+          { who: "them", t: "Today", text: "Yes. All three companies we own still carry their founders’ names. It’s written into our family charter." }
+        ]
+      }
+    }
+  };
+}
+let state = initialState();
+let gen = 0;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const icon = (id, size = 20) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const fitColor = v => v >= 85 ? "var(--like)" : v >= 72 ? "var(--brand)" : v >= 60 ? "var(--save)" : "var(--pass)";
+const fitHex = v => v >= 85 ? "#46DDA3" : v >= 72 ? "#9DB6F2" : v >= 60 ? "#FFC24D" : "#FF6B70";
+const portraitBg = h => `radial-gradient(120% 90% at 80% 10%, hsl(${h} 45% 44%) 0%, hsl(${h} 42% 28%) 45%, hsl(${(h + 25) % 360} 40% 13%) 100%)`;
+const deepBg = h => `linear-gradient(165deg, hsl(${h} 35% 23%) 0%, hsl(${(h + 20) % 360} 35% 11%) 100%)`;
+const flat = h => `hsl(${h} 32% 38%)`;
+const tint = h => `hsl(${h} 30% 86%)`;
+
+function avatar(b, size) {
+  const img = b.photo ? `<img src="${esc(b.photo)}" alt="">` : "";
+  return `<div class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px;background:${flat(b.hue)}">${esc(b.initials)}${img}</div>`;
+}
+function ring(v, size, stroke, color, track) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
+      stroke-dasharray="${c * v / 100} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`;
+}
+const stageIndex = k => STAGES.findIndex(s => s.key === k);
+const matchIds = () => Object.keys(state.matches).sort((a, b) => state.matches[a].order - state.matches[b].order);
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.innerHTML = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+const ok = msg => toast(`${icon("check", 18)}<span>${msg}</span>`);
+
+function statusFor(id) {
+  const b = B[id], m = state.matches[id];
+  if (!m) return { dot: "var(--save)", text: "Saved, no commitment" };
+  if (m.typing) return { dot: "var(--save)", text: `${b.first} is replying…` };
+  if (m.stage === "meeting" && m.meeting) return { dot: "var(--brand)", text: `Meeting on ${m.meeting.day} ${m.meeting.mon.charAt(0)}${m.meeting.mon.slice(1).toLowerCase()}` };
+  if (m.stage === "agreement") return { dot: "var(--like)", text: "Letter of intent being drafted" };
+  const last = [...m.msgs].reverse().find(x => x.who !== "sys");
+  if (!last) return { dot: "var(--brand)", text: "Send your first message" };
+  if (last.who === "them") return { dot: m.unread ? "var(--pass)" : "var(--like)", text: m.unread ? `New reply from ${b.first}` : `${b.first} replied` };
+  return { dot: "var(--save)", text: "Waiting for a reply" };
+}
+
+/* ============================================================
+   LEFT COLUMN
+   ============================================================ */
+function renderSide() {
+  const S = SELLER;
+  $("#company").innerHTML = `
+    <div class="company-banner"></div>
+    <div class="company-id">
+      <div class="logo-tile">${esc(sellerInitials())}</div>
+      <h2>${esc(S.name)}</h2>
+      <div class="sector">${esc(S.sector)}</div>
+      <div class="loc">${esc(S.city)}</div>
+      ${S.desc ? `<p class="desc">${esc(S.desc)}</p>` : ""}
+    </div>
+    <hr class="divider">
+    <div class="stat-rows">
+      <div class="stat-row"><span>Employees</span><b>${esc(S.staff)}</b></div>
+      <div class="stat-row"><span>Founded</span><b>${esc(S.founded)}</b></div>
+      <div class="stat-row"><span>Revenue</span><b>${esc(S.revenue)}</b></div>
+    </div>
+    <hr class="divider">
+    <div class="company-foot">
+      <span>${icon("shield", 16).replace("<svg", '<svg class="ok"')} Anonymous to buyers</span>
+      <button class="btn btn-text" data-edit-company>${icon("pencil", 16)} Edit</button>
+    </div>`;
+
+  const edit = state.editPri;
+  $("#prioCard").innerHTML = `
+    <div class="card-head">
+      <h2>What matters to you</h2>
+      <button class="${edit ? "btn btn-outline" : "icon-only"}" data-toggle-pri aria-label="${edit ? "Done editing" : "Edit priorities"}">${edit ? "Done" : icon("pencil", 18)}</button>
+    </div>
+    <p class="card-sub">Every buyer’s fit is scored against these.</p>
+    <ul class="prio-list">
+      ${S.priorities.length ? S.priorities.map((p, i) => `
+        <li>
+          <span class="prio-t">${esc(p.t)}</span>
+          ${edit
+            ? `<label class="sr" for="lvl-${i}">How much it matters</label>
+               <select class="lvl-select" id="lvl-${i}" data-lvl="${i}">${LEVELS.map(l => `<option value="${l}" ${l === p.level ? "selected" : ""}>${LEVEL_LABEL[l]}</option>`).join("")}</select>
+               <button class="icon-only" data-rm="${i}" aria-label="Remove ${esc(p.t)}" style="width:28px;height:28px">${icon("close", 14)}</button>`
+            : `<span class="lvl-tag ${p.level}">${LEVEL_LABEL[p.level]}</span>`}
+        </li>`).join("") : `<li class="prio-empty">No priorities yet.</li>`}
+    </ul>
+    ${edit ? `
+      <form class="prio-add" id="prioAdd">
+        <label class="sr" for="prioInput">Add a priority</label>
+        <input id="prioInput" placeholder="Add a priority" autocomplete="off">
+        <button class="btn btn-outline" type="submit">Add</button>
+      </form>
+      <p class="prio-note">Essential priorities weigh most. Scores update as you edit.</p>` : ""}`;
+
+  const ids = matchIds();
+  $("#convCard").innerHTML = `
+    <div class="card-head"><h2>In conversation</h2><span class="faint" style="font-size:13px">${ids.length}</span></div>
+    ${ids.length ? `<ul class="person-list">${ids.map(id => {
+      const b = B[id], m = state.matches[id];
+      return `<li><button class="person-row" data-convo="${id}">${avatar(b, 40)}
+        <div><div class="nm">${esc(b.name)}</div><div class="st" style="${m.unread ? "color:var(--ink);font-weight:600" : ""}">${STAGES[stageIndex(m.stage)].name} · ${esc(statusFor(id).text)}</div></div>
+        <span class="chev">${icon("chev", 16)}</span></button></li>`;
+    }).join("")}</ul>` : `<p class="empty-note">Mark a buyer as interesting to start a conversation through Mermoz.</p>`}`;
+
+  $("#matchBadge").textContent = ids.length;
+  $("#matchBadge").hidden = !ids.length;
+}
+
+function openCompanyEditor() {
+  const S = SELLER;
+  const f = (id, label, val) => `<label class="field" for="${id}"><span>${label}</span><input id="${id}" value="${esc(val)}"></label>`;
+  $("#modalRoot").innerHTML = `
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="ct">
+      <form class="modal" id="companyForm">
+        <div class="modal-h"><h2 id="ct">Edit company profile</h2><button type="button" class="icon-only" data-close-modal aria-label="Close">${icon("close", 20)}</button></div>
+        <div class="modal-b">
+          <p class="muted" style="font-size:13px">Buyers see your sector, region and size. Your name and details are only shared once you show interest.</p>
+          ${f("cf-name", "Company name", S.name)}
+          ${f("cf-sector", "Activity", S.sector)}
+          <div class="field-row">${f("cf-city", "Location", S.city)}${f("cf-staff", "Employees", S.staff)}</div>
+          <div class="field-row">${f("cf-founded", "Founded", S.founded)}${f("cf-revenue", "Revenue", S.revenue)}</div>
+          <label class="field" for="cf-desc"><span>About</span><textarea id="cf-desc" rows="3">${esc(S.desc)}</textarea></label>
+        </div>
+        <div class="modal-f"><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>`;
+  setTimeout(() => $("#cf-name").focus(), 50);
+  $("#companyForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => $("#" + id).value.trim();
+    Object.assign(SELLER, { name: v("cf-name") || SELLER.name, sector: v("cf-sector"), city: v("cf-city"), staff: v("cf-staff"), founded: v("cf-founded"), revenue: v("cf-revenue"), desc: v("cf-desc") });
+    saveSeller(); closeModal(); renderAll(); ok("Company profile saved");
+  });
+}
+
+/* ============================================================
+   DISCOVER (deck)
+   ============================================================ */
+function cardHTML(b, depth) {
+  const top = depth === 0;
+  const s = top ? state.slide : 0;
+  const F = fit(b).overall;
+  const tr = depth ? `transform: translateY(${depth * 12}px) scale(${1 - depth * 0.045});` : "";
+  const slides = [
+    `<div class="portrait" style="background:${portraitBg(b.hue)}">
+       <div class="initials">${esc(b.initials)}</div>
+       ${b.photo ? `<img src="${esc(b.photo)}" alt="" draggable="false">` : ""}
+     </div>
+     <div class="shade"></div>
+     <div class="card-info">
+       <div class="card-name">${esc(b.first)} <span class="age">${esc(b.age)}</span></div>
+       <div class="card-place">${icon("pin", 14)} ${esc(b.city)}</div>
+       <div class="card-headline">${esc(b.headline)}</div>
+       <div class="chips">
+         <span class="chip">${esc(b.cap.years)} yrs in industry</span>
+         <span class="chip">Led ${esc(b.cap.team)} people</span>
+         ${b.verified.includes("Financing pre-assessed") ? `<span class="chip check">Financing pre-assessed</span>` : ""}
+       </div>
+     </div>`,
+    `<div class="inner" style="background:${deepBg(b.hue)}">
+       <div class="inner-k">Can they run your company?</div>
+       <div class="inner-title">${esc(b.cap.deals)}</div>
+       <div class="stats">
+         <div class="stat"><span class="v">${esc(b.cap.years)}</span><span class="k">years in industry</span></div>
+         <div class="stat"><span class="v">${esc(b.cap.team)}</span><span class="k">largest team led</span></div>
+         <div class="stat"><span class="v">${esc(b.cap.pnl)}</span><span class="k">largest P&amp;L run</span></div>
+         <div class="stat"><span class="v">${esc(b.cap.equity)}</span><span class="k">own equity</span></div>
+       </div>
+       <div class="inner-row">${icon("bank", 16)}<span><b>Financing:</b> ${esc(b.cap.financing)}${/Committed|Not needed/.test(b.cap.financing) ? "" : ", pre-assessed by Mermoz"}</span></div>
+       <div class="kv">${b.exp.slice(0, 2).map(e => `<div><span>${esc(e.y)}</span>${esc(e.r)} · ${esc(e.o)}</div>`).join("")}</div>
+     </div>`,
+    `<div class="inner" style="background:${deepBg(b.hue)}">
+       <div class="inner-k">Their plan for your people</div>
+       <p class="quote">${esc(b.vision.employees)}</p>
+       <div class="kv">
+         <div><span>First 12 months</span>${esc(b.vision.first)}</div>
+         <div><span>When</span>${esc(b.vision.timing)}</div>
+         <div><span>Your role after the sale</span>${esc(b.vision.handover)}</div>
+       </div>
+     </div>`,
+    `<div class="inner" style="background:${deepBg(b.hue)}">
+       <div class="inner-k">Who they are</div>
+       <div class="values-big">${b.values.top.map(v => `<span>${esc(v)}</span>`).join("")}</div>
+       <p class="quote">${esc(b.values.why)}</p>
+       <div class="kv">
+         <div><span>What they would never change</span>${esc(b.values.never)}</div>
+         <div><span>Outside work</span>${esc(b.values.outside)}</div>
+       </div>
+     </div>`
+  ];
+  return `
+  <article class="card-s ${top ? "top" : ""}" style="${tr}" data-id="${b.id}" ${top ? `tabindex="0" aria-label="${esc(b.name)}, ${esc(b.headline)}"` : `aria-hidden="true"`}>
+    <div class="bars card-ui">${slides.map((_, i) => `<i class="${i === s ? "on" : ""}"></i>`).join("")}</div>
+    ${slides.map((h, i) => `<div class="slide ${i === s ? "on" : ""}">${h}</div>`).join("")}
+    <button class="fit-badge card-ui" data-fit="${b.id}" aria-label="How the ${F}% fit is calculated">${ring(F, 32, 4, fitHex(F), "rgba(255,255,255,.22)")}
+      <span class="lbl"><b>${F}% fit</b>with your priorities</span></button>
+    <div class="type-chip card-ui">${esc(b.type)}</div>
+    <div class="stamp like">Interested</div>
+    <div class="stamp pass">Pass</div>
+    <div class="stamp save">Save</div>
+    <button class="card-more card-ui" data-more aria-label="Open full profile">${icon("info", 20)}</button>
+    <div class="tap-hint card-ui">${s === 0 ? "Tap the card to see their answers" : "Tap left or right to browse"}</div>
+  </article>`;
+}
+
+function renderDiscover() {
+  const ids = state.deck.slice(state.pos, state.pos + 3);
+  const left = state.deck.length - state.pos;
+  const empty = !ids.length;
+  $("#view").innerHTML = `
+    <div class="discover">
+      <div class="deck-meta"><span><b>Buyers for ${esc(SELLER.name)}</b></span><span>${left} to review</span></div>
+      <div class="deck" id="deck">
+        ${empty ? `<div class="deck-empty"><div>
+            <h3>You’ve seen every buyer</h3>
+            <p class="muted">New buyers apply every week. Mermoz will let you know when someone fits what matters to you.</p>
+            <button class="btn btn-primary" data-go="matches">Go to your pipeline</button>
+            <button class="btn btn-text" data-restart>Browse again</button>
+          </div></div>`
+          : ids.map((id, i) => cardHTML(B[id], i)).reverse().join("")}
+      </div>
+      <div class="controls">
+        <div class="ctl-wrap"><button class="ctl sm undo" data-act="undo" aria-label="Undo last decision" ${state.history.length ? "" : "disabled"}>${icon("undo", 20)}</button><span>Undo</span></div>
+        <div class="ctl-wrap"><button class="ctl lg pass" data-act="pass" aria-label="Pass" ${empty ? "disabled" : ""}>${icon("x", 26)}</button><span>Pass</span></div>
+        <div class="ctl-wrap"><button class="ctl sm save" data-act="save" aria-label="Save for later" ${empty ? "disabled" : ""}>${icon("save", 20)}</button><span>Save</span></div>
+        <div class="ctl-wrap"><button class="ctl lg like" data-act="like" aria-label="Interested" ${empty ? "disabled" : ""}>${icon("check", 28)}</button><span>Interested</span></div>
+      </div>
+      <div class="keys"><span><kbd>←</kbd>Pass</span><span><kbd>↑</kbd>Save</span><span><kbd>→</kbd>Interested</span><span><kbd>Space</kbd>Next answer</span></div>
+      <p class="disclaimer">Concept prototype for a university case competition · Not affiliated with Mermoz · Fictional profiles</p>
+    </div>`;
+  if (!empty) bindDrag($("#view").querySelector(".card-s.top"));
+}
+
+function setSlide(n) {
+  const card = document.querySelector(".card-s.top");
+  if (!card) return;
+  state.slide = (n + 4) % 4;
+  card.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("on", i === state.slide));
+  card.querySelectorAll(".bars i").forEach((el, i) => el.classList.toggle("on", i === state.slide));
+  card.querySelector(".tap-hint").textContent = state.slide === 0 ? "Tap the card to see their answers" : "Tap left or right to browse";
+}
+
+function bindDrag(card) {
+  let d = null;
+  const next = () => card.previousElementSibling;
+  const stamps = { like: card.querySelector(".stamp.like"), pass: card.querySelector(".stamp.pass"), save: card.querySelector(".stamp.save") };
+  card.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || e.target.closest("button")) return;
+    d = { x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 };
+    card.setPointerCapture(e.pointerId);
+    card.classList.add("dragging");
+  });
+  card.addEventListener("pointermove", e => {
+    if (!d) return;
+    d.dx = e.clientX - d.x0; d.dy = e.clientY - d.y0;
+    card.style.transform = `translate(${d.dx}px, ${d.dy}px) rotate(${d.dx / 16}deg)`;
+    const up = -d.dy > Math.abs(d.dx) ? Math.min(1, -d.dy / 120) : 0;
+    stamps.like.style.opacity = Math.max(0, Math.min(1, d.dx / 110)) * (up ? 0 : 1);
+    stamps.pass.style.opacity = Math.max(0, Math.min(1, -d.dx / 110)) * (up ? 0 : 1);
+    stamps.save.style.opacity = up;
+    const n = next();
+    if (n) {
+      const p = Math.min(1, Math.hypot(d.dx, d.dy) / 160);
+      n.style.transition = "none";
+      n.style.transform = `translateY(${12 - 12 * p}px) scale(${0.955 + 0.045 * p})`;
+    }
+  });
+  const end = e => {
+    if (!d) return;
+    const { dx, dy } = d; d = null;
+    card.classList.remove("dragging");
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) {
+      const r = card.getBoundingClientRect();
+      setSlide(state.slide + (e.clientX - r.left < r.width * 0.35 ? -1 : 1));
+      resetCard();
+      return;
+    }
+    if (dx > 110) return decide("like");
+    if (dx < -110) return decide("pass");
+    if (dy < -120 && -dy > Math.abs(dx)) return decide("save");
+    resetCard();
+  };
+  function resetCard() {
+    card.style.transform = "";
+    Object.values(stamps).forEach(s => s.style.opacity = 0);
+    const n = next();
+    if (n) { n.style.transition = ""; n.style.transform = "translateY(12px) scale(.955)"; }
+  }
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+
+let busy = false;
+function decide(action) {
+  if (busy || state.tab !== "discover") return;
+  const card = document.querySelector(".card-s.top");
+  if (!card) return;
+  busy = true;
+  const id = card.dataset.id;
+  const w = window.innerWidth;
+  card.classList.remove("dragging");
+  card.style.transition = "transform .42s cubic-bezier(.3,.6,.3,1), opacity .42s";
+  const stamp = card.querySelector(`.stamp.${action}`);
+  if (stamp) stamp.style.opacity = 1;
+  if (action === "like") card.style.transform = `translate(${w}px, -40px) rotate(28deg)`;
+  if (action === "pass") card.style.transform = `translate(${-w}px, -40px) rotate(-28deg)`;
+  if (action === "save") card.style.transform = `translate(0, ${-window.innerHeight}px) rotate(-4deg)`;
+  card.style.opacity = "0.9";
+  const n = card.previousElementSibling;
+  if (n) { n.style.transition = "transform .35s cubic-bezier(.2,.8,.25,1)"; n.style.transform = "none"; }
+  setTimeout(() => {
+    state.history.push({ id, action });
+    state.pos++;
+    state.slide = 0;
+    if (action === "like") addMatch(id);
+    if (action === "save") { state.saved.push(id); toast(`${icon("save", 18)}<span>Saved ${esc(B[id].first)} for later. No commitment.</span>`); }
+    busy = false;
+    renderAll();
+    if (action === "like") {
+      ok(state.seenTip ? `${esc(B[id].first)} added to your pipeline` : `${esc(B[id].first)} added to your pipeline. Message ${esc(B[id].first)} from the Pipeline tab.`);
+      state.seenTip = true;
+    }
+  }, 330);
+}
+
+function addMatch(id) {
+  const order = Math.max(0, ...Object.values(state.matches).map(m => m.order)) + 1;
+  state.matches[id] = { stage: "exchange", order, msgs: [], used: [] };
+  state.saved = state.saved.filter(x => x !== id);
+}
+
+function undo() {
+  const last = state.history.pop();
+  if (!last) return;
+  state.pos--;
+  state.slide = 0;
+  if (last.action === "like") delete state.matches[last.id];
+  if (last.action === "save") state.saved = state.saved.filter(x => x !== last.id);
+  renderAll();
+  toast(`${icon("undo", 18)}<span>Brought back ${esc(B[last.id].first)}</span>`);
+}
+
+/* ============================================================
+   MATCH MODAL + FIT EXPLANATION
+   ============================================================ */
+const SUGGESTIONS = [
+  "What happens to our employees?",
+  "Would you keep the Vercors name?",
+  "How long would you want me to stay?",
+  "What happens to our apprentices?"
+];
+const nowTime = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+function sendMessage(id, text) {
+  const m = state.matches[id];
+  if (!m || !text) return;
+  const g = gen;
+  m.msgs.push({ who: "me", t: nowTime(), text });
+  m.typing = false;
+  renderAll();
+  scrollConvo();
+  setTimeout(() => {
+    if (g !== gen || !state.matches[id]) return;
+    m.typing = true;
+    refreshConvo();
+  }, 1100);
+  setTimeout(() => {
+    if (g !== gen || !state.matches[id]) return;
+    m.typing = false;
+    m.msgs.push({ who: "them", t: nowTime(), text: replyFor(id, text) });
+    if (state.convo !== id || state.tab !== "matches") m.unread = true;
+    refreshConvo();
+    if (state.convo !== id || state.tab !== "matches") toast(`${avatar(B[id], 28)}<span>New reply from ${esc(B[id].first)}</span>`);
+  }, 3600);
+}
+function refreshConvo() {
+  const ta = document.getElementById("composerInput");
+  const draft = ta ? ta.value : "";
+  const focused = document.activeElement === ta;
+  renderAll();
+  const nta = document.getElementById("composerInput");
+  if (nta) { nta.value = draft; if (focused) nta.focus(); }
+  scrollConvo();
+}
+function scrollConvo() {
+  const body = document.getElementById("convoBody");
+  if (body) body.scrollTop = body.scrollHeight;
+}
+function openConvo(id) {
+  state.tab = "matches";
+  state.selected = id;
+  state.convo = state.matches[id] ? id : null;
+  if (state.matches[id]) state.matches[id].unread = false;
+  closeDrawers();
+  renderAll();
+  $("#view").scrollTop = 0;
+  scrollConvo();
+  if (!state.convo && panelIsDrawer()) openPanel();
+}
+function advance(id) {
+  const m = state.matches[id];
+  m.stage = STAGES[Math.min(3, stageIndex(m.stage) + 1)].key;
+  if (m.stage === "meeting") {
+    m.meeting = m.meeting || { mon: "FEB", day: "03", t: "Introductory meeting · Wed 3 Feb, 14:00", s: "At Mermoz, Lyon, with your Mermoz adviser as mediator" };
+    m.msgs.push({ who: "sys", t: nowTime(), text: `You asked for a meeting. Mermoz proposed Wed 3 Feb, 14:00 at its Lyon office, and ${B[id].first} accepted.` });
+  } else {
+    m.msgs.push({ who: "sys", t: nowTime(), text: "You chose to move forward. Mermoz is drafting the letter of intent." });
+  }
+  renderAll();
+  scrollConvo();
+  ok(m.stage === "meeting" ? `Meeting with ${esc(B[id].first)} arranged by Mermoz` : "Mermoz is drafting the letter of intent");
+}
+
+function openFit(id) {
+  const b = B[id], F = fit(b);
+  const row = (label, v, w) => `<tr><td>${label}</td><td class="w">${v} × ${Math.round(w * 100)}%</td><td>${(v * w).toFixed(1)}</td></tr>`;
+  const ic = { meets: "check", partial: "info", conflict: "x", open: "clock" };
+  $("#modalRoot").innerHTML = `
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="fxt">
+      <div class="modal">
+        <div class="modal-h"><h2 id="fxt">How ${esc(b.first)}’s fit is calculated</h2><button class="icon-only" data-close-modal aria-label="Close">${icon("close", 20)}</button></div>
+        <div class="modal-b">
+          <div class="fx-top"><div class="fit-num" style="color:${fitColor(F.overall)}">${F.overall}<small>%</small></div>
+            <p>Every buyer answers the same 16 questions. A Mermoz adviser scores the answers, then checks them against what matters to you.</p></div>
+          <div class="fx-h">1. Score from their answers</div>
+          <table class="fx-table">
+            ${row("Can run your company", b.fit.capability, WEIGHTS.capability)}
+            ${row("Shares your vision", b.fit.vision, WEIGHTS.vision)}
+            ${row("Shares your values", b.fit.values, WEIGHTS.values)}
+            <tr class="total"><td>Answers score</td><td></td><td>${F.base.toFixed(1)}</td></tr>
+          </table>
+          <div class="fx-h">2. Checked against your priorities</div>
+          <ul class="fx-pri">${F.adj.map(x => `
+            <li><span class="ic ${x.status}">${icon(ic[x.status], 12)}</span>
+              <div class="tx"><b>${esc(x.p.t)}<small>${LEVEL_LABEL[x.p.level]}</small></b><p>${esc(x.note)}</p></div>
+              <span class="pts" style="color:${x.pts ? "var(--pass)" : "var(--ink-3)"}">${x.pts ? "−" + x.pts : "0"}</span></li>`).join("")}</ul>
+          <div class="fx-result"><span>${F.base.toFixed(1)} ${F.off ? `− ${F.off} for conflicts` : "with no conflicts"}</span><b>${F.overall}% fit</b></div>
+          <p class="faint" style="font-size:12px">A conflict costs 8, 4 or 2 points for an Essential, Important or Preferred priority. A partial match costs 3, 2 or 1. Change a priority’s importance and every score updates.</p>
+        </div>
+      </div>
+    </div>`;
+}
+function closeModal() { $("#modalRoot").innerHTML = ""; }
+
+/* ============================================================
+   RIGHT COLUMN: PROFILE
+   ============================================================ */
+function threadHTML(id) {
+  const m = state.matches[id], b = B[id];
+  if (!m) return "";
+  const si = stageIndex(m.stage);
+  const last = [...m.msgs].reverse().find(x => x.who !== "sys");
+  let body = "";
+  if (last) body += `<div class="msg">${last.who === "me" ? `<div class="logo-tile" style="width:32px;height:32px;font-size:12px;border-radius:4px">${esc(sellerInitials())}</div>` : avatar(b, 32)}
+      <div class="body"><div class="who">${last.who === "me" ? "You" : esc(b.first)}<span>${esc(last.t)}</span></div><div class="txt">${esc(last.text)}</div></div></div>`;
+  if (state.convo !== id) body += `<button class="btn btn-primary btn-block" data-convo="${id}">Open conversation</button>`;
+  if (m.stage === "meeting" || m.stage === "agreement") {
+    const mt = m.meeting;
+    body += `
+      <div class="meeting"><div class="cal"><span>${mt.mon}</span><b>${mt.day}</b></div>
+        <div><div class="t">${esc(mt.t)}</div><div class="s">${esc(mt.s)}</div></div></div>
+      <div class="legal">${icon("shield", 16)}<span>Both sides have signed Mermoz’s non-circumvention agreement before meeting.</span></div>`;
+  }
+  if (m.stage === "agreement") {
+    const steps = [["Letter of intent", "Drafted by Mermoz"], ["Due diligence", "6–10 weeks"], ["Financing & leasing structure", "Mermoz"], ["Transition plan for your team", "Written with you"], ["Signing", ""]];
+    body += `<ul class="checklist">${steps.map((s, i) => `<li class="${i === 0 ? "done" : i === 1 ? "now" : ""}"><i>${i === 0 ? icon("check", 12) : ""}</i><span>${s[0]}</span><em>${s[1]}</em></li>`).join("")}</ul>`;
+  }
+  return `<section class="card">
+    <div class="card-head"><h3>Through Mermoz</h3></div>
+    <div class="stage-line"><div class="t">Stage ${si + 1} of 4 · <b>${STAGES[si].name}</b></div><div class="seg">${STAGES.map((_, i) => `<i class="${i <= si ? "on" : ""}"></i>`).join("")}</div></div>
+    <div class="thread-body">${body}</div>
+  </section>`;
+}
+
+function panelHTML(id) {
+  const b = B[id];
+  const F = fit(b);
+  const saved = state.saved.includes(id);
+  const matched = !!state.matches[id];
+  const bar = (label, v) => `<div class="fit-row"><div class="r"><span>${label}</span><b>${v}</b></div><div class="track"><i style="width:${v}%;background:var(--brand)"></i></div></div>`;
+  return `
+  <div class="close-row"><button class="icon-only" data-close-panel aria-label="Close profile">${icon("close", 18)}</button></div>
+  <section class="card">
+    <div class="pf-banner" style="background:${tint(b.hue)}"></div>
+    <div class="pf-id">
+      ${avatar(b, 96)}
+      <h2>${esc(b.name)} ${icon("shield", 16)}</h2>
+      <div class="hl">${esc(b.headline)}</div>
+      <div class="mt">${esc(b.city)} · ${esc(b.typeLong)} · Age ${esc(b.age)}</div>
+      <div class="verif">${b.verified.map(v => `<span>${icon("check", 12)} ${esc(v)}</span>`).join("")}</div>
+      ${saved && !matched ? `<div class="pf-actions"><button class="btn btn-primary" data-like-saved="${id}">${icon("check", 16)} I’m interested</button></div>` : ""}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Fit with your priorities</h3><button class="link-btn" data-fit="${id}">How it’s calculated</button></div>
+    <div class="fit-sum"><div class="fit-num" style="color:${fitColor(F.overall)}">${F.overall}<small>%</small></div>
+      <p>${F.off ? `${F.adj.filter(x => x.pts).length} point${F.adj.filter(x => x.pts).length > 1 ? "s" : ""} to discuss against your priorities.` : "No conflicts with your priorities."}</p></div>
+    <div class="fit-rows">
+      ${bar("Can run your company", b.fit.capability)}
+      ${bar("Shares your vision", b.fit.vision)}
+      ${bar("Shares your values", b.fit.values)}
+    </div>
+  </section>
+
+  ${matched ? threadHTML(id) : ""}
+
+  <section class="card">
+    <div class="callout ${b.watch.tone === "red" ? "red" : "amber"}">${icon("info", 20)}<div><b>${esc(b.watch.t)}</b><p>${esc(b.watch.d)}</p></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Can they run your company?</h3></div>
+    <ul class="hi-list">
+      <li>${icon("clock", 20)}<span>${esc(b.cap.years)} years in industry</span></li>
+      <li>${icon("people", 20)}<span>Has led teams of up to ${esc(b.cap.team)} people</span></li>
+      <li>${icon("chart", 20)}<span>Largest P&amp;L run: ${esc(b.cap.pnl)}</span></li>
+      <li>${icon("euro", 20)}<span>Own equity ${esc(b.cap.equity)} · financing ${esc(b.cap.financing)}</span></li>
+      <li>${icon("hand", 20)}<span>${esc(b.cap.deals)}</span></li>
+    </ul>
+    <hr class="divider">
+    <div class="sub-head">Experience</div>
+    <ul class="exp-list">${b.exp.map(e => `<li><span class="org-tile">${icon("brief", 20)}</span><div><div class="role">${esc(e.r)}</div><div class="org">${esc(e.o)}</div><div class="yr">${esc(e.y)}</div></div></li>`).join("")}
+      <li><span class="org-tile">${icon("school", 20)}</span><div><div class="role">Education</div><div class="org">${esc(b.edu)}</div></div></li></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>How they see your company</h3></div>
+    <ul class="qa-list">
+      <li><div class="q">Company culture</div><div class="a">${esc(b.vision.culture)}</div></li>
+      <li><div class="q">Your employees</div><div class="a">${esc(b.vision.employees)}</div></li>
+      <li><div class="q">First 12 months</div><div class="a">${esc(b.vision.first)}</div></li>
+      <li><div class="q">In five years</div><div class="a">${esc(b.vision.five)}</div></li>
+      <li><div class="q">What they would change</div><div class="a">${esc(b.vision.change)}</div></li>
+      <li><div class="q">Timing and your role after the sale</div><div class="a">${esc(b.vision.timing)}. ${esc(b.vision.handover)}.</div></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Who they are</h3></div>
+    <div class="pills">${b.values.top.map(v => `<span>${esc(v)}</span>`).join("")}</div>
+    <ul class="qa-list">
+      <li><div class="q">Why own a company?</div><div class="a">${esc(b.values.why)}</div></li>
+      <li><div class="q">What they would never change</div><div class="a">${esc(b.values.never)}</div></li>
+      <li><div class="q">Outside work</div><div class="a">${esc(b.values.outside)}</div></li>
+    </ul>
+  </section>
+
+  <p class="pf-foot">Every buyer answers the same 16 questions, so you compare people on the same terms.</p>`;
+}
+
+function renderPanel() {
+  let id = null;
+  if (state.tab === "discover") id = state.deck[state.pos] || null;
+  else id = state.convo || state.selected || matchIds()[0] || state.saved[0] || null;
+  const panel = $("#panel");
+  const keep = panel.dataset.id === (id || "") ? panel.scrollTop : 0;
+  panel.innerHTML = id ? panelHTML(id) : `<section class="card card-pad"><p class="muted">Pick a buyer to see their full profile.</p></section>`;
+  panel.dataset.id = id || "";
+  panel.scrollTop = keep;
+}
+
+/* ============================================================
+   PIPELINE
+   ============================================================ */
+function renderBoard() {
+  if (state.convo && state.matches[state.convo]) return renderConvo(state.convo);
+  state.convo = null;
+  const all = [
+    ...state.saved.map(id => ({ id, stage: "screening" })),
+    ...matchIds().map(id => ({ id, stage: state.matches[id].stage }))
+  ].sort((a, b) => stageIndex(b.stage) - stageIndex(a.stage));
+  const count = k => all.filter(x => x.stage === k).length;
+  const rows = state.filter === "all" ? all : all.filter(x => x.stage === state.filter);
+  const action = (id, stage) => stage === "screening"
+    ? `<button class="btn btn-outline" data-like-saved="${id}">I’m interested</button>`
+    : `<button class="btn btn-outline" data-convo="${id}">Message</button>`;
+  $("#view").innerHTML = `
+  <section class="card">
+    <div class="page-head">
+      <h1>Your pipeline</h1>
+      <p>Every buyer you’re considering, from first look to signed agreement. Open a buyer to message them. Mermoz relays every message, so nothing reaches a buyer without your say.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by stage">
+      <button class="filter" data-filter="all" aria-pressed="${state.filter === "all"}">All <span class="c">${all.length}</span></button>
+      ${STAGES.map(s => `<button class="filter" data-filter="${s.key}" aria-pressed="${state.filter === s.key}">${s.name} <span class="c">${count(s.key)}</span></button>`).join("")}
+    </div>
+    ${rows.length ? `<ul class="rows">${rows.map(({ id, stage }) => {
+      const b = B[id], st = statusFor(id), si = stageIndex(stage);
+      const unread = state.matches[id] && state.matches[id].unread;
+      return `<li class="prow ${unread ? "unread" : ""}" ${stage === "screening" ? `data-open="${id}"` : `data-convo="${id}"`}>
+        ${avatar(b, 56)}
+        <div class="prow-main">
+          <div class="nm">${esc(b.name)}</div>
+          <div class="hl">${esc(b.headline)}</div>
+          <div class="mt">${esc(b.type)} · ${esc(b.city)} · ${fit(b).overall}% fit</div>
+          <div class="status"><span class="dot" style="background:${st.dot}"></span>${esc(st.text)}</div>
+        </div>
+        <div class="prow-side">
+          <span class="stage-tag">Stage ${si + 1} · <b>${STAGES[si].name}</b></span>
+          ${action(id, stage)}
+        </div>
+      </li>`;
+    }).join("")}</ul>`
+    : `<div class="rows-empty">${state.filter === "screening" ? "Use Save on a buyer card to keep them here." : "No buyers at this stage yet."}</div>`}
+  </section>`;
+}
+
+function renderConvo(id) {
+  const b = B[id], m = state.matches[id], si = stageIndex(m.stage);
+  m.unread = false;
+  const me = `<div class="logo-tile" style="width:40px;height:40px;font-size:14px;border-radius:6px">${esc(sellerInitials())}</div>`;
+  const next = m.stage === "exchange" ? `<button class="btn btn-primary" data-advance="${id}" aria-label="Request a meeting">${icon("people", 16)}<span class="lbl">Request a meeting</span></button>`
+    : m.stage === "meeting" ? `<button class="btn btn-primary" data-advance="${id}" aria-label="Move to agreement">${icon("hand", 16)}<span class="lbl">Move to agreement</span></button>` : "";
+  const msgs = m.msgs.map(x => x.who === "sys"
+    ? `<div class="sys-msg">${icon("shield", 14)}<span>${esc(x.text)}</span><time>${esc(x.t)}</time></div>`
+    : `<div class="cmsg">${x.who === "me" ? me : avatar(b, 40)}
+        <div class="cmsg-b"><div class="who">${x.who === "me" ? "You" : esc(b.name)} <span>· ${esc(x.t)}</span></div><p>${esc(x.text)}</p>
+        ${x.who === "me" ? `<div class="relay">${icon("check", 12)} Relayed by Mermoz</div>` : ""}</div></div>`).join("");
+  const iSent = m.msgs.some(x => x.who === "me");
+  $("#view").innerHTML = `
+  <section class="card convo">
+    <div class="convo-h">
+      <button class="icon-only" data-back aria-label="Back to pipeline">${icon("chev", 20).replace("<svg", '<svg style="transform:rotate(180deg)"')}</button>
+      <button class="convo-who" data-open="${id}" aria-label="View ${esc(b.name)}’s profile">${avatar(b, 44)}
+        <span><b>${esc(b.name)}</b><small>${esc(b.headline)}</small></span></button>
+      <div class="convo-actions">${next}</div>
+    </div>
+    <div class="convo-stage">
+      <span>Stage ${si + 1} of 4 · <b>${STAGES[si].name}</b></span>
+      <span class="faint">${fit(b).overall}% fit · <button class="link-btn" data-fit="${id}" style="font-size:12px">How it’s calculated</button></span>
+    </div>
+    <div class="convo-body" id="convoBody">
+      <div class="day-sep"><span>Mermoz introduced you</span></div>
+      <details class="shared-card" ${m.msgs.length ? "" : "open"}>
+        <summary class="shared-top">${icon("shield", 16)}<b>Mermoz shared ${esc(b.first)}’s extended answers</b><span class="tog">${icon("chev", 14)}</span></summary>
+        <ul class="qa-list">${b.deep.map(x => `<li><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}</div></li>`).join("")}</ul>
+      </details>
+      ${msgs}
+      ${m.typing ? `<div class="cmsg typing">${avatar(b, 40)}<div class="cmsg-b"><div class="who">${esc(b.first)} <span>· replying through Mermoz</span></div><div class="dots"><i></i><i></i><i></i></div></div></div>` : ""}
+      ${!m.msgs.length && !m.typing ? `<p class="convo-empty">Ask ${esc(b.first)} what matters to you about handing over. Mermoz relays your message and gets an answer, usually within 48 hours.</p>` : ""}
+    </div>
+    <form class="composer" id="composer" data-id="${id}">
+      ${!iSent ? `<div class="suggest">${SUGGESTIONS.map(t => `<button type="button" data-fill-composer="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+      <label class="sr" for="composerInput">Message ${esc(b.first)}</label>
+      <textarea id="composerInput" rows="2" placeholder="Write a message to ${esc(b.first)}…"></textarea>
+      <div class="composer-f">
+        <span class="faint">${icon("shield", 14)} Sent through Mermoz. Your company stays anonymous until you meet.</span>
+        <button class="btn btn-primary" type="submit">Send</button>
+      </div>
+    </form>
+  </section>`;
+}
+
+/* ============================================================
+   COMPARE
+   ============================================================ */
+function renderCompare() {
+  let ids = [...matchIds(), ...state.saved];
+  const narrowed = ids.length >= 2;
+  if (!narrowed) ids = BUYERS.map(b => b.id);
+  ids.sort((a, b) => fit(B[b]).overall - fit(B[a]).overall);
+  const val = (id, k) => k === "overall" ? fit(B[id]).overall : B[id].fit[k];
+  const best = k => Math.max(...ids.map(id => val(id, k)));
+  const score = k => id => {
+    const v = val(id, k);
+    return `<div class="score"><span class="n">${v}${k === "overall" ? "%" : ""}${v === best(k) ? `<em>Highest</em>` : ""}</span><div class="thin"><i style="width:${v}%"></i></div></div>`;
+  };
+  const rows = [
+    ["sec", "Fit with your priorities"],
+    ["Overall fit", score("overall")],
+    ["Can run your company", score("capability")],
+    ["Shares your vision", score("vision")],
+    ["Shares your values", score("values")],
+    ["sec", "Can they run your company?"],
+    ["Largest team led", id => esc(B[id].cap.team)],
+    ["Largest P&L run", id => esc(B[id].cap.pnl)],
+    ["Own equity · financing", id => `${esc(B[id].cap.equity)} · ${esc(B[id].cap.financing)}`],
+    ["Deal experience", id => esc(B[id].cap.deals)],
+    ["sec", "How they see your company"],
+    ["Your employees", id => esc(B[id].vision.employees)],
+    ["When", id => esc(B[id].vision.timing)],
+    ["Your role after the sale", id => esc(B[id].vision.handover)],
+    ["sec", "Who they are"],
+    ["Top values", id => esc(B[id].values.top.join(", "))],
+    ["Would never change", id => esc(B[id].values.never)],
+    ["Point to raise", id => `<span class="raise" style="color:${B[id].watch.tone === "red" ? "var(--pass)" : "var(--save)"}">${esc(B[id].watch.t)}</span>`]
+  ];
+  $("#view").innerHTML = `
+  <section class="card">
+    <div class="page-head">
+      <h1>Compare buyers</h1>
+      <p>${narrowed ? "Buyers in your pipeline, side by side on the same 16 questions." : "All buyers, ranked by fit. Mark buyers as interested or saved to narrow this down."}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">${ids.length} buyers</th>${ids.map(id => `<th scope="col"><button class="cmp-buyer" data-open="${id}">${avatar(B[id], 40)}<span><b>${esc(B[id].name)}</b><small>${esc(B[id].type)}</small></span></button></th>`).join("")}</tr></thead>
+        <tbody>${rows.map(r => r[0] === "sec"
+          ? `<tr class="sec"><th scope="row" colspan="1">${r[1]}</th>${ids.map(() => `<td></td>`).join("")}</tr>`
+          : `<tr><th scope="row">${r[0]}</th>${ids.map(id => `<td>${r[1](id)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   RENDER + EVENTS
+   ============================================================ */
+function renderAll() {
+  document.querySelectorAll(".nav-item[data-tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.tab));
+  renderSide();
+  if (state.tab === "discover") renderDiscover();
+  if (state.tab === "matches") renderBoard();
+  if (state.tab === "compare") renderCompare();
+  renderPanel();
+}
+function setTab(tab) {
+  state.tab = tab;
+  if (tab !== "discover" && !state.selected) state.selected = matchIds()[0] || state.saved[0] || null;
+  closeDrawers();
+  renderAll();
+  $("#view").scrollTop = 0;
+}
+function openPanel() { $("#panel").classList.add("open"); $("#scrim").classList.add("show"); }
+function closeDrawers() { $("#panel").classList.remove("open"); $("#side").classList.remove("open"); $("#scrim").classList.remove("show"); }
+const panelIsDrawer = () => window.matchMedia("(max-width: 1220px)").matches;
+
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("modal-bg")) return closeModal();
+  const t = e.target.closest("button, [data-open], [data-convo]");
+  if (!t) return;
+  if (t.dataset.tab) { if (t.dataset.tab === "matches") state.convo = null; return setTab(t.dataset.tab); }
+  if (t.dataset.act === "undo") return undo();
+  if (t.dataset.act) return decide(t.dataset.act);
+  if (t.dataset.go) return setTab(t.dataset.go);
+  if (t.dataset.fit) return openFit(t.dataset.fit);
+  if (t.dataset.filter) { state.filter = t.dataset.filter; return renderBoard(); }
+  if (t.hasAttribute("data-back")) { state.convo = null; renderAll(); return; }
+  if (t.hasAttribute("data-restart")) { state.pos = 0; state.history = []; renderAll(); return; }
+  if (t.hasAttribute("data-more")) return openPanel();
+  if (t.hasAttribute("data-close-panel")) return closeDrawers();
+  if (t.hasAttribute("data-edit-company")) return openCompanyEditor();
+  if (t.hasAttribute("data-close-modal")) return closeModal();
+  if (t.hasAttribute("data-toggle-pri")) { state.editPri = !state.editPri; renderSide(); if (state.editPri) setTimeout(() => $("#prioInput") && $("#prioInput").focus(), 0); return; }
+  if (t.dataset.rm) {
+    const [p] = SELLER.priorities.splice(+t.dataset.rm, 1);
+    saveSeller(); renderAll(); ok(`Removed “${esc(p.t)}”`); return;
+  }
+  if (t.dataset.fillComposer) {
+    const box = $("#composerInput");
+    if (box) { box.value = t.dataset.fillComposer; box.focus(); }
+    return;
+  }
+  if (t.dataset.likeSaved) {
+    const id = t.dataset.likeSaved;
+    addMatch(id);
+    ok(`${esc(B[id].first)} moved to Exchange. You can message ${esc(B[id].first)} now.`);
+    return openConvo(id);
+  }
+  if (t.dataset.advance) return advance(t.dataset.advance);
+  if (t.dataset.convo) return openConvo(t.dataset.convo);
+  if (t.dataset.open) {
+    const id = t.dataset.open;
+    state.selected = id;
+    if (state.tab === "discover" && state.matches[id]) return openConvo(id);
+    if (state.tab === "discover") state.tab = "matches";
+    closeDrawers();
+    renderAll();
+    if (panelIsDrawer()) openPanel();
+  }
+});
+
+document.addEventListener("change", e => {
+  const s = e.target.closest("[data-lvl]");
+  if (!s) return;
+  SELLER.priorities[+s.dataset.lvl].level = s.value;
+  saveSeller();
+  renderAll();
+});
+
+document.addEventListener("submit", e => {
+  if (e.target.id === "prioAdd") {
+    e.preventDefault();
+    const input = $("#prioInput");
+    const t = input.value.trim();
+    if (!t) return input.focus();
+    SELLER.priorities.push({ t, level: "important" });
+    saveSeller(); renderAll();
+    $("#prioInput") && $("#prioInput").focus();
+    ok(`Added “${esc(t)}”. Mermoz will ask every buyer about it.`);
+    return;
+  }
+  if (e.target.id === "composer") {
+    e.preventDefault();
+    const box = $("#composerInput");
+    const text = box.value.trim();
+    if (!text) return box.focus();
+    sendMessage(e.target.dataset.id, text);
+    const nb = $("#composerInput");
+    if (nb) nb.focus();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.id === "composerInput" && e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    $("#composer").requestSubmit();
+  }
+}, true);
+
+$("#menuBtn").onclick = () => { $("#side").classList.add("open"); $("#scrim").classList.add("show"); };
+$("#scrim").onclick = closeDrawers;
+$("#resetBtn").onclick = () => {
+  gen++;
+  state = initialState();
+  SELLER = clone(DEFAULT_SELLER);
+  try { localStorage.removeItem("releve-seller-v2"); } catch (e) {}
+  closeModal(); closeDrawers(); renderAll(); ok("Demo reset");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("#modalRoot").children.length) { if (e.key === "Escape") closeModal(); return; }
+  if (e.target.matches("textarea, input, select")) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.target.matches("button") && !e.key.startsWith("Arrow")) return;
+  if (e.key === "Escape") return closeDrawers();
+  if (state.tab !== "discover") return;
+  if (e.key === "ArrowRight") { e.preventDefault(); decide("like"); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); decide("pass"); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); decide("save"); }
+  else if (e.key === " ") { e.preventDefault(); setSlide(state.slide + 1); }
+  else if (e.key.toLowerCase() === "z" || e.key === "Backspace") undo();
+});
+
+renderAll();
+</script>
+</body>
+</html>
