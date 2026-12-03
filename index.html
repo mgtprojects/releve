@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mermoz Relève</title>
+<meta name="author" content="Marcos">
+<meta name="description" content="Relève: people-first matching between company founders and buyers for business succession. Concept prototype created by Marcos, 3 December 2026. All rights reserved.">
+<!--
+  Relève · © 2026 Marcos. All rights reserved.
+  Concept, 16-question buyer assessment, fit-scoring method, interface design, text and code
+  created by Marcos and first published on 3 December 2026 at github.com/mgtprojects/releve.
+  Built with the help of Claude (Anthropic). No licence is granted: copying, adapting or
+  presenting this work or a substantially similar version of it as one's own is not permitted
+  without prior written permission. Not affiliated with or endorsed by Mermoz.
+-->
 <style>
 /* Layout: professional-network structure. Fixed top nav, centred three-column body:
    company + priorities (left), deck / pipeline / compare (centre), buyer profile (right).
@@ -159,6 +169,7 @@ p { margin: 0; }
 .empty-note { padding: 8px 16px 16px; font-size: 13px; color: var(--ink-3); }
 .disclaimer { font-size: 11px; color: var(--ink-3); text-align: center; padding: 0 8px; margin: 0; max-width: 46ch; }
 .col-left .disclaimer { text-align: left; }
+.disclaimer b { font-weight: 600; color: var(--ink-2); }
 .left-foot { padding: 6px 8px; font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; }
 
 /* ---------- Discover ---------- */
@@ -611,7 +622,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
     <section class="card" id="prioCard"></section>
     <section class="card" id="convCard"></section>
     <div class="left-foot"><span>8 buyers applied this month</span></div>
-    <p class="disclaimer">Concept prototype for a university business case competition. Not affiliated with or endorsed by Mermoz. All buyers and companies shown are fictional.</p>
+    <p class="disclaimer"><b>© 2026 Marcos. All rights reserved.</b> Relève’s concept, buyer assessment, fit-scoring method, design and code were created by Marcos and first published on 3 December 2026, built with the help of Claude (Anthropic). Copying or presenting this work, or a substantially similar version, as someone else’s is not permitted without written permission.<br><br>Concept prototype for a university business case competition. Not affiliated with or endorsed by Mermoz. All buyers and companies shown are fictional.</p>
   </aside>
 
   <main class="col-main" id="view"></main>
@@ -1380,7 +1391,7 @@ function renderDiscover() {
         <div class="ctl-wrap"><button class="ctl lg like" data-act="like" aria-label="Interested" ${empty ? "disabled" : ""}>${icon("check", 28)}</button><span>Interested</span></div>
       </div>
       <div class="keys"><span><kbd>←</kbd>Pass</span><span><kbd>↑</kbd>Save</span><span><kbd>→</kbd>Interested</span><span><kbd>Space</kbd>Next answer</span></div>
-      <p class="disclaimer">Concept prototype for a university case competition · Not affiliated with Mermoz · Fictional profiles</p>
+      <p class="disclaimer">© 2026 Marcos · Created 3 Dec 2026 · All rights reserved<br>Concept prototype for a university case competition · Not affiliated with Mermoz · Fictional profiles</p>
     </div>`;
   if (!empty) bindDrag($("#view").querySelector(".card-s.top"));
 }
