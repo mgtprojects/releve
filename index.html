@@ -210,12 +210,6 @@ p { margin: 0; }
 .discover { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .deck-meta { width: var(--w); max-width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-2); }
 .deck-meta b { color: var(--ink); font-weight: 600; }
-.deck-meta.has-q { width: auto; justify-content: center; }
-.queue { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
-.q-l { font-size: 12px; color: var(--ink-3); margin-right: 2px; }
-.q-item { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border-radius: 999px; background: var(--surface); box-shadow: var(--card); font-size: 12px; }
-.q-item b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.q-item.bump { animation: bump .45s ease; }
 .deck {
   --h: min(600px, calc(100dvh - var(--nav-h) - 210px));
   position: relative; height: var(--h); width: calc(var(--h) * 0.68); max-width: 100%;
@@ -350,6 +344,26 @@ p { margin: 0; }
 .trust-list li.on i { background: var(--like); border-color: var(--like); color: #fff; }
 .trust-list li:not(.on) { color: var(--ink-3); }
 
+.str-big { display: flex; flex-wrap: wrap; gap: 6px; }
+.str-big span { font-weight: 600; font-size: 15px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.support { margin: 10px 16px 16px; padding: 12px 14px; border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: 0 var(--r) var(--r) 0; }
+.support b { font-size: 14px; font-weight: 600; }
+.support p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); margin: 12px 16px 4px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.facts div { background: var(--surface); padding: 10px 12px; display: grid; gap: 1px; }
+.facts b { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.facts span { font-size: 12px; color: var(--ink-3); }
+.ok-t { font-style: normal; color: var(--like); font-weight: 600; font-size: 13px; }
+.doc-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.doc-list li { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.doc-list li > svg { flex: none; color: var(--brand); }
+.doc-list li div { flex: 1; min-width: 0; display: grid; }
+.doc-list li b { font-size: 14px; font-weight: 600; }
+.doc-list li span { font-size: 12px; color: var(--ink-3); }
+.doc-list.locked li > svg { color: var(--ink-3); }
+.doc-list.locked li b { color: var(--ink-2); }
+.doc-note { padding: 10px 16px 14px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--line); }
+
 /* ---------- Buyer view ---------- */
 .bv { display: grid; gap: 8px; max-width: 720px; margin: 0 auto; }
 .bv-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: #1D2433; color: #fff; font-size: 14px; }
@@ -358,12 +372,29 @@ p { margin: 0; }
 .bv-banner small { display: block; font-size: 12px; opacity: .72; }
 .bv-banner .btn { background: #fff; color: var(--ink); flex: none; }
 .bv-banner .btn:hover { background: #EEF3FF; }
-.bv-top { padding: 20px 20px 16px; display: flex; gap: 16px; align-items: flex-start; }
+.bv-top { padding: 16px 16px 14px; display: flex; gap: 16px; align-items: flex-start; }
 .bv-anon { width: 64px; height: 64px; border-radius: 8px; flex: none; display: grid; place-items: center; background: #E8ECF4; color: var(--brand); }
-.bv-top h1 { font-size: 20px; line-height: 1.25; }
+.bv-top h2 { font-size: 18px; line-height: 1.25; }
+.lst-list { list-style: none; margin: 0; padding: 0; }
+.lst { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 20px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; color: inherit; font: inherit; }
+.lst:hover { background: #FAFAF8; }
+.lst.sel { background: var(--brand-soft); }
+.lst .bv-anon { width: 52px; height: 52px; }
+.lst-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lst-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lst-top b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.you { font-size: 11px; font-weight: 600; color: var(--brand); background: #E3EAF8; padding: 1px 8px; border-radius: 999px; }
+.lst-sub { font-size: 13px; color: var(--ink-2); }
+.lst-pri { font-size: 13px; color: var(--ink); margin-top: 2px; }
+.lst-pri em { font-style: normal; font-weight: 700; color: var(--brand); margin-left: 4px; }
+.lst-meta { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.lst-meta svg { color: var(--like); }
+.lst .chev { color: var(--ink-3); flex: none; }
 .bv-top .sub { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
 .bv-top .by { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--like); margin-top: 8px; }
-.bv-facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; border-top: 1px solid var(--line); }
+.bv-facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.bv-facts div:nth-child(3) { border-left: 0; }
+.bv-facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
 .bv-facts div { padding: 12px 16px; display: grid; gap: 2px; border-left: 1px solid var(--line); }
 .bv-facts div:first-child { border-left: 0; }
 .bv-facts span { font-size: 12px; color: var(--ink-3); }
@@ -394,6 +425,10 @@ p { margin: 0; }
   .lock-list li span { width: auto; flex: 1; }
   .lock-list li i { flex: 0 0 64px; }
   .bv-banner { flex-wrap: wrap; }
+  .bv-banner span { flex-basis: calc(100% - 40px); }
+  .bv-banner .btn { margin-left: 34px; }
+  .lst { padding: 12px 14px; }
+  .lst .bv-anon { display: none; }
 }
 
 /* ---------- Compare ---------- */
@@ -712,6 +747,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4l8.5 5.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v12a.5.5 0 0 1-.5.5H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </defs>
 </svg>
@@ -818,14 +854,13 @@ const BUYERS = [
       { y: "2003–2010", r: "Production Engineer → Ops Manager", o: "Precision parts manufacturer · Lyon" }
     ],
     edu: "INSA Lyon, mechanical engineering",
+    strengths: ["Operations", "Team leadership", "Acquisitions"],
     vision: {
-      culture: "I’d spend my first three months on the shop floor, on every shift. The culture is what your people already do well. My job is to protect it, not redesign it.",
-      employees: "No redundancies in the first 24 months, and I’m happy to put that in writing in the sale agreement.",
-      first: "Listen and learn. Then digitise quoting and scheduling, which is where most firms your size lose margin.",
-      five: "Grow aerospace from 20% to 35% of revenue without leaving the Grenoble site.",
-      change: "Formalise the apprenticeship programme and add a second shift only if orders justify it.",
-      timing: "Ready to sign within 12 months",
-      handover: "Would like you to stay 12–18 months as chair or adviser"
+      timing: "Within 12 months",
+      role: "Stay 12–18 months as chair or adviser",
+      first: "Spend the first months on the shop floor with each shift. Then digitise quoting and scheduling.",
+      five: "Grow aerospace from about 20% to 35% of sales, on the same site.",
+      change: "Formalise the apprenticeship programme. A second shift only if orders justify it."
     },
     values: {
       top: ["Loyalty", "Craftsmanship", "Transparency"],
@@ -833,7 +868,7 @@ const BUYERS = [
       never: "The name on the building and the people who made it.",
       outside: "Ski-touring in Belledonne. I volunteer as a mentor at a technical high school."
     },
-    watch: { tone: "amber", t: "First time as an owner", d: "Strong operator, but she hasn’t run a company as its owner before. Worth asking how she’d handle her first difficult year." },
+    support: { t: "Being an owner", q: "I’ve run plants, but never owned one. I’d value your help with the banks and the main clients in the first year." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2020 we lost 30% of volume in six weeks. We froze hiring and capex but kept every apprentice and every training budget. We were back to full staffing by mid-2021." },
       { q: "How would you introduce yourself to the team on day one?", a: "With you next to me. I’d ask you to introduce me, then I’d spend the day on the floor with each shift lead rather than give a speech." },
@@ -853,14 +888,13 @@ const BUYERS = [
       { y: "1998–2006", r: "CNC Programmer", o: "Started as an apprentice machinist" }
     ],
     edu: "BTS mechanical production, executive programme at EM Lyon",
+    strengths: ["Engineering", "Operations", "Quality"],
     vision: {
-      culture: "A machining shop runs on pride in the work. I’d keep the team leads in place and give them more say in scheduling.",
-      employees: "Every job stays. My two partners cover sales and finance, so nobody in the office is duplicated.",
-      first: "Bring in aerospace certifications (EN 9100) so the shop can bid for the work I know is out there.",
-      five: "Double aerospace revenue and hire 10–15 people locally.",
-      change: "Invest in one 5-axis machine in year one. Everything else waits until I understand the place.",
-      timing: "Ready to sign in 12–24 months",
-      handover: "Would like you to stay 12 months, ideally one day a week after that"
+      timing: "In 12–24 months",
+      role: "Stay 12 months, then one day a week",
+      first: "Get EN 9100 certification so we can bid for aerospace work.",
+      five: "Double aerospace sales and hire 10–15 people locally.",
+      change: "Buy one 5-axis machine in year one. The rest can wait."
     },
     values: {
       top: ["Rigour", "Respect", "Patience"],
@@ -868,7 +902,7 @@ const BUYERS = [
       never: "The apprenticeship places. That’s how I got my start.",
       outside: "Coaches his son’s rugby team. Restores old motorbikes."
     },
-    watch: { tone: "amber", t: "Three partners to align", d: "Decision-making is shared with two partners. Ask how disagreements between them are settled." },
+    support: { t: "Sales", q: "I’ve always had a sales director above me. One of my partners will take this on, but your introductions to clients matter a lot." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "We lost a major client in 2019. We moved people to other lines instead of letting them go and used the quiet months for training." },
       { q: "How would you introduce yourself to the team on day one?", a: "I’d run a machine for the first hour. People need to see I know the job." },
@@ -888,14 +922,13 @@ const BUYERS = [
       { y: "2016–2020", r: "Strategy Consultant", o: "Manufacturing practice" }
     ],
     edu: "HEC Paris MBA, École Centrale engineering",
+    strengths: ["Strategy", "Finance", "Sales & clients"],
     vision: {
-      culture: "I’m moving my family to Grenoble for this. I want to be part of the company, not run it from a dashboard.",
-      employees: "All jobs kept. I’d add a profit-sharing scheme so everyone benefits from growth.",
-      first: "Learn from you and the team. Fix sales: today almost all new business comes from your personal network.",
-      five: "Grow revenue to €12M through new clients in medical and energy.",
-      change: "Build a small sales team. Introduce an ERP once the team is ready for it.",
-      timing: "Ready to sign within 6 months",
-      handover: "Would like you to stay 24 months, and keep a minority stake if you wish"
+      timing: "Within 6 months",
+      role: "Stay 24 months, minority stake optional",
+      first: "Learn the business first. Then build sales beyond your personal network.",
+      five: "Around €12M in sales, with new clients in medical and energy.",
+      change: "Hire one or two salespeople. An ERP later, when the team is ready."
     },
     values: {
       top: ["Ambition", "Learning", "Family"],
@@ -903,7 +936,7 @@ const BUYERS = [
       never: "The quality standards that won you your clients.",
       outside: "Two young kids, marathon runner, plays the piano badly."
     },
-    watch: { tone: "amber", t: "Limited shop-floor experience", d: "Strong on strategy and finance, lighter on running a factory. He asks you to stay 24 months, which fits that gap." },
+    support: { t: "The shop floor", q: "I’ve managed teams and budgets, not machines. That’s why I’m asking you to stay for 24 months." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "At the scale-up we cut marketing spend by half to protect the engineering team. It was the right call for the product." },
       { q: "How would you introduce yourself to the team on day one?", a: "Honestly: I know less about machining than anyone in the room, and I’m here to learn it from them." },
@@ -923,14 +956,13 @@ const BUYERS = [
       { y: "1993–1996", r: "Finance Manager", o: "Regional bank, SME lending" }
     ],
     edu: "ESC Grenoble",
+    strengths: ["Finance", "Acquisitions", "Strategy"],
     vision: {
-      culture: "Each of our companies keeps its own name, its own manager and its own way of working. We share purchasing and nothing else.",
-      employees: "We have never made a redundancy after an acquisition. Our average employee has been with us for 14 years.",
-      first: "Appoint a site manager with you, ideally someone already on your team.",
-      five: "Nothing dramatic. Steady investment in machines and people.",
-      change: "Very little. We buy companies that already work.",
-      timing: "Flexible, anywhere from 6 months to 3 years",
-      handover: "As long as you want to stay, and you choose your successor with us"
+      timing: "Flexible, 6 months to 3 years",
+      role: "Stay as long as you like",
+      first: "Appoint a site manager with you, ideally someone from your team.",
+      five: "Steady investment in machines and people.",
+      change: "Very little. Shared purchasing with our other companies."
     },
     values: {
       top: ["Long-term", "Discretion", "Heritage"],
@@ -938,7 +970,7 @@ const BUYERS = [
       never: "The founder’s name. All three companies we own still carry theirs.",
       outside: "Sits on the board of a regional mountain-rescue foundation."
     },
-    watch: { tone: "amber", t: "Hands-off owner", d: "They won’t run the company day to day. Your successor as site manager matters more than the buyer here." },
+    support: { t: "Choosing a site manager", q: "We don’t run our companies day to day. We’d want to choose the site manager together with you." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2009 we cut dividends to zero for two years so we didn’t have to touch headcount." },
       { q: "How would you introduce yourself to the team on day one?", a: "We wouldn’t. You would, and you’d tell them that nothing changes on Monday." },
@@ -958,14 +990,13 @@ const BUYERS = [
       { y: "2008–2014", r: "Transaction Services", o: "Big Four audit firm" }
     ],
     edu: "ESSEC, CFA",
+    strengths: ["Acquisitions", "Finance", "Strategy"],
     vision: {
-      culture: "We bring a shared management system. Teams keep local autonomy on production.",
-      employees: "Production roles are kept. Some finance and admin roles would be consolidated in Lyon.",
+      timing: "Within 3–6 months",
+      role: "3 months of handover",
       first: "Integrate purchasing, finance and IT into the group within 6 months.",
-      five: "Exit the platform at a valuation 3x entry, in line with the fund’s plan.",
-      change: "Pricing, purchasing and reporting. The Vercors brand would move under the group name over time.",
-      timing: "Ready to sign within 3–6 months",
-      handover: "3 months of handover"
+      five: "Sell the platform at around 3x entry value, as planned with the fund.",
+      change: "Pricing, purchasing and reporting. The brand moves under the group name over time."
     },
     values: {
       top: ["Performance", "Speed", "Scale"],
@@ -973,7 +1004,7 @@ const BUYERS = [
       never: "Production quality.",
       outside: "Sailing, Lyon business angels network."
     },
-    watch: { tone: "red", t: "Conflicts with 3 of your priorities", d: "Plans to move admin roles to Lyon, phase out the Vercors name and resell within 5 years." },
+    support: { t: "Local relationships", q: "Our group team covers finance and IT. Clients and suppliers know you, not us, so the introductions matter." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "We merged back offices across three acquisitions and saved €1.4M a year. Production headcount was unchanged." },
       { q: "How would you introduce yourself to the team on day one?", a: "A group town hall with the integration plan and timeline." },
@@ -993,14 +1024,13 @@ const BUYERS = [
       { y: "2009–2016", r: "Both: Methods & quality engineers", o: "Automotive and energy suppliers" }
     ],
     edu: "Grenoble INP (both)",
+    strengths: ["Engineering", "Quality", "Sales & clients"],
     vision: {
-      culture: "We met on a factory floor. We’d run the company as a pair: Hugo on production, Sophie on clients and engineering.",
-      employees: "Every job kept. We’d create an employee share scheme within three years.",
-      first: "Earn trust. Then win back the energy-sector clients Sophie knows well.",
-      five: "Become the regional reference for small-batch precision parts in energy and medical.",
-      change: "Lean methods on the floor, introduced with the team, not imposed.",
-      timing: "Ready to sign within 12 months",
-      handover: "Would like you to stay 18 months"
+      timing: "Within 12 months",
+      role: "Stay 18 months",
+      first: "Get to know the team, then win back energy-sector clients Sophie has worked with.",
+      five: "Be the go-to regional supplier for small-batch parts in energy and medical.",
+      change: "Lean methods on the floor, introduced with the team."
     },
     values: {
       top: ["Teamwork", "Quality", "Roots"],
@@ -1008,7 +1038,7 @@ const BUYERS = [
       never: "The site in Isère. We live 40 minutes away.",
       outside: "Climbing, a vegetable garden that is too big, two kids."
     },
-    watch: { tone: "amber", t: "Smaller financing base", d: "Equity of €650K is at the low end. Mermoz leasing on machines could close the gap." },
+    support: { t: "Financing", q: "Our own money is €650K, so we’ll need bank debt and probably leasing for machines." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "Hugo reduced scrap by 22% instead of cutting overtime. Same savings, nobody lost income." },
       { q: "How would you introduce yourself to the team on day one?", a: "As two engineers who chose this company because of its people, and who need their help." },
@@ -1028,14 +1058,13 @@ const BUYERS = [
       { y: "2005–2009", r: "Key Account Manager", o: "Steel distributor" }
     ],
     edu: "Mines Saint-Étienne",
+    strengths: ["Sales & clients", "Operations", "Purchasing"],
     vision: {
-      culture: "I took over from a founder myself, so I know what this moment feels like. Both sites keep their own teams and identity.",
-      employees: "All jobs kept at both sites. Some of your machinists could train mine, and the reverse.",
-      first: "Cross-sell: my clients need machined parts, yours need sheet metal.",
-      five: "A two-site group of about 120 people with one shared sales team.",
-      change: "Shared sales and purchasing. Production stays separate.",
-      timing: "Ready to sign within 12 months",
-      handover: "Would like you to stay 12 months"
+      timing: "Within 12 months",
+      role: "Stay 12 months",
+      first: "Cross-sell between our two companies.",
+      five: "A two-site group of about 120 people with one sales team.",
+      change: "Shared sales and purchasing. Production stays separate."
     },
     values: {
       top: ["Proximity", "Craft", "Independence"],
@@ -1043,7 +1072,7 @@ const BUYERS = [
       never: "The independence of the company. No outside fund on the cap table.",
       outside: "Runs a regional network of women industrial leaders."
     },
-    watch: { tone: "amber", t: "Two sites, one CEO", d: "She’d split her time between Saint-Étienne and Grenoble. Ask who runs your site day to day." },
+    support: { t: "Running two sites", q: "I’d need a strong manager on your site day to day, ideally someone already on your team." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2023, with steel prices up 40%, I renegotiated supply contracts and kept prices to clients flat. Margins took the hit, not the team." },
       { q: "How would you introduce yourself to the team on day one?", a: "As someone who was in your position ten years ago, on the other side of the table." },
@@ -1063,14 +1092,13 @@ const BUYERS = [
       { y: "1988–2002", r: "Plant & operations roles", o: "Chemicals and packaging" }
     ],
     edu: "Arts et Métiers",
+    strengths: ["Team leadership", "Operations", "Acquisitions"],
     vision: {
-      culture: "A smaller company should feel like a family. I’d keep it that way.",
-      employees: "Jobs kept. I’d add a strong second-in-command from day one.",
-      first: "Recruit a deputy who can take over from me in time.",
+      timing: "Within 6 months",
+      role: "6 months of handover",
+      first: "Hire a deputy who can take over from me later.",
       five: "Have the company ready for its next owner.",
-      change: "Management processes and reporting.",
-      timing: "Ready to sign within 6 months",
-      handover: "6 months of handover"
+      change: "Management processes and reporting."
     },
     values: {
       top: ["Experience", "Mentoring", "Independence"],
@@ -1078,7 +1106,7 @@ const BUYERS = [
       never: "The quality of service to clients.",
       outside: "Grandfather of four. Keen sailor."
     },
-    watch: { tone: "red", t: "Short ownership horizon", d: "Plans to hold for 7–10 years and relocate from Bordeaux. Your company would face a second transition." },
+    support: { t: "The local network", q: "I’d be moving from Bordeaux and don’t know the Isère network yet." },
     deep: [
       { q: "Describe a time you had to cut costs. What did you protect?", a: "In 2012 I closed one of five plants and moved 80% of its staff to the other sites." },
       { q: "How would you introduce yourself to the team on day one?", a: "With a clear plan and an open-door policy." },
@@ -1295,6 +1323,27 @@ const icon = (id, size = 20) => `<svg width="${size}" height="${size}" aria-hidd
 const fitColor = v => v >= 85 ? "var(--like)" : v >= 72 ? "var(--brand)" : v >= 60 ? "var(--save)" : "var(--pass)";
 const fitHex = v => v >= 85 ? "#46DDA3" : v >= 72 ? "#9DB6F2" : v >= 60 ? "#FFC24D" : "#FF6B70";
 const fitInk = v => v >= 85 ? "#0A7B4F" : v >= 72 ? "#1A47A8" : v >= 60 ? "#A26100" : "#C4262E";
+const priNote = (b, key) => (PRI[b.id] && PRI[b.id][key] ? PRI[b.id][key][1] : "Not answered yet");
+function docsFor(b) {
+  const v = b.verified.join(" ");
+  return [
+    ["CV and career history", "PDF · from the buyer"],
+    /Proof of funds/.test(v) ? ["Proof of funds", "Bank letter · checked by Mermoz"] : /Financing/.test(v) ? ["Financing letter", "Bank pre-assessment · checked by Mermoz"] : null,
+    /References/.test(v) ? ["Two references", "Contact details · called by Mermoz"] : null,
+    ["Full questionnaire answers", "All 16 questions"],
+    ["Interview notes", "Written by your Mermoz adviser"]
+  ].filter(Boolean);
+}
+function docsHTML(b, open) {
+  const docs = docsFor(b);
+  return `<section class="card">
+    <div class="card-head"><h3>${open ? "Documents shared with you" : "Their documents"}</h3>${icon(open ? "doc" : "lock", 18)}</div>
+    <ul class="doc-list ${open ? "" : "locked"}">${docs.map(([t, d]) => `<li>${icon(open ? "doc" : "lock", 18)}<div><b>${t}</b><span>${d}</span></div>${open ? `<button class="link-btn" data-doc="${esc(t)}">View</button>` : ""}</li>`).join("")}</ul>
+    <p class="doc-note">${open
+      ? `View-only and watermarked. ${esc(b.first)} can see which documents you opened.`
+      : `Shared with you when you mark ${esc(b.first)} as Interested. In return, ${esc(b.first)} is invited to sign an NDA and learn your company’s name.`}</p>
+  </section>`;
+}
 function trust(b) {
   const v = b.verified.join(" ");
   const checks = [
@@ -1495,24 +1544,25 @@ function cardHTML(b, depth) {
        </div>
      </div>`,
     `<div class="inner" style="background:${deepBg(b.hue)}">
-       <div class="inner-k">Can they run your company?</div>
-       <div class="inner-title">${esc(b.cap.deals)}</div>
+       <div class="inner-k">Professional experience</div>
+       <div class="str-big">${b.strengths.map(x => `<span>${esc(x)}</span>`).join("")}</div>
        <div class="stats">
          <div class="stat"><span class="v">${esc(b.cap.years)}</span><span class="k">years in industry</span></div>
          <div class="stat"><span class="v">${esc(b.cap.team)}</span><span class="k">largest team led</span></div>
-         <div class="stat"><span class="v">${esc(b.cap.pnl)}</span><span class="k">largest P&amp;L run</span></div>
-         <div class="stat"><span class="v">${esc(b.cap.equity)}</span><span class="k">own equity</span></div>
+         <div class="stat"><span class="v">${esc(b.cap.pnl)}</span><span class="k">largest budget managed</span></div>
+         <div class="stat"><span class="v">${esc(b.cap.equity)}</span><span class="k">own money to invest</span></div>
        </div>
-       <div class="inner-row">${icon("bank", 16)}<span><b>Financing:</b> ${esc(b.cap.financing)}${/Committed|Not needed/.test(b.cap.financing) ? "" : ", pre-assessed by Mermoz"}</span></div>
-       <div class="kv">${b.exp.slice(0, 2).map(e => `<div><span>${esc(e.y)}</span>${esc(e.r)} · ${esc(e.o)}</div>`).join("")}</div>
+       <div class="inner-row">${icon("bank", 16)}<span><b>Financing:</b> ${esc(b.cap.financing)}${trust(b).checks[1][1] ? " · confirmed by Mermoz" : ""}</span></div>
+       <div class="inner-row">${icon("hand", 16)}<span><b>Deals:</b> ${esc(b.cap.deals)}</span></div>
+       <div class="kv"><div><span>Current or last role</span>${esc(b.exp[0].r)} · ${esc(b.exp[0].o)}</div></div>
      </div>`,
     `<div class="inner" style="background:${deepBg(b.hue)}">
-       <div class="inner-k">Their plan for your people</div>
-       <p class="quote">${esc(b.vision.employees)}</p>
+       <div class="inner-k">Their plans · first year</div>
+       <p class="quote">${esc(b.vision.first)}</p>
        <div class="kv">
-         <div><span>First 12 months</span>${esc(b.vision.first)}</div>
-         <div><span>When</span>${esc(b.vision.timing)}</div>
-         <div><span>Your role after the sale</span>${esc(b.vision.handover)}</div>
+         <div><span>Your employees</span>${esc(priNote(b, "jobs"))}</div>
+         <div><span>When they could sign</span>${esc(b.vision.timing)}</div>
+         <div><span>Your role after the sale</span>${esc(b.vision.role)}</div>
        </div>
      </div>`,
     `<div class="inner" style="background:${deepBg(b.hue)}">
@@ -1544,12 +1594,9 @@ function renderDiscover() {
   const ids = state.deck.slice(state.pos, state.pos + 3);
   const left = state.deck.length - state.pos;
   const empty = !ids.length;
-  const queue = state.deck.slice(state.pos + 1);
   $("#view").innerHTML = `
     <div class="discover">
-      <div class="deck-meta ${queue.length ? "has-q" : ""}">${queue.length
-        ? `<div class="queue" aria-label="Up next, ranked by fit"><span class="q-l">Up next</span>${queue.map(id => { const F = fit(B[id]).overall; return `<span class="q-item" data-qid="${id}" title="${esc(B[id].name)} · ${F}% fit">${avatar(B[id], 22)}<b data-v="${F}" style="color:${fitInk(F)}">${F}%</b></span>`; }).join("")}</div>`
-        : `<span><b>Buyers for ${esc(SELLER.name)}</b></span><span>${left} to review</span>`}</div>
+      <div class="deck-meta"><span><b>Buyers for ${esc(SELLER.name)}</b></span><span>${left} to review</span></div>
       <div class="deck" id="deck">
         ${empty ? `<div class="deck-empty"><div>
             <h3>You’ve seen every buyer</h3>
@@ -1764,7 +1811,7 @@ function openFit(id) {
             <p>Every buyer answers the same 16 questions. A Mermoz adviser scores the answers, then checks them against what matters to you.</p></div>
           <div class="fx-h">1. Score from their answers</div>
           <table class="fx-table">
-            ${row("Can run your company", b.fit.capability, WEIGHTS.capability)}
+            ${row("Relevant experience", b.fit.capability, WEIGHTS.capability)}
             ${row("Shares your vision", b.fit.vision, WEIGHTS.vision)}
             ${row("Shares your values", b.fit.values, WEIGHTS.values)}
             <tr class="total"><td>Answers score</td><td></td><td>${F.base.toFixed(1)}</td></tr>
@@ -1841,7 +1888,7 @@ function panelHTML(id) {
     <div class="fit-sum"><div class="fit-num" style="color:${fitColor(F.overall)}">${F.overall}<small>%</small></div>
       <p>${F.off ? `${F.adj.filter(x => x.pts).length} point${F.adj.filter(x => x.pts).length > 1 ? "s" : ""} to discuss against your priorities.` : "No conflicts with your priorities."}</p></div>
     <div class="fit-rows">
-      ${bar("Can run your company", b.fit.capability)}
+      ${bar("Relevant experience", b.fit.capability)}
       ${bar("Shares your vision", b.fit.vision)}
       ${bar("Shares your values", b.fit.values)}
     </div>
@@ -1849,34 +1896,54 @@ function panelHTML(id) {
 
   ${matched ? threadHTML(id) : ""}
 
-  <section class="card">
-    <div class="callout ${b.watch.tone === "red" ? "red" : "amber"}">${icon("info", 20)}<div><b>${esc(b.watch.t)}</b><p>${esc(b.watch.d)}</p></div></div>
-  </section>
+  ${(() => {
+    const diff = F.adj.filter(x => x.status === "conflict" || x.status === "partial");
+    if (!diff.length) return "";
+    const red = diff.some(x => x.status === "conflict");
+    return `<section class="card"><div class="callout ${red ? "red" : "amber"}">${icon("info", 20)}<div>
+      <b>Differs on ${diff.length} of your priorities</b>
+      <p>${diff.map(x => esc(x.p.t)).join(" · ")}. From their questionnaire answers.</p></div></div></section>`;
+  })()}
 
   <section class="card">
-    <div class="card-head"><h3>Can they run your company?</h3></div>
+    <div class="card-head"><h3>Where they’d want your help</h3></div>
+    <p class="card-sub">Their answer to “What would you need from the seller?”</p>
+    <div class="support"><b>${esc(b.support.t)}</b><p>“${esc(b.support.q)}”</p></div>
+  </section>
+
+  ${docsHTML(b, matched)}
+
+  <section class="card">
+    <div class="card-head"><h3>Professional experience</h3></div>
+    <div class="sub-head" style="font-weight:400;font-size:13px;color:var(--ink-2)">Main strengths, chosen by ${esc(b.first)}</div>
+    <div class="pills">${b.strengths.map(v => `<span>${esc(v)}</span>`).join("")}</div>
+    <div class="facts">
+      <div><b>${esc(b.cap.years)}</b><span>years in industry</span></div>
+      <div><b>${esc(b.cap.team)}</b><span>largest team led</span></div>
+      <div><b>${esc(b.cap.pnl)}</b><span>largest budget managed</span></div>
+      <div><b>${esc(b.cap.equity)}</b><span>own money to invest</span></div>
+    </div>
     <ul class="hi-list">
-      <li>${icon("clock", 20)}<span>${esc(b.cap.years)} years in industry</span></li>
-      <li>${icon("people", 20)}<span>Has led teams of up to ${esc(b.cap.team)} people</span></li>
-      <li>${icon("chart", 20)}<span>Largest P&amp;L run: ${esc(b.cap.pnl)}</span></li>
-      <li>${icon("euro", 20)}<span>Own equity ${esc(b.cap.equity)} · financing ${esc(b.cap.financing)}</span></li>
+      <li>${icon("bank", 20)}<span>Financing ${esc(b.cap.financing)}${trust(b).checks[1][1] ? ` <em class="ok-t">· confirmed by Mermoz</em>` : ""}</span></li>
       <li>${icon("hand", 20)}<span>${esc(b.cap.deals)}</span></li>
     </ul>
     <hr class="divider">
-    <div class="sub-head">Experience</div>
+    <div class="sub-head">Career</div>
     <ul class="exp-list">${b.exp.map(e => `<li><span class="org-tile">${icon("brief", 20)}</span><div><div class="role">${esc(e.r)}</div><div class="org">${esc(e.o)}</div><div class="yr">${esc(e.y)}</div></div></li>`).join("")}
       <li><span class="org-tile">${icon("school", 20)}</span><div><div class="role">Education</div><div class="org">${esc(b.edu)}</div></div></li></ul>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>How they see your company</h3></div>
-    <ul class="qa-list">
-      <li><div class="q">Company culture</div><div class="a">${esc(b.vision.culture)}</div></li>
-      <li><div class="q">Your employees</div><div class="a">${esc(b.vision.employees)}</div></li>
-      <li><div class="q">First 12 months</div><div class="a">${esc(b.vision.first)}</div></li>
+    <div class="card-head"><h3>Their plans for your company</h3></div>
+    <div class="sub-head" style="font-weight:400;font-size:13px;color:var(--ink-2)">On what matters to you</div>
+    <ul class="fx-pri" style="padding:4px 16px 6px">${F.adj.map(x => `<li><span class="ic ${x.status}">${icon(x.status === "meets" ? "check" : x.status === "open" ? "info" : "close", 12)}</span><div class="tx"><b>${esc(x.p.t)}</b><p>${esc(x.note)}</p></div></li>`).join("")}</ul>
+    <hr class="divider">
+    <ul class="qa-list" style="padding-top:8px">
+      <li><div class="q">When they could sign</div><div class="a">${esc(b.vision.timing)}</div></li>
+      <li><div class="q">Your role after the sale</div><div class="a">${esc(b.vision.role)}</div></li>
+      <li><div class="q">First year, in their words</div><div class="a">${esc(b.vision.first)}</div></li>
       <li><div class="q">In five years</div><div class="a">${esc(b.vision.five)}</div></li>
       <li><div class="q">What they would change</div><div class="a">${esc(b.vision.change)}</div></li>
-      <li><div class="q">Timing and your role after the sale</div><div class="a">${esc(b.vision.timing)}. ${esc(b.vision.handover)}.</div></li>
     </ul>
   </section>
 
@@ -1890,11 +1957,15 @@ function panelHTML(id) {
     </ul>
   </section>
 
-  <p class="pf-foot">Every buyer answers the same 16 questions, so you compare people on the same terms.</p>`;
+  <p class="pf-foot">Every buyer fills in the same questionnaire, so you compare people on the same terms. Mermoz checks identity, financing and references. Everything else is in the buyer’s own words.</p>`;
 }
 
 function renderPanel() {
-  if (state.tab === "buyer") { $("#panel").innerHTML = buyerSidePanel(); $("#panel").dataset.id = "buyer"; return; }
+  if (state.tab === "buyer") {
+    const panel = $("#panel"), key = "bv-" + (state.bvSel || "self");
+    const keep = panel.dataset.id === key ? panel.scrollTop : 0;
+    panel.innerHTML = teaserPanel(state.bvSel); panel.dataset.id = key; panel.scrollTop = keep; return;
+  }
   let id = null;
   if (state.tab === "discover") id = state.deck[state.pos] || null;
   else id = state.convo || state.selected || matchIds()[0] || state.saved[0] || null;
@@ -2015,22 +2086,24 @@ function renderCompare() {
   const rows = [
     ["sec", "Fit with your priorities"],
     ["Overall fit", score("overall")],
-    ["Can run your company", score("capability")],
+    ["Relevant experience", score("capability")],
     ["Shares your vision", score("vision")],
     ["Shares your values", score("values")],
-    ["sec", "Can they run your company?"],
+    ["Differs on your priorities", id => { const d = fit(B[id]).adj.filter(x => x.status === "conflict" || x.status === "partial"); return d.length ? `<span class="raise" style="color:${d.some(x => x.status === "conflict") ? "var(--pass)" : "var(--save)"}">${d.map(x => esc(x.p.t)).join(", ")}</span>` : `<span class="faint">None</span>`; }],
+    ["sec", "Professional experience"],
+    ["Main strengths", id => esc(B[id].strengths.join(", "))],
     ["Largest team led", id => esc(B[id].cap.team)],
-    ["Largest P&L run", id => esc(B[id].cap.pnl)],
-    ["Own equity · financing", id => `${esc(B[id].cap.equity)} · ${esc(B[id].cap.financing)}`],
+    ["Largest budget managed", id => esc(B[id].cap.pnl)],
+    ["Own money · financing", id => `${esc(B[id].cap.equity)} · ${esc(B[id].cap.financing)}`],
     ["Deal experience", id => esc(B[id].cap.deals)],
-    ["sec", "How they see your company"],
-    ["Your employees", id => esc(B[id].vision.employees)],
-    ["When", id => esc(B[id].vision.timing)],
-    ["Your role after the sale", id => esc(B[id].vision.handover)],
+    ["sec", "Their plans"],
+    ["Your employees", id => esc(priNote(B[id], "jobs"))],
+    ["When they could sign", id => esc(B[id].vision.timing)],
+    ["Your role after the sale", id => esc(B[id].vision.role)],
     ["sec", "Who they are"],
     ["Top values", id => esc(B[id].values.top.join(", "))],
     ["Would never change", id => esc(B[id].values.never)],
-    ["Point to raise", id => `<span class="raise" style="color:${B[id].watch.tone === "red" ? "var(--pass)" : "var(--save)"}">${esc(B[id].watch.t)}</span>`]
+    ["Where they’d want help", id => esc(B[id].support.t)]
   ];
   $("#view").innerHTML = `
   <section class="card">
@@ -2081,13 +2154,6 @@ function tweenBadge(el, to) {
 }
 function liveUpdate() {
   document.querySelectorAll(".card-s .fit-badge").forEach(el => tweenBadge(el, fit(B[el.dataset.fit]).overall));
-  document.querySelectorAll(".q-item").forEach(el => {
-    const F = fit(B[el.dataset.qid]).overall, n = el.querySelector("b");
-    if (+n.dataset.v === F) return;
-    n.dataset.v = F; n.textContent = `${F}%`; n.style.color = fitInk(F);
-    el.title = `${B[el.dataset.qid].name} · ${F}% fit`;
-    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
-  });
   if (state.tab === "matches" && !state.convo) renderBoard();
   if (state.tab === "compare") renderCompare();
   if (state.tab === "buyer") renderBuyerView();
@@ -2103,28 +2169,14 @@ const ordinal = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th
 function commitWeights() {
   saveSeller();
   const before = liveStart || snapshot();
-  const oldQ = state.deck.slice(state.pos + 1);
-  const xs = {};
-  document.querySelectorAll(".q-item").forEach(el => { xs[el.dataset.qid] = el.getBoundingClientRect().left; });
+  const oldQ = state.deck.slice(state.pos + 1).join();
   rerank();
-  const newQ = state.deck.slice(state.pos + 1);
-  const moved = oldQ.join() !== newQ.join();
-  if (state.tab === "discover") {
-    renderDiscover();
-    document.querySelectorAll(".q-item").forEach(el => {
-      const x = xs[el.dataset.qid];
-      const dx = x == null ? 0 : x - el.getBoundingClientRect().left;
-      if (dx) el.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.25,1)" });
-    });
-  }
+  const moved = oldQ !== state.deck.slice(state.pos + 1).join();
+  if (state.tab === "discover") renderDiscover();
   renderPanel();
-  let top = null;
-  BUYERS.forEach(b => { const d = fit(b).overall - before[b.id]; if (d && (!top || Math.abs(d) > Math.abs(top.d))) top = { b, d }; });
-  if (top) {
-    const qi = newQ.indexOf(top.b.id), oi = oldQ.indexOf(top.b.id);
-    const where = qi >= 0 && qi !== oi ? `, now ${ordinal(qi + 1)} in your queue` : "";
-    ok(`${esc(top.b.first)}: ${before[top.b.id]}% → ${fit(top.b).overall}%${where}${moved ? " · queue re-ranked by fit" : ""}`);
-  }
+  // Name no upcoming buyer: seeing their score before their card would bias the swipe.
+  const changed = BUYERS.filter(b => fit(b).overall !== before[b.id]).length;
+  if (changed) ok(`Fit updated for ${changed} buyer${changed > 1 ? "s" : ""}${moved ? " · buyers you haven’t seen yet are now ordered by fit" : ""}`);
   clearTimeout(liveClear);
   liveClear = setTimeout(() => {
     liveStart = null;
@@ -2180,79 +2232,106 @@ function foundedBand(v) {
   if (!y) return "Not given";
   return y < 1990 ? "Before 1990" : `${Math.floor(y / 10) * 10}s`;
 }
-const GENERIC = /^(ateliers?|les?|la|de|des|du|et|and|the|sas|sarl|sa|group|groupe|industries|industrie|company|co|&)$/i;
-function redact(text) {
+const GENERIC = /^(ateliers?|les?|la|de|des|du|et|and|the|sas|sarl|sa|group|groupe|industries|industrie|company|co|distribution|tissages|&)$/i;
+function redact(text, name = SELLER.name) {
   let out = esc(text);
-  const words = SELLER.name.split(/\s+/).filter(w => w.length > 2 && !GENERIC.test(w));
-  [SELLER.name, ...words].forEach(w => {
+  const words = name.split(/\s+/).filter(w => w.length > 2 && !GENERIC.test(w));
+  [name, ...words].forEach(w => {
     const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
     out = out.replace(re, `<span class="redact" aria-label="hidden"></span>`);
   });
   return out;
 }
+/* Other founders' listings, so the buyer side looks like a real marketplace. All fictional. */
+const LISTINGS = [
+  { id: "cold", name: "Froid Garonne", sector: "Commercial refrigeration, installation and maintenance", city: "Toulouse", staff: "23", revenue: "€3.4M", founded: "1996", posted: "3 days ago", interest: 5,
+    desc: "Installs and services cold rooms for supermarkets, restaurants and food producers. About 400 maintenance contracts, most renewed every year. The founder still handles the largest accounts.",
+    priorities: [{ t: "Keep the technicians together", weight: 9 }, { t: "Honour every maintenance contract", weight: 8 }, { t: "Founder stays 6 months to hand over clients", weight: 6 }, { t: "Sale within 12 months", weight: 5 }] },
+  { id: "textile", name: "Tissages Delval", sector: "Technical textiles for medical and sportswear", city: "Roubaix", staff: "86", revenue: "€14.2M", founded: "1972", posted: "1 week ago", interest: 9,
+    desc: "Knits and coats technical fabrics for orthopaedic supports and sportswear brands. Exports 40% of production. Owned by the same family for two generations.",
+    priorities: [{ t: "Keep production in Roubaix", weight: 10 }, { t: "Keep the Delval name", weight: 7 }, { t: "Keep exporting", weight: 5 }, { t: "Family keeps a seat on the board", weight: 3 }] },
+  { id: "bio", name: "Bio Armor Distribution", sector: "Organic food wholesale to shops and restaurants", city: "Rennes", staff: "14", revenue: "€6.1M", founded: "2004", posted: "2 weeks ago", interest: 3,
+    desc: "Supplies around 600 independent organic shops and restaurants in western France from one warehouse. Sales are led by the founder.",
+    priorities: [{ t: "Stay independent of supermarket groups", weight: 9 }, { t: "Keep the warehouse team", weight: 8 }, { t: "Founder steps back within 3 months", weight: 4 }] }
+];
+const listing = id => id === "self" || !id
+  ? { id: "self", self: true, name: SELLER.name, sector: SELLER.sector, city: SELLER.city, staff: SELLER.staff, revenue: SELLER.revenue, founded: SELLER.founded, desc: SELLER.desc, priorities: SELLER.priorities, posted: "this month", interest: 8 }
+  : LISTINGS.find(l => l.id === id);
+const byWeight = L => [...L.priorities].sort((a, b) => b.weight - a.weight);
+
 function renderBuyerView() {
-  const S = SELLER;
-  const pri = [...S.priorities].sort((a, b) => b.weight - a.weight);
+  const sel = state.bvSel || "self";
+  const all = [listing("self"), ...LISTINGS];
   $("#view").innerHTML = `
   <div class="bv">
-    <div class="bv-banner">${icon("eye", 22)}<span><b>You’re seeing what buyers see</b><small>Your name, address and numbers stay hidden until you accept a buyer and they sign an NDA.</small></span>
+    <div class="bv-banner">${icon("eye", 22)}<span><b>You’re seeing what buyers see</b><small>Founders stay anonymous. Names, addresses and accounts are only shared after the founder accepts a buyer and an NDA is signed.</small></span>
       <button class="btn" data-tab="discover">Back to seller view</button></div>
     <section class="card">
-      <div class="bv-top">
-        <div class="bv-anon">${icon("building", 30)}</div>
-        <div>
-          <h1>${esc(S.sector || "Company for sale")}</h1>
-          <div class="sub">Founder-owned company in ${esc(regionOf(S.city))}, looking for a successor</div>
-          <div class="by">${icon("shield", 14)} Represented by Mermoz · accounts reviewed</div>
-        </div>
+      <div class="page-head">
+        <h1>Companies looking for a successor</h1>
+        <p>${all.length} companies match this buyer’s search. Each one is represented by Mermoz.</p>
       </div>
-      <div class="bv-facts">
-        <div><span>Region</span><b>${esc(regionOf(S.city))}</b></div>
-        <div><span>Employees</span><b>${esc(staffBand(S.staff))}</b></div>
-        <div><span>Revenue</span><b>${esc(revenueBand(S.revenue))}</b></div>
-        <div><span>Founded</span><b>${esc(foundedBand(S.founded))}</b></div>
-      </div>
-      ${S.desc ? `<p class="bv-desc">${redact(S.desc)}</p>` : ""}
+      <ul class="lst-list">${all.map(L => {
+        const top = byWeight(L)[0];
+        return `<li><button class="lst ${L.id === sel ? "sel" : ""}" data-lst="${L.id}">
+          <span class="bv-anon">${icon("building", 24)}</span>
+          <span class="lst-main">
+            <span class="lst-top"><b>${esc(L.sector || "Company for sale")}</b>${L.self ? `<span class="you">Your company</span>` : ""}</span>
+            <span class="lst-sub">${esc(regionOf(L.city))} · ${esc(staffBand(L.staff))} staff · ${esc(revenueBand(L.revenue))} · ${esc(foundedBand(L.founded))}</span>
+            ${top ? `<span class="lst-pri">Top priority: ${redact(top.t, L.name)} <em>${top.weight}/10</em></span>` : ""}
+            <span class="lst-meta">${icon("shield", 13)} Represented by Mermoz · ${L.interest} buyers interested · posted ${esc(L.posted)}</span>
+          </span>
+          <span class="chev">${icon("chev", 18)}</span>
+        </button></li>`;
+      }).join("")}</ul>
     </section>
-    <section class="card">
-      <div class="card-head"><h3>What the founder cares about</h3></div>
-      <p class="card-sub">Your fit is scored against these. Ranked by how much they matter.</p>
-      <ul class="bv-pri">${pri.map(p => `<li><span>${redact(p.t)}</span>${wBar(p.weight)}<span class="wnum">${p.weight}<small>/10</small></span></li>`).join("") || `<li>No priorities shared yet.</li>`}</ul>
-      <p class="bv-note">Mermoz asks every buyer how they would handle each point. Your answers decide your fit score.</p>
-    </section>
-    <section class="card">
-      <div class="card-head"><h3>Unlocked after an NDA</h3>${icon("lock", 18)}</div>
-      <ul class="lock-list">
-        <li>${icon("lock", 16)}<span>Company name and address</span><i></i></li>
-        <li>${icon("lock", 16)}<span>Three years of accounts</span><i></i></li>
-        <li>${icon("lock", 16)}<span>Clients and contracts</span><i></i></li>
-        <li>${icon("lock", 16)}<span>Team and data room</span><i></i></li>
-      </ul>
-      <div class="steps">
-        <div class="on"><i></i><b>Teaser</b>Anonymous</div>
-        <div><i></i><b>Interest</b>Founder accepts</div>
-        <div><i></i><b>NDA</b>Signed via Mermoz</div>
-        <div><i></i><b>Reveal</b>Name and data room</div>
-      </div>
-      <div class="bv-cta"><p>The founder only sees buyers who passed Mermoz’s checks, and decides who learns their name.</p>
-        <button class="btn btn-primary" data-bv-interest>Express interest</button></div>
-    </section>
-    <p class="disclaimer" style="margin:8px auto 0">© 2026 Marcos · Concept prototype · Fictional company</p>
+    <p class="disclaimer" style="margin:8px auto 0">© 2026 Marcos · Concept prototype · All companies are fictional</p>
   </div>`;
 }
-function buyerSidePanel() {
+function teaserPanel(id) {
+  const L = listing(id);
   return `
   <div class="close-row"><button class="icon-only" data-close-panel aria-label="Close">${icon("close", 18)}</button></div>
   <section class="card">
-    <div class="card-head"><h3>Why your name stays hidden</h3></div>
-    <ul class="hi-list" style="padding-top:10px">
-      <li>${icon("lock", 20)}<span>Staff, clients and competitors can’t find out you’re selling.</span></li>
-      <li>${icon("shield", 20)}<span>Only buyers who passed Mermoz’s identity and financing checks see this teaser.</span></li>
-      <li>${icon("hand", 20)}<span>You choose who learns your name, and only after they sign an NDA.</span></li>
-      <li>${icon("pencil", 20)}<span>Change your profile or priorities and this teaser updates straight away.</span></li>
-    </ul>
+    <div class="bv-top">
+      <div class="bv-anon">${icon("building", 30)}</div>
+      <div>
+        <h2>${esc(L.sector || "Company for sale")}</h2>
+        <div class="sub">Founder-owned company in ${esc(regionOf(L.city))}</div>
+        <div class="by">${icon("shield", 14)} Represented by Mermoz · accounts reviewed</div>
+      </div>
+    </div>
+    <div class="bv-facts">
+      <div><span>Region</span><b>${esc(regionOf(L.city))}</b></div>
+      <div><span>Employees</span><b>${esc(staffBand(L.staff))}</b></div>
+      <div><span>Revenue</span><b>${esc(revenueBand(L.revenue))}</b></div>
+      <div><span>Founded</span><b>${esc(foundedBand(L.founded))}</b></div>
+    </div>
+    ${L.desc ? `<p class="bv-desc">${redact(L.desc, L.name)}</p>` : ""}
   </section>
-  <section class="card card-pad"><p class="muted" style="font-size:13px">8 buyers applied this month. 6 of them are looking in ${esc(regionOf(SELLER.city))}.</p></section>`;
+  <section class="card">
+    <div class="card-head"><h3>What the founder cares about</h3></div>
+    <p class="card-sub">Ranked by how much each one matters, from 1 to 10.</p>
+    <ul class="bv-pri">${byWeight(L).map(p => `<li><span>${redact(p.t, L.name)}</span>${wBar(p.weight)}<span class="wnum">${p.weight}<small>/10</small></span></li>`).join("") || `<li>No priorities shared yet.</li>`}</ul>
+    <p class="bv-note">Mermoz asks every buyer how they would handle each point. Your answers set your fit score with this founder.</p>
+  </section>
+  <section class="card">
+    <div class="card-head"><h3>Unlocked after an NDA</h3>${icon("lock", 18)}</div>
+    <ul class="lock-list">
+      <li>${icon("lock", 16)}<span>Company name and address</span><i></i></li>
+      <li>${icon("lock", 16)}<span>Three years of accounts</span><i></i></li>
+      <li>${icon("lock", 16)}<span>Clients and contracts</span><i></i></li>
+      <li>${icon("lock", 16)}<span>Team and data room</span><i></i></li>
+    </ul>
+    <div class="steps">
+      <div class="on"><i></i><b>Teaser</b>Anonymous</div>
+      <div><i></i><b>Interest</b>Founder accepts</div>
+      <div><i></i><b>NDA</b>Signed via Mermoz</div>
+      <div><i></i><b>Reveal</b>Name, data room</div>
+    </div>
+    <div class="bv-cta"><p>The founder sees your verified profile and decides whether to go further.</p>
+      <button class="btn btn-primary" data-bv-interest>Express interest</button></div>
+  </section>`;
 }
 
 /* ============================================================
@@ -2301,6 +2380,13 @@ document.addEventListener("click", e => {
     t.setAttribute("aria-expanded", state.coOpen);
     return;
   }
+  if (t.dataset.lst) {
+    state.bvSel = t.dataset.lst;
+    renderBuyerView(); renderPanel();
+    if (panelIsDrawer()) openPanel();
+    return;
+  }
+  if (t.dataset.doc) return toast(`${icon("doc", 18)}<span>Opens a view-only, watermarked copy of “${esc(t.dataset.doc)}”. Not included in this prototype.</span>`);
   if (t.hasAttribute("data-bv-interest")) return toast(`${icon("info", 18)}<span>The founder gets the buyer’s verified profile through Mermoz and decides whether to share their name.</span>`);
   if (t.dataset.rm) {
     const [p] = SELLER.priorities.splice(+t.dataset.rm, 1);
