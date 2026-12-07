@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mermoz Relève</title>
 <meta name="author" content="Marcos">
+<meta name="theme-color" content="#1A47A8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A47A8'/%3E%3Ccircle cx='12' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='16' r='7' fill='none' stroke='%239DB6F2' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Relève">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Relève">
+<meta property="og:title" content="Relève · Where a founder chooses their successor">
+<meta property="og:description" content="People-first matching for business succession. Founders choose from assessed buyers, scored on what matters to them. Concept prototype.">
+<meta property="og:url" content="https://mgtprojects.github.io/releve/">
+<meta property="og:image" content="https://mgtprojects.github.io/releve/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Relève: where a founder chooses their successor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relève · Where a founder chooses their successor">
+<meta name="twitter:description" content="People-first matching for business succession. Concept prototype.">
+<meta name="twitter:image" content="https://mgtprojects.github.io/releve/og.png">
 <meta name="description" content="Relève: people-first matching between company founders and buyers for business succession. Concept prototype created by Marcos, 3 December 2026. All rights reserved.">
 <!--
   Relève · © 2026 Marcos. All rights reserved.
@@ -383,6 +405,23 @@ p { margin: 0; }
 .doc-wm { position: absolute; inset: -60%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 38px 34px; transform: rotate(-30deg); pointer-events: none; opacity: .08; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .doc-f { justify-content: flex-start; font-size: 12px; color: var(--ink-2); }
 .doc-f span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Welcome (first visit only; remove this block and showWelcome() to drop it) ---------- */
+.welcome { width: min(440px, 100%); overflow: hidden; }
+.wl-top { padding: 28px 28px 20px; background: linear-gradient(160deg, #1A47A8 0%, #12306F 100%); color: #fff; }
+.wl-top .logo-tile { width: 52px; height: 52px; font-size: 18px; background: #fff; color: var(--brand); border-radius: 10px; }
+.wl-k { font-size: 13px; opacity: .75; margin-top: 16px; }
+.wl-top h2 { font-size: 26px; line-height: 1.15; margin-top: 2px; }
+.wl-sub { font-size: 15px; line-height: 1.45; opacity: .92; margin-top: 10px; }
+.wl-steps { list-style: none; margin: 0; padding: 8px 24px 4px; }
+.wl-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.wl-steps li:first-child { border-top: 0; }
+.wl-steps li > svg { flex: none; color: var(--brand); margin-top: 2px; }
+.wl-steps b { display: block; font-size: 15px; font-weight: 600; }
+.wl-steps span { display: block; font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+.wl-f { padding: 8px 24px 20px; display: grid; gap: 8px; text-align: center; }
+.wl-f .btn { min-height: 46px; font-size: 15px; }
+.wl-f p { font-size: 11px; color: var(--ink-3); }
 
 /* ---------- Buyer view ---------- */
 .bv { display: grid; gap: 8px; max-width: 720px; margin: 0 auto; }
@@ -2565,6 +2604,38 @@ document.addEventListener("keydown", e => {
 });
 
 renderAll();
+
+/* First visit only: sets the scene for someone opening the link cold (e.g. from the QR code).
+   Add ?welcome to the URL to show it again. */
+function showWelcome() {
+  const S = SELLER, years = new Date().getFullYear() - parseInt(S.founded, 10);
+  const town = String(S.city || "").split(",")[0];
+  $("#modalRoot").innerHTML = `
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="wlt">
+      <div class="modal welcome">
+        <div class="wl-top">
+          <div class="logo-tile">${esc(sellerInitials())}</div>
+          <p class="wl-k">Imagine you’re the founder of</p>
+          <h2 id="wlt">${esc(S.name)}</h2>
+          <p class="wl-sub">${esc(S.staff)} employees${town ? ` in ${esc(town)}` : ""}${years > 0 && years < 150 ? `, built over ${years} years` : ""}. You’re ready to hand it over, but only to the right person.</p>
+        </div>
+        <ul class="wl-steps">
+          <li>${icon("cards", 22)}<div><b>Meet assessed buyers</b><span>Swipe right if you’d like to talk to them, left to pass.</span></div></li>
+          <li>${icon("chart", 22)}<div><b>See why they fit</b><span>Every score is measured against what matters to you. Tap the fit % to see how.</span></div></li>
+          <li>${icon("lock", 22)}<div><b>Stay anonymous</b><span>Buyers only learn your name once you both sign an NDA.</span></div></li>
+        </ul>
+        <div class="wl-f">
+          <button class="btn btn-primary btn-block" data-close-modal>Choose your successor</button>
+          <p>Concept prototype · fictional profiles</p>
+        </div>
+      </div>
+    </div>`;
+}
+(() => {
+  let seen = false;
+  try { seen = localStorage.getItem("releve-welcome") === "1"; localStorage.setItem("releve-welcome", "1"); } catch (e) {}
+  if (!seen || /[?&]welcome\b/.test(location.search)) showWelcome();
+})();
 </script>
 </body>
 </html>
