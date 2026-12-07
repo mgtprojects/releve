@@ -713,10 +713,9 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
   .col-left.open { transform: none; box-shadow: 16px 0 48px rgba(0,0,0,.2); }
   .nav-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .nav-items { position: fixed; left: 0; right: 0; bottom: 0; height: calc(58px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; z-index: 40; }
-  .nav-item { flex: 1; min-width: 0; }
+  .nav-item { flex: 1; min-width: 0; padding: 0 2px; white-space: nowrap; font-size: 11.5px; }
   .nav-item[aria-selected="true"]::after { top: 0; bottom: auto; }
   .nav-item.only-mobile { display: grid; }
-  .nav-item[data-tab="buyer"] { display: none; }
   .nav-sep { display: none; }
   .keys, .deck-meta { display: none; }
   .deck { --h: min(560px, calc(100dvh - var(--nav-h) - 58px - 130px)); width: min(calc(var(--h) * 0.68), 100%); }
