@@ -364,6 +364,26 @@ p { margin: 0; }
 .doc-list.locked li b { color: var(--ink-2); }
 .doc-note { padding: 10px 16px 14px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--line); }
 
+.idstate { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.idstate.on { color: var(--like); }
+.guard { display: flex; gap: 10px; padding: 12px; border-radius: var(--r); background: var(--save-soft); font-size: 13px; }
+.guard > svg { flex: none; color: var(--save); margin-top: 1px; }
+.guard b { display: block; font-size: 14px; font-weight: 600; }
+.guard p { color: var(--ink-2); margin-top: 2px; }
+.guard-a { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.opened { font-style: normal; font-size: 11px; font-weight: 600; color: var(--like); margin-right: 8px; }
+.doc-modal { width: min(620px, 100%); }
+.doc-stage { background: #E9E7E2; padding: 24px; display: grid; place-items: center; overflow-y: auto; }
+.doc-page { position: relative; width: min(380px, 100%); aspect-ratio: 1 / 1.414; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.16); display: grid; place-items: center; text-align: center; overflow: hidden; padding: 40px 28px; user-select: none; -webkit-user-select: none; }
+.doc-page h3 { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.doc-page p { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+.doc-page p.doc-ph { font-size: 12px; color: var(--ink-3); margin-top: 18px; }
+.doc-head { position: absolute; top: 18px; left: 22px; right: 22px; display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-3); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.doc-foot { position: absolute; bottom: 16px; left: 0; right: 0; font-size: 10px; color: var(--ink-3); }
+.doc-wm { position: absolute; inset: -60%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 38px 34px; transform: rotate(-30deg); pointer-events: none; opacity: .08; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.doc-f { justify-content: flex-start; font-size: 12px; color: var(--ink-2); }
+.doc-f span { display: inline-flex; align-items: center; gap: 6px; }
+
 /* ---------- Buyer view ---------- */
 .bv { display: grid; gap: 8px; max-width: 720px; margin: 0 auto; }
 .bv-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: #1D2433; color: #fff; font-size: 14px; }
@@ -1151,7 +1171,7 @@ const PRI = {
     jobs: ["conflict", "Finance and admin roles would move to Lyon."],
     region: ["partial", "Production stays, but the office moves to Lyon."],
     handover: ["conflict", "Only 3 months of handover."],
-    name: ["conflict", "The Vercors name moves under the group brand."],
+    name: ["conflict", "The company name moves under the group brand."],
     apprentices: ["open", "Not discussed yet."]
   },
   duo: {
@@ -1206,7 +1226,7 @@ const TALK = {
     jobs: "Every job stays. My partners take sales and finance, so nobody in the office gets duplicated.",
     region: "The shop stays in Grenoble. I’d hire locally, 10 to 15 people over five years.",
     handover: "Twelve months full-time would be ideal, then one day a week if you’re up for it.",
-    name: "I hadn’t thought about it, but I see no reason to change it. Clients know Vercors.",
+    name: "I hadn’t thought about it, but I see no reason to change it. Your clients know the name.",
     apprentices: "That’s where I started. All four places stay, and I’d add one in CNC programming.",
     other: "Good question. My partners and I would want to go through it with you in person. Nothing gets decided without you in the first year."
   },
@@ -1294,17 +1314,18 @@ function initialState() {
     matches: {
       karim: {
         stage: "meeting", order: 1, used: ["apprentices"],
-        meeting: { mon: "JAN", day: "14", t: "Introductory meeting · Thu 14 Jan, 10:00", s: "At Ateliers Vercors, mediated by your Mermoz adviser" },
+        meeting: { mon: "JAN", day: "14", t: "Introductory meeting · Thu 14 Jan, 10:00", s: "At your site, mediated by your Mermoz adviser" },
         msgs: [
           { who: "me", t: "Mon", text: "What happens to the four apprentices we train each year?" },
           { who: "them", t: "Tue", text: "They’re the future of the shop. I’d keep all four places and add one in CNC programming. I started as an apprentice myself." },
-          { who: "sys", t: "Wed", text: "Meeting confirmed: Thu 14 Jan, 10:00 at Ateliers Vercors, with your Mermoz adviser as mediator." }
+          { who: "sys", t: "Wed", text: "You and Karim signed the NDA through Mermoz. Karim now knows your company’s name." },
+          { who: "sys", t: "Wed", text: "Meeting confirmed: Thu 14 Jan, 10:00 at your site, with your Mermoz adviser as mediator." }
         ]
       },
       delorme: {
         stage: "exchange", order: 2, used: ["name"],
         msgs: [
-          { who: "me", t: "Yesterday", text: "Would you keep the Vercors name?" },
+          { who: "me", t: "Yesterday", text: "Would you keep the company’s name?" },
           { who: "them", t: "Today", text: "Yes. All three companies we own still carry their founders’ names. It’s written into our family charter." }
         ]
       }
@@ -1338,10 +1359,10 @@ function docsHTML(b, open) {
   const docs = docsFor(b);
   return `<section class="card">
     <div class="card-head"><h3>${open ? "Documents shared with you" : "Their documents"}</h3>${icon(open ? "doc" : "lock", 18)}</div>
-    <ul class="doc-list ${open ? "" : "locked"}">${docs.map(([t, d]) => `<li>${icon(open ? "doc" : "lock", 18)}<div><b>${t}</b><span>${d}</span></div>${open ? `<button class="link-btn" data-doc="${esc(t)}">View</button>` : ""}</li>`).join("")}</ul>
+    <ul class="doc-list ${open ? "" : "locked"}">${docs.map(([t, d]) => `<li>${icon(open ? "doc" : "lock", 18)}<div><b>${t}</b><span>${d}</span></div>${open ? `${state.opened && state.opened[b.id + "|" + t] ? `<em class="opened">Opened</em>` : ""}<button class="link-btn" data-doc="${esc(t)}" data-doc-for="${b.id}">View</button>` : ""}</li>`).join("")}</ul>
     <p class="doc-note">${open
       ? `View-only and watermarked. ${esc(b.first)} can see which documents you opened.`
-      : `Shared with you when you mark ${esc(b.first)} as Interested. In return, ${esc(b.first)} is invited to sign an NDA and learn your company’s name.`}</p>
+      : `Shared with you when you mark ${esc(b.first)} as Interested. Your company stays anonymous until you both sign an NDA before meeting.`}</p>
   </section>`;
 }
 function trust(b) {
@@ -1732,7 +1753,7 @@ function undo() {
    ============================================================ */
 const SUGGESTIONS = [
   "What happens to our employees?",
-  "Would you keep the Vercors name?",
+  "Would you keep the company’s name?",
   "How long would you want me to stay?",
   "What happens to our apprentices?"
 ];
@@ -1789,13 +1810,51 @@ function advance(id) {
   m.stage = STAGES[Math.min(3, stageIndex(m.stage) + 1)].key;
   if (m.stage === "meeting") {
     m.meeting = m.meeting || { mon: "FEB", day: "03", t: "Introductory meeting · Wed 3 Feb, 14:00", s: "At Mermoz, Lyon, with your Mermoz adviser as mediator" };
-    m.msgs.push({ who: "sys", t: nowTime(), text: `You asked for a meeting. Mermoz proposed Wed 3 Feb, 14:00 at its Lyon office, and ${B[id].first} accepted.` });
+    m.msgs.push({ who: "sys", t: nowTime(), text: `You and ${B[id].first} signed the NDA through Mermoz. ${B[id].first} now knows your company is ${SELLER.name}.` });
+    m.msgs.push({ who: "sys", t: nowTime(), text: `Mermoz proposed a first meeting on Wed 3 Feb, 14:00 at its Lyon office, and ${B[id].first} accepted.` });
   } else {
     m.msgs.push({ who: "sys", t: nowTime(), text: "You chose to move forward. Mermoz is drafting the letter of intent." });
   }
   renderAll();
   scrollConvo();
-  ok(m.stage === "meeting" ? `Meeting with ${esc(B[id].first)} arranged by Mermoz` : "Mermoz is drafting the letter of intent");
+  ok(m.stage === "meeting" ? `NDA signed. Meeting with ${esc(B[id].first)} arranged by Mermoz` : "Mermoz is drafting the letter of intent");
+}
+
+/* Rule-based check, no AI: catches the company name, emails, phone numbers and websites. */
+const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function revealHits(text) {
+  const hits = [];
+  const words = [SELLER.name, ...SELLER.name.split(/\s+/).filter(w => w.length > 2 && !GENERIC.test(w))];
+  const w = words.find(x => new RegExp(`(^|[^\\p{L}])${escRe(x)}($|[^\\p{L}])`, "iu").test(text));
+  if (w) hits.push(`your company name (“${esc(w)}”)`);
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(text)) hits.push("an email address");
+  if (/(\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}/.test(text)) hits.push("a phone number");
+  if (/https?:\/\/|www\.|\b[\w-]+\.(fr|com|eu|net|org)\b/i.test(text)) hits.push("a website");
+  return hits;
+}
+
+function openDoc(id, title) {
+  const b = B[id];
+  const when = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  state.opened = state.opened || {};
+  state.opened[id + "|" + title] = true;
+  const wm = Array.from({ length: 40 }, () => `<span>${esc(SELLER.name)} · ${when} · view only</span>`).join("");
+  $("#modalRoot").innerHTML = `
+    <div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="dvt">
+      <div class="modal doc-modal">
+        <div class="modal-h"><h2 id="dvt">${esc(title)}</h2><button class="icon-only" data-close-modal aria-label="Close">${icon("close", 20)}</button></div>
+        <div class="doc-stage">
+          <div class="doc-page">
+            <div class="doc-wm" aria-hidden="true">${wm}</div>
+            <div class="doc-head"><span>${esc(b.name)}</span><span>Shared through Relève</span></div>
+            <div><h3>${esc(title)}</h3><p>${esc(b.name)}</p><p class="doc-ph">Placeholder. The buyer’s real document appears here.</p></div>
+            <div class="doc-foot">Page 1 of 1</div>
+          </div>
+        </div>
+        <div class="modal-f doc-f"><span>${icon("lock", 14)} View-only. Download and printing are off. ${esc(b.first)} can see you opened this.</span></div>
+      </div>
+    </div>`;
+  renderPanel();
 }
 
 function openFit(id) {
@@ -2027,7 +2086,7 @@ function renderConvo(id) {
   const b = B[id], m = state.matches[id], si = stageIndex(m.stage);
   m.unread = false;
   const me = `<div class="logo-tile" style="width:40px;height:40px;font-size:14px;border-radius:6px">${esc(sellerInitials())}</div>`;
-  const next = m.stage === "exchange" ? `<button class="btn btn-primary" data-advance="${id}" aria-label="Request a meeting">${icon("people", 16)}<span class="lbl">Request a meeting</span></button>`
+  const next = m.stage === "exchange" ? `<button class="btn btn-primary" data-advance="${id}" aria-label="Sign NDA and request a meeting">${icon("people", 16)}<span class="lbl">Sign NDA &amp; meet</span></button>`
     : m.stage === "meeting" ? `<button class="btn btn-primary" data-advance="${id}" aria-label="Move to agreement">${icon("hand", 16)}<span class="lbl">Move to agreement</span></button>` : "";
   const msgs = m.msgs.map(x => x.who === "sys"
     ? `<div class="sys-msg">${icon("shield", 14)}<span>${esc(x.text)}</span><time>${esc(x.t)}</time></div>`
@@ -2044,7 +2103,7 @@ function renderConvo(id) {
       <div class="convo-actions">${next}</div>
     </div>
     <div class="convo-stage">
-      <span>Stage ${si + 1} of 4 · <b>${STAGES[si].name}</b></span>
+      <span>Stage ${si + 1} of 4 · <b>${STAGES[si].name}</b> · ${m.stage === "exchange" ? `<span class="idstate">${icon("lock", 12)} Your name is hidden</span>` : `<span class="idstate on">${icon("check", 12)} Name shared under NDA</span>`}</span>
       <span class="faint">${fit(b).overall}% fit · <button class="link-btn" data-fit="${id}" style="font-size:12px">How it’s calculated</button></span>
     </div>
     <div class="convo-body" id="convoBody">
@@ -2059,10 +2118,15 @@ function renderConvo(id) {
     </div>
     <form class="composer" id="composer" data-id="${id}">
       ${!iSent ? `<div class="suggest">${SUGGESTIONS.map(t => `<button type="button" data-fill-composer="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+      ${state.guard && state.guard.id === id ? `<div class="guard" role="alert">${icon("info", 18)}<div>
+        <b>This would reveal who you are</b>
+        <p>Your message contains ${state.guard.hits.join(" and ")}. Buyers only learn who you are once you both sign the NDA.</p>
+        <div class="guard-a"><button type="button" class="btn btn-outline" data-guard="edit">Edit message</button><button type="button" class="btn btn-text" data-guard="send">Send anyway</button></div>
+      </div></div>` : ""}
       <label class="sr" for="composerInput">Message ${esc(b.first)}</label>
       <textarea id="composerInput" rows="2" placeholder="Write a message to ${esc(b.first)}…"></textarea>
       <div class="composer-f">
-        <span class="faint">${icon("shield", 14)} Sent through Mermoz. Your company stays anonymous until you meet.</span>
+        <span class="faint">${icon("shield", 14)} ${m.stage === "exchange" ? "Sent through Mermoz. You stay anonymous until you both sign the NDA." : "Sent through Mermoz, under NDA."}</span>
         <button class="btn btn-primary" type="submit">Send</button>
       </div>
     </form>
@@ -2325,7 +2389,7 @@ function teaserPanel(id) {
     </ul>
     <div class="steps">
       <div class="on"><i></i><b>Teaser</b>Anonymous</div>
-      <div><i></i><b>Interest</b>Founder accepts</div>
+      <div><i></i><b>Interest</b>Anonymous Q&amp;A</div>
       <div><i></i><b>NDA</b>Signed via Mermoz</div>
       <div><i></i><b>Reveal</b>Name, data room</div>
     </div>
@@ -2386,7 +2450,17 @@ document.addEventListener("click", e => {
     if (panelIsDrawer()) openPanel();
     return;
   }
-  if (t.dataset.doc) return toast(`${icon("doc", 18)}<span>Opens a view-only, watermarked copy of “${esc(t.dataset.doc)}”. Not included in this prototype.</span>`);
+  if (t.dataset.doc) return openDoc(t.dataset.docFor, t.dataset.doc);
+  if (t.dataset.guard) {
+    const g = state.guard;
+    state.guard = null;
+    if (!g) return;
+    if (t.dataset.guard === "send") { sendMessage(g.id, g.text); return; }
+    refreshConvo();
+    const ta = $("#composerInput");
+    if (ta) { ta.value = g.text; ta.focus(); }
+    return;
+  }
   if (t.hasAttribute("data-bv-interest")) return toast(`${icon("info", 18)}<span>The founder gets the buyer’s verified profile through Mermoz and decides whether to share their name.</span>`);
   if (t.dataset.rm) {
     const [p] = SELLER.priorities.splice(+t.dataset.rm, 1);
@@ -2447,7 +2521,15 @@ document.addEventListener("submit", e => {
     const box = $("#composerInput");
     const text = box.value.trim();
     if (!text) return box.focus();
-    sendMessage(e.target.dataset.id, text);
+    const cid = e.target.dataset.id;
+    const hits = state.matches[cid].stage === "exchange" ? revealHits(text) : [];
+    if (hits.length) {
+      state.guard = { id: cid, text, hits };
+      refreshConvo();
+      return;
+    }
+    state.guard = null;
+    sendMessage(cid, text);
     const nb = $("#composerInput");
     if (nb) nb.focus();
   }
