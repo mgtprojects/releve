@@ -145,19 +145,53 @@ p { margin: 0; }
 .company-foot span { display: inline-flex; align-items: center; gap: 6px; }
 .company-foot svg.ok { color: var(--like); }
 
+.tog-head { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 14px 16px 0; text-align: left; color: inherit; font: inherit; }
+.tog-head h2 { flex: 1; font-size: 16px; }
+.tog-act { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: var(--brand); }
+.tog-act svg { transition: transform .25s ease; }
+.expanded .tog-head .tog-act svg, .co-more[aria-expanded="true"] svg { transform: rotate(90deg); }
+.tog-head:hover .tog-act, .co-more:hover { text-decoration: underline; }
+.collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2,.8,.25,1); }
+.collapse > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .32s; }
+.expanded .collapse { grid-template-rows: 1fr; }
+.expanded .collapse > div { visibility: visible; transition-delay: 0s; }
 .prio-list { list-style: none; margin: 10px 0 0; padding: 0; }
-.prio-list li { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-top: 1px solid var(--line); min-height: 42px; }
-.prio-t { flex: 1; min-width: 0; font-size: 14px; }
-.lvl-tag { font-size: 12px; font-weight: 600; white-space: nowrap; }
-.lvl-tag.essential { color: var(--brand); }
-.lvl-tag.important { color: var(--ink-2); font-weight: 500; }
-.lvl-tag.preferred { color: var(--ink-3); font-weight: 400; }
-.lvl-select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); color: var(--ink); }
-.prio-add { display: flex; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+.prio-list li { padding: 9px 16px; border-top: 1px solid var(--line); }
+.pri-top { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.prio-t { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.3; }
+.wbar { display: flex; gap: 2px; flex: none; }
+.wbar i { width: 3px; height: 11px; border-radius: 1px; background: #E6E3DC; transition: background .15s; }
+.wbar i.on { background: var(--brand); }
+.wbar.important i.on { background: #5B7FCB; }
+.wbar.preferred i.on { background: #A9B9DC; }
+.wnum { flex: none; width: 18px; text-align: right; font-size: 13px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.wnum small { display: none; }
+.bv-pri .wnum { width: 40px; }
+.bv-pri .wnum small { display: inline; font-weight: 400; color: var(--ink-3); font-size: 11px; }
+.pri-x { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+.wlabel { flex: none; width: 80px; font-size: 12px; color: var(--ink-3); }
+.wlabel.essential { color: var(--brand); font-weight: 600; }
+.wslider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 24px; margin: 0; background: transparent; cursor: pointer; --p: 50%; }
+.wslider::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--brand) var(--p), #E3E0D9 var(--p)); }
+.wslider::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--brand) var(--p), #E3E0D9 var(--p)); }
+.wslider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: transform .12s; }
+.wslider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.wslider:active::-webkit-slider-thumb { transform: scale(1.15); }
+.wslider:focus { outline: none; }
+.wslider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(26,71,168,.22); }
+.wslider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(26,71,168,.22); }
+.pri-rm { width: 26px !important; height: 26px !important; flex: none; }
+.prio-add { display: flex; gap: 8px; padding: 10px 16px 6px; border-top: 1px solid var(--line); }
 .prio-add input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink); }
 .prio-add input:focus { outline: none; box-shadow: 0 0 0 1px var(--brand); border-color: var(--brand); }
-.prio-note { padding: 0 16px 14px; font-size: 12px; color: var(--ink-3); }
+.prio-note { padding: 4px 16px 14px; font-size: 12px; color: var(--ink-3); }
+#prioCard { padding-bottom: 6px; }
 .prio-empty { color: var(--ink-3); font-size: 13px; }
+.co-sum { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.expanded .co-sum { display: none; }
+.co-more { display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; padding: 0; margin-top: 8px; font: inherit; font-size: 13px; font-weight: 600; color: var(--brand); }
+.co-more svg { transition: transform .25s ease; }
+.co-body .desc { font-size: 13px; color: var(--ink-2); padding: 0 16px 10px; }
 
 .person-list { list-style: none; margin: 8px 0 0; padding: 0 0 6px; }
 .person-row { display: flex; align-items: center; gap: 10px; padding: 8px 16px; width: 100%; border: 0; background: none; text-align: left; }
@@ -176,6 +210,12 @@ p { margin: 0; }
 .discover { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .deck-meta { width: var(--w); max-width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-2); }
 .deck-meta b { color: var(--ink); font-weight: 600; }
+.deck-meta.has-q { width: auto; justify-content: center; }
+.queue { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
+.q-l { font-size: 12px; color: var(--ink-3); margin-right: 2px; }
+.q-item { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border-radius: 999px; background: var(--surface); box-shadow: var(--card); font-size: 12px; }
+.q-item b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.q-item.bump { animation: bump .45s ease; }
 .deck {
   --h: min(600px, calc(100dvh - var(--nav-h) - 210px));
   position: relative; height: var(--h); width: calc(var(--h) * 0.68); max-width: 100%;
@@ -282,6 +322,79 @@ p { margin: 0; }
 .stage-tag { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .stage-tag b { color: var(--ink); font-weight: 600; }
 .rows-empty { padding: 28px 20px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-3); font-size: 14px; }
+
+.fit-badge.bump { animation: bump .45s ease; }
+@keyframes bump { 40% { transform: scale(1.1); } }
+.fit-badge .lbl .dn { color: #FF8A8E; font-weight: 600; }
+.fit-badge .lbl .up { color: #6FE3B4; font-weight: 600; }
+.prow-fit { flex: none; position: relative; width: 56px; height: 56px; border: 0; padding: 0; background: none; border-radius: 50%; display: grid; place-items: center; }
+.prow-fit svg { position: absolute; inset: 2px; }
+.prow-fit b { position: relative; font-size: 15px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.prow-fit b small { font-size: 10px; font-weight: 700; }
+.prow-fit:hover { background: var(--hover); }
+.prow-fitwrap { display: grid; justify-items: center; gap: 2px; flex: none; }
+.prow-fitwrap > span { font-size: 11px; color: var(--ink-3); }
+.chip.trust { display: inline-flex; align-items: center; gap: 4px; }
+.chip.trust svg { color: #6FE3B4; }
+.trust-box { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 8px; }
+.trust-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+.trust-h span { display: inline-flex; align-items: center; gap: 6px; }
+.trust-h svg { color: var(--like); }
+.trust-h em { font-style: normal; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.trust-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.trust-seg i { height: 4px; border-radius: 4px; background: #EDEBE6; }
+.trust-seg i.on { background: var(--like); }
+.trust-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.trust-list li { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-2); }
+.trust-list li i { width: 15px; height: 15px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 1.5px solid var(--line-2); }
+.trust-list li.on i { background: var(--like); border-color: var(--like); color: #fff; }
+.trust-list li:not(.on) { color: var(--ink-3); }
+
+/* ---------- Buyer view ---------- */
+.bv { display: grid; gap: 8px; max-width: 720px; margin: 0 auto; }
+.bv-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: #1D2433; color: #fff; font-size: 14px; }
+.bv-banner svg { flex: none; color: #9DB6F2; }
+.bv-banner span { flex: 1; min-width: 0; }
+.bv-banner small { display: block; font-size: 12px; opacity: .72; }
+.bv-banner .btn { background: #fff; color: var(--ink); flex: none; }
+.bv-banner .btn:hover { background: #EEF3FF; }
+.bv-top { padding: 20px 20px 16px; display: flex; gap: 16px; align-items: flex-start; }
+.bv-anon { width: 64px; height: 64px; border-radius: 8px; flex: none; display: grid; place-items: center; background: #E8ECF4; color: var(--brand); }
+.bv-top h1 { font-size: 20px; line-height: 1.25; }
+.bv-top .sub { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.bv-top .by { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--like); margin-top: 8px; }
+.bv-facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; border-top: 1px solid var(--line); }
+.bv-facts div { padding: 12px 16px; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.bv-facts div:first-child { border-left: 0; }
+.bv-facts span { font-size: 12px; color: var(--ink-3); }
+.bv-facts b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.bv-desc { padding: 14px 20px 16px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); }
+.bv-pri { list-style: none; margin: 8px 0 0; padding: 0; }
+.bv-pri li { display: flex; align-items: center; gap: 10px; padding: 9px 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.bv-pri li span:first-child { flex: 1; min-width: 0; }
+.redact { display: inline-block; vertical-align: -1px; width: 4.2em; height: .95em; border-radius: 2px; background: var(--ink); }
+.bv-note { padding: 10px 20px 16px; font-size: 12px; color: var(--ink-3); }
+.lock-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.lock-list li { display: flex; align-items: center; gap: 12px; padding: 11px 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.lock-list li svg { flex: none; color: var(--ink-3); }
+.lock-list li span { flex: none; width: 170px; color: var(--ink-2); }
+.lock-list li i { flex: 1; height: 10px; border-radius: 5px; background: repeating-linear-gradient(90deg, #DCD8D0 0 38px, transparent 38px 46px); filter: blur(2.5px); opacity: .9; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 20px 6px; }
+.steps div { display: grid; gap: 6px; font-size: 12px; color: var(--ink-3); }
+.steps div i { height: 4px; border-radius: 4px; background: #EDEBE6; }
+.steps div b { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.steps div.on i { background: var(--brand); }
+.steps div.on b { color: var(--ink); }
+.bv-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px 18px; }
+.bv-cta p { font-size: 13px; color: var(--ink-2); flex: 1; min-width: 200px; }
+@media (max-width: 860px) {
+  .bv-facts { grid-template-columns: 1fr 1fr; }
+  .bv-facts div:nth-child(3) { border-left: 0; }
+  .bv-facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .lock-list li span { width: auto; flex: 1; }
+  .lock-list li i { flex: 0 0 64px; }
+  .bv-banner { flex-wrap: wrap; }
+}
 
 /* ---------- Compare ---------- */
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
@@ -533,6 +646,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
   .close-row { display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 3; padding: 10px 0 6px; background: var(--bg); }
   .close-row button { background: var(--surface); box-shadow: var(--card); }
   .card-more { display: grid; }
+  .card-info .chips { padding-right: 44px; }
   .inner { padding-bottom: 70px; }
   .scrim.show { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 45; }
 }
@@ -547,6 +661,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
   .nav-item { flex: 1; min-width: 0; }
   .nav-item[aria-selected="true"]::after { top: 0; bottom: auto; }
   .nav-item.only-mobile { display: grid; }
+  .nav-item[data-tab="buyer"] { display: none; }
   .nav-sep { display: none; }
   .keys, .deck-meta { display: none; }
   .deck { --h: min(560px, calc(100dvh - var(--nav-h) - 58px - 130px)); width: min(calc(var(--h) * 0.68), 100%); }
@@ -596,6 +711,8 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16l4-5 3 3 5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4l8.5 5.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </defs>
 </svg>
 
@@ -609,6 +726,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; width: max-content; mi
       <button class="nav-item" role="tab" data-tab="discover" aria-selected="true"><span class="nav-icon"><svg width="24" height="24"><use href="#i-cards"/></svg></span>Discover</button>
       <button class="nav-item" role="tab" data-tab="matches" aria-selected="false"><span class="nav-icon"><svg width="24" height="24"><use href="#i-pipeline"/></svg><span class="nav-badge" id="matchBadge">0</span></span>Pipeline</button>
       <button class="nav-item" role="tab" data-tab="compare" aria-selected="false"><span class="nav-icon"><svg width="24" height="24"><use href="#i-columns"/></svg></span>Compare</button>
+      <button class="nav-item" role="tab" data-tab="buyer" aria-selected="false"><span class="nav-icon"><svg width="24" height="24"><use href="#i-eye"/></svg></span>Buyer view</button>
       <button class="nav-item only-mobile" id="menuBtn"><span class="nav-icon"><svg width="24" height="24"><use href="#i-building"/></svg></span>Company</button>
     </nav>
     <span class="nav-sep"></span>
@@ -648,21 +766,34 @@ const DEFAULT_SELLER = {
   revenue: "€7.8M",
   desc: "Family-run machining shop serving aerospace, energy and medical clients. Four apprentices trained every year.",
   priorities: [
-    { t: "Keep all 46 jobs", level: "essential", key: "jobs" },
-    { t: "Stay in Isère", level: "essential", key: "region" },
-    { t: "12–18 month handover", level: "important", key: "handover" },
-    { t: "Keep the Vercors name", level: "important", key: "name" },
-    { t: "Apprenticeships continue", level: "preferred", key: "apprentices" }
+    { t: "Keep all 46 jobs", weight: 10, key: "jobs" },
+    { t: "Stay in Isère", weight: 9, key: "region" },
+    { t: "12–18 month handover", weight: 7, key: "handover" },
+    { t: "Keep the Vercors name", weight: 6, key: "name" },
+    { t: "Apprenticeships continue", weight: 4, key: "apprentices" }
   ]
 };
-const LEVELS = ["essential", "important", "preferred"];
-const LEVEL_LABEL = { essential: "Essential", important: "Important", preferred: "Preferred" };
+/* Importance runs from 1 to 10. The label is only a reading aid. */
+const wLabel = w => w >= 8 ? "Essential" : w >= 5 ? "Important" : "Nice to have";
+const wTone = w => w >= 8 ? "essential" : w >= 5 ? "important" : "preferred";
 const clone = o => JSON.parse(JSON.stringify(o));
+const SELLER_KEY = "releve-seller-v3";
 function loadSeller() {
-  try { const s = JSON.parse(localStorage.getItem("releve-seller-v2")); if (s && s.name && Array.isArray(s.priorities)) return s; } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(SELLER_KEY)); if (s && s.name && Array.isArray(s.priorities)) return s; } catch (e) {}
+  // Earlier versions stored a three-step level; convert it once.
+  try {
+    const old = JSON.parse(localStorage.getItem("releve-seller-v2"));
+    if (old && old.name && Array.isArray(old.priorities)) {
+      const map = { essential: 9, important: 6, preferred: 3 };
+      old.priorities = old.priorities.map(p => ({ t: p.t, key: p.key, weight: p.weight || map[p.level] || 5 }));
+      localStorage.setItem(SELLER_KEY, JSON.stringify(old));
+      localStorage.removeItem("releve-seller-v2");
+      return old;
+    }
+  } catch (e) {}
   return clone(DEFAULT_SELLER);
 }
-function saveSeller() { try { localStorage.setItem("releve-seller-v2", JSON.stringify(SELLER)); } catch (e) {} }
+function saveSeller() { try { localStorage.setItem(SELLER_KEY, JSON.stringify(SELLER)); } catch (e) {} }
 let SELLER = loadSeller();
 const sellerInitials = () => SELLER.name.split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "?";
 
@@ -1018,20 +1149,18 @@ const PRI = {
   }
 };
 const WEIGHTS = { capability: 0.4, vision: 0.3, values: 0.3 };
-const PENALTY = {
-  conflict: { essential: 8, important: 4, preferred: 2 },
-  partial: { essential: 3, important: 2, preferred: 1 }
-};
+/* Points off per point of importance: a conflict on a 10/10 priority costs 8, a partial match 3. */
+const PENALTY_RATE = { conflict: 0.8, partial: 0.3 };
 function fit(b) {
   const base = b.fit.capability * WEIGHTS.capability + b.fit.vision * WEIGHTS.vision + b.fit.values * WEIGHTS.values;
   const adj = SELLER.priorities.map(p => {
     const a = p.key && PRI[b.id] && PRI[b.id][p.key];
     const status = a ? a[0] : "open";
     const note = a ? a[1] : "New priority. Mermoz will ask every buyer about it.";
-    const pts = PENALTY[status] ? PENALTY[status][p.level] : 0;
+    const pts = PENALTY_RATE[status] ? Math.round(PENALTY_RATE[status] * p.weight * 10) / 10 : 0;
     return { p, status, note, pts };
   });
-  const off = adj.reduce((s, x) => s + x.pts, 0);
+  const off = Math.round(adj.reduce((s, x) => s + x.pts, 0) * 10) / 10;
   return { base, adj, off, overall: Math.max(0, Math.round(base - off)) };
 }
 
@@ -1131,7 +1260,8 @@ function initialState() {
     selected: null,
     convo: null,
     seenTip: false,
-    editPri: false,
+    priOpen: false,
+    coOpen: false,
     filter: "all",
     matches: {
       karim: {
@@ -1164,6 +1294,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const icon = (id, size = 20) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const fitColor = v => v >= 85 ? "var(--like)" : v >= 72 ? "var(--brand)" : v >= 60 ? "var(--save)" : "var(--pass)";
 const fitHex = v => v >= 85 ? "#46DDA3" : v >= 72 ? "#9DB6F2" : v >= 60 ? "#FFC24D" : "#FF6B70";
+const fitInk = v => v >= 85 ? "#0A7B4F" : v >= 72 ? "#1A47A8" : v >= 60 ? "#A26100" : "#C4262E";
+function trust(b) {
+  const v = b.verified.join(" ");
+  const checks = [
+    ["Identity checked", /Identity/.test(v)],
+    ["Financing confirmed", /Financing|Proof of funds/.test(v)],
+    ["References checked", /References/.test(v)],
+    ["Reviewed by Mermoz", true]
+  ];
+  return { checks, n: checks.filter(c => c[1]).length };
+}
 const portraitBg = h => `radial-gradient(120% 90% at 80% 10%, hsl(${h} 45% 44%) 0%, hsl(${h} 42% 28%) 45%, hsl(${(h + 25) % 360} 40% 13%) 100%)`;
 const deepBg = h => `linear-gradient(165deg, hsl(${h} 35% 23%) 0%, hsl(${(h + 20) % 360} 35% 11%) 100%)`;
 const flat = h => `hsl(${h} 32% 38%)`;
@@ -1208,54 +1349,85 @@ function statusFor(id) {
 /* ============================================================
    LEFT COLUMN
    ============================================================ */
+const wPct = w => ((w - 1) / 9 * 100).toFixed(1) + "%";
+const wBar = w => `<span class="wbar ${wTone(w)}" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < w ? "on" : ""}"></i>`).join("")}</span>`;
+function priRowUpdate(i) {
+  const li = document.querySelector(`#prioCard li[data-i="${i}"]`);
+  if (!li) return;
+  const w = SELLER.priorities[i].weight;
+  li.querySelector(".wbar").outerHTML = wBar(w);
+  li.querySelector(".wnum").innerHTML = `${w}<small>/10</small>`;
+  const lab = li.querySelector(".wlabel");
+  lab.textContent = wLabel(w); lab.className = `wlabel ${wTone(w)}`;
+  li.querySelector(".wslider").style.setProperty("--p", wPct(w));
+}
+
 function renderSide() {
   const S = SELLER;
-  $("#company").innerHTML = `
+  const sum = [S.staff && `${S.staff} staff`, S.founded && `founded ${S.founded}`, S.revenue].filter(Boolean).map(esc).join(" · ");
+  const co = $("#company");
+  co.classList.toggle("expanded", !!state.coOpen);
+  co.innerHTML = `
     <div class="company-banner"></div>
     <div class="company-id">
       <div class="logo-tile">${esc(sellerInitials())}</div>
       <h2>${esc(S.name)}</h2>
       <div class="sector">${esc(S.sector)}</div>
       <div class="loc">${esc(S.city)}</div>
+      ${sum ? `<div class="co-sum">${sum}</div>` : ""}
+      <button class="co-more" data-toggle-co aria-expanded="${!!state.coOpen}" aria-controls="coBody">Company details ${icon("chev", 14)}</button>
+    </div>
+    <div class="collapse" id="coBody"><div class="co-body">
       ${S.desc ? `<p class="desc">${esc(S.desc)}</p>` : ""}
-    </div>
-    <hr class="divider">
-    <div class="stat-rows">
-      <div class="stat-row"><span>Employees</span><b>${esc(S.staff)}</b></div>
-      <div class="stat-row"><span>Founded</span><b>${esc(S.founded)}</b></div>
-      <div class="stat-row"><span>Revenue</span><b>${esc(S.revenue)}</b></div>
-    </div>
+      <hr class="divider">
+      <div class="stat-rows">
+        <div class="stat-row"><span>Employees</span><b>${esc(S.staff)}</b></div>
+        <div class="stat-row"><span>Founded</span><b>${esc(S.founded)}</b></div>
+        <div class="stat-row"><span>Revenue</span><b>${esc(S.revenue)}</b></div>
+      </div>
+    </div></div>
     <hr class="divider">
     <div class="company-foot">
-      <span>${icon("shield", 16).replace("<svg", '<svg class="ok"')} Anonymous to buyers</span>
+      <button class="btn btn-text" data-tab="buyer" style="padding-left:0">${icon("eye", 16)} See what buyers see</button>
       <button class="btn btn-text" data-edit-company>${icon("pencil", 16)} Edit</button>
     </div>`;
 
-  const edit = state.editPri;
-  $("#prioCard").innerHTML = `
-    <div class="card-head">
+  const open = !!state.priOpen;
+  const pc = $("#prioCard");
+  pc.classList.toggle("expanded", open);
+  pc.innerHTML = `
+    <button class="tog-head" data-toggle-pri aria-expanded="${open}" aria-controls="priList">
       <h2>What matters to you</h2>
-      <button class="${edit ? "btn btn-outline" : "icon-only"}" data-toggle-pri aria-label="${edit ? "Done editing" : "Edit priorities"}">${edit ? "Done" : icon("pencil", 18)}</button>
-    </div>
-    <p class="card-sub">Every buyer’s fit is scored against these.</p>
-    <ul class="prio-list">
+      <span class="tog-act"><span class="tog-t">${open ? "Done" : "Adjust"}</span>${icon("chev", 14)}</span>
+    </button>
+    <p class="card-sub">Every buyer’s fit is scored against these, from 1 to 10.</p>
+    <ul class="prio-list" id="priList">
       ${S.priorities.length ? S.priorities.map((p, i) => `
-        <li>
-          <span class="prio-t">${esc(p.t)}</span>
-          ${edit
-            ? `<label class="sr" for="lvl-${i}">How much it matters</label>
-               <select class="lvl-select" id="lvl-${i}" data-lvl="${i}">${LEVELS.map(l => `<option value="${l}" ${l === p.level ? "selected" : ""}>${LEVEL_LABEL[l]}</option>`).join("")}</select>
-               <button class="icon-only" data-rm="${i}" aria-label="Remove ${esc(p.t)}" style="width:28px;height:28px">${icon("close", 14)}</button>`
-            : `<span class="lvl-tag ${p.level}">${LEVEL_LABEL[p.level]}</span>`}
+        <li data-i="${i}">
+          <div class="pri-top">
+            <span class="prio-t">${esc(p.t)}</span>
+            ${wBar(p.weight)}
+            <span class="wnum">${p.weight}<small>/10</small></span>
+          </div>
+          <div class="collapse"><div>
+            <div class="pri-x">
+              <span class="wlabel ${wTone(p.weight)}">${wLabel(p.weight)}</span>
+              <label class="sr" for="w-${i}">Importance of ${esc(p.t)}, 1 to 10</label>
+              <input type="range" class="wslider" id="w-${i}" data-w="${i}" min="1" max="10" step="1" value="${p.weight}" style="--p:${wPct(p.weight)}" ${open ? "" : 'tabindex="-1"'}>
+              <button class="icon-only pri-rm" data-rm="${i}" aria-label="Remove ${esc(p.t)}" ${open ? "" : 'tabindex="-1"'}>${icon("close", 14)}</button>
+            </div>
+          </div></div>
         </li>`).join("") : `<li class="prio-empty">No priorities yet.</li>`}
     </ul>
-    ${edit ? `
+    <div class="collapse"><div>
       <form class="prio-add" id="prioAdd">
         <label class="sr" for="prioInput">Add a priority</label>
-        <input id="prioInput" placeholder="Add a priority" autocomplete="off">
-        <button class="btn btn-outline" type="submit">Add</button>
+        <input id="prioInput" placeholder="Add a priority" autocomplete="off" ${open ? "" : 'tabindex="-1"'}>
+        <button class="btn btn-outline" type="submit" ${open ? "" : 'tabindex="-1"'}>Add</button>
       </form>
-      <p class="prio-note">Essential priorities weigh most. Scores update as you edit.</p>` : ""}`;
+      <p class="prio-note">Drag a slider and watch every buyer’s fit change. A conflict on a 10/10 priority costs 8 points.</p>
+    </div></div>
+    `;
 
   const ids = matchIds();
   $("#convCard").innerHTML = `
@@ -1319,7 +1491,7 @@ function cardHTML(b, depth) {
        <div class="chips">
          <span class="chip">${esc(b.cap.years)} yrs in industry</span>
          <span class="chip">Led ${esc(b.cap.team)} people</span>
-         ${b.verified.includes("Financing pre-assessed") ? `<span class="chip check">Financing pre-assessed</span>` : ""}
+         <span class="chip trust">${icon("shield", 13)} Trust ${trust(b).n}/4</span>
        </div>
      </div>`,
     `<div class="inner" style="background:${deepBg(b.hue)}">
@@ -1357,8 +1529,8 @@ function cardHTML(b, depth) {
   <article class="card-s ${top ? "top" : ""}" style="${tr}" data-id="${b.id}" ${top ? `tabindex="0" aria-label="${esc(b.name)}, ${esc(b.headline)}"` : `aria-hidden="true"`}>
     <div class="bars card-ui">${slides.map((_, i) => `<i class="${i === s ? "on" : ""}"></i>`).join("")}</div>
     ${slides.map((h, i) => `<div class="slide ${i === s ? "on" : ""}">${h}</div>`).join("")}
-    <button class="fit-badge card-ui" data-fit="${b.id}" aria-label="How the ${F}% fit is calculated">${ring(F, 32, 4, fitHex(F), "rgba(255,255,255,.22)")}
-      <span class="lbl"><b>${F}% fit</b>with your priorities</span></button>
+    <button class="fit-badge card-ui" data-fit="${b.id}" data-v="${F}" aria-label="How the ${F}% fit is calculated"><span class="fr">${ring(F, 32, 4, fitHex(F), "rgba(255,255,255,.22)")}</span>
+      <span class="lbl"><b class="fit-v">${F}% fit</b><span class="fit-s">${deltaHTML(b.id)}</span></span></button>
     <div class="type-chip card-ui">${esc(b.type)}</div>
     <div class="stamp like">Interested</div>
     <div class="stamp pass">Pass</div>
@@ -1372,9 +1544,12 @@ function renderDiscover() {
   const ids = state.deck.slice(state.pos, state.pos + 3);
   const left = state.deck.length - state.pos;
   const empty = !ids.length;
+  const queue = state.deck.slice(state.pos + 1);
   $("#view").innerHTML = `
     <div class="discover">
-      <div class="deck-meta"><span><b>Buyers for ${esc(SELLER.name)}</b></span><span>${left} to review</span></div>
+      <div class="deck-meta ${queue.length ? "has-q" : ""}">${queue.length
+        ? `<div class="queue" aria-label="Up next, ranked by fit"><span class="q-l">Up next</span>${queue.map(id => { const F = fit(B[id]).overall; return `<span class="q-item" data-qid="${id}" title="${esc(B[id].name)} · ${F}% fit">${avatar(B[id], 22)}<b data-v="${F}" style="color:${fitInk(F)}">${F}%</b></span>`; }).join("")}</div>`
+        : `<span><b>Buyers for ${esc(SELLER.name)}</b></span><span>${left} to review</span>`}</div>
       <div class="deck" id="deck">
         ${empty ? `<div class="deck-empty"><div>
             <h3>You’ve seen every buyer</h3>
@@ -1597,10 +1772,10 @@ function openFit(id) {
           <div class="fx-h">2. Checked against your priorities</div>
           <ul class="fx-pri">${F.adj.map(x => `
             <li><span class="ic ${x.status}">${icon(ic[x.status], 12)}</span>
-              <div class="tx"><b>${esc(x.p.t)}<small>${LEVEL_LABEL[x.p.level]}</small></b><p>${esc(x.note)}</p></div>
+              <div class="tx"><b>${esc(x.p.t)}<small>Importance ${x.p.weight}/10</small></b><p>${esc(x.note)}</p></div>
               <span class="pts" style="color:${x.pts ? "var(--pass)" : "var(--ink-3)"}">${x.pts ? "−" + x.pts : "0"}</span></li>`).join("")}</ul>
           <div class="fx-result"><span>${F.base.toFixed(1)} ${F.off ? `− ${F.off} for conflicts` : "with no conflicts"}</span><b>${F.overall}% fit</b></div>
-          <p class="faint" style="font-size:12px">A conflict costs 8, 4 or 2 points for an Essential, Important or Preferred priority. A partial match costs 3, 2 or 1. Change a priority’s importance and every score updates.</p>
+          <p class="faint" style="font-size:12px">A conflict costs 0.8 points for every point of importance (8 points at 10/10). A partial match costs 0.3 (3 points at 10/10). Move a priority’s slider and every score updates.</p>
         </div>
       </div>
     </div>`;
@@ -1652,7 +1827,11 @@ function panelHTML(id) {
       <h2>${esc(b.name)} ${icon("shield", 16)}</h2>
       <div class="hl">${esc(b.headline)}</div>
       <div class="mt">${esc(b.city)} · ${esc(b.typeLong)} · Age ${esc(b.age)}</div>
-      <div class="verif">${b.verified.map(v => `<span>${icon("check", 12)} ${esc(v)}</span>`).join("")}</div>
+      ${(() => { const T = trust(b); return `<div class="trust-box">
+        <div class="trust-h"><span>${icon("shield", 16)} Trust level</span><em>${T.n} of 4 checks</em></div>
+        <div class="trust-seg">${T.checks.map(c => `<i class="${c[1] ? "on" : ""}"></i>`).join("")}</div>
+        <ul class="trust-list">${T.checks.map(c => `<li class="${c[1] ? "on" : ""}"><i>${c[1] ? icon("check", 10) : ""}</i>${c[0]}</li>`).join("")}</ul>
+      </div>`; })()}
       ${saved && !matched ? `<div class="pf-actions"><button class="btn btn-primary" data-like-saved="${id}">${icon("check", 16)} I’m interested</button></div>` : ""}
     </div>
   </section>
@@ -1715,6 +1894,7 @@ function panelHTML(id) {
 }
 
 function renderPanel() {
+  if (state.tab === "buyer") { $("#panel").innerHTML = buyerSidePanel(); $("#panel").dataset.id = "buyer"; return; }
   let id = null;
   if (state.tab === "discover") id = state.deck[state.pos] || null;
   else id = state.convo || state.selected || matchIds()[0] || state.saved[0] || null;
@@ -1734,7 +1914,7 @@ function renderBoard() {
   const all = [
     ...state.saved.map(id => ({ id, stage: "screening" })),
     ...matchIds().map(id => ({ id, stage: state.matches[id].stage }))
-  ].sort((a, b) => stageIndex(b.stage) - stageIndex(a.stage));
+  ].sort((a, b) => stageIndex(b.stage) - stageIndex(a.stage) || fit(B[b.id]).overall - fit(B[a.id]).overall);
   const count = k => all.filter(x => x.stage === k).length;
   const rows = state.filter === "all" ? all : all.filter(x => x.stage === state.filter);
   const action = (id, stage) => stage === "screening"
@@ -1758,9 +1938,10 @@ function renderBoard() {
         <div class="prow-main">
           <div class="nm">${esc(b.name)}</div>
           <div class="hl">${esc(b.headline)}</div>
-          <div class="mt">${esc(b.type)} · ${esc(b.city)} · ${fit(b).overall}% fit</div>
+          <div class="mt">${esc(b.type)} · ${esc(b.city)}</div>
           <div class="status"><span class="dot" style="background:${st.dot}"></span>${esc(st.text)}</div>
         </div>
+        ${(() => { const F = fit(b).overall; return `<div class="prow-fitwrap"><button class="prow-fit" data-fit="${id}" aria-label="${F}% fit. How it is calculated">${ring(F, 52, 5, fitInk(F), "#EDEBE6")}<b style="color:${fitInk(F)}">${F}<small>%</small></b></button><span>fit</span></div>`; })()}
         <div class="prow-side">
           <span class="stage-tag">Stage ${si + 1} · <b>${STAGES[si].name}</b></span>
           ${action(id, stage)}
@@ -1869,6 +2050,212 @@ function renderCompare() {
 }
 
 /* ============================================================
+   LIVE SCORING: sliders move every score, release re-ranks the queue
+   ============================================================ */
+let liveStart = null, liveClear = 0;
+const snapshot = () => Object.fromEntries(BUYERS.map(b => [b.id, fit(b).overall]));
+function deltaHTML(id) {
+  if (!liveStart) return "with your priorities";
+  const d = fit(B[id]).overall - liveStart[id];
+  if (!d) return "with your priorities";
+  return `<span class="${d < 0 ? "dn" : "up"}">${d < 0 ? "▼" : "▲"} ${Math.abs(d)} point${Math.abs(d) > 1 ? "s" : ""}</span> after your change`;
+}
+const raf = new WeakMap();
+function tweenBadge(el, to) {
+  const from = +(el.dataset.shown || el.dataset.v);
+  el.dataset.v = to;
+  el.setAttribute("aria-label", `How the ${to}% fit is calculated`);
+  el.querySelector(".fit-s").innerHTML = deltaHTML(el.dataset.fit);
+  if (from === to) return;
+  cancelAnimationFrame(raf.get(el));
+  const t0 = performance.now(), dur = 380;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    el.dataset.shown = v;
+    el.querySelector(".fr").innerHTML = ring(v, 32, 4, fitHex(v), "rgba(255,255,255,.22)");
+    el.querySelector(".fit-v").textContent = `${v}% fit`;
+    if (k < 1) raf.set(el, requestAnimationFrame(step));
+  };
+  raf.set(el, requestAnimationFrame(step));
+  el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+}
+function liveUpdate() {
+  document.querySelectorAll(".card-s .fit-badge").forEach(el => tweenBadge(el, fit(B[el.dataset.fit]).overall));
+  document.querySelectorAll(".q-item").forEach(el => {
+    const F = fit(B[el.dataset.qid]).overall, n = el.querySelector("b");
+    if (+n.dataset.v === F) return;
+    n.dataset.v = F; n.textContent = `${F}%`; n.style.color = fitInk(F);
+    el.title = `${B[el.dataset.qid].name} · ${F}% fit`;
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  });
+  if (state.tab === "matches" && !state.convo) renderBoard();
+  if (state.tab === "compare") renderCompare();
+  if (state.tab === "buyer") renderBuyerView();
+  renderPanel();
+}
+// Re-sort only the buyers not yet reviewed, so the current card and undo history stay put.
+function rerank() {
+  const rest = state.deck.slice(state.pos + 1).map((id, i) => ({ id, i, f: fit(B[id]).overall }))
+    .sort((a, b) => b.f - a.f || a.i - b.i).map(x => x.id);
+  state.deck = state.deck.slice(0, state.pos + 1).concat(rest);
+}
+const ordinal = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
+function commitWeights() {
+  saveSeller();
+  const before = liveStart || snapshot();
+  const oldQ = state.deck.slice(state.pos + 1);
+  const xs = {};
+  document.querySelectorAll(".q-item").forEach(el => { xs[el.dataset.qid] = el.getBoundingClientRect().left; });
+  rerank();
+  const newQ = state.deck.slice(state.pos + 1);
+  const moved = oldQ.join() !== newQ.join();
+  if (state.tab === "discover") {
+    renderDiscover();
+    document.querySelectorAll(".q-item").forEach(el => {
+      const x = xs[el.dataset.qid];
+      const dx = x == null ? 0 : x - el.getBoundingClientRect().left;
+      if (dx) el.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.25,1)" });
+    });
+  }
+  renderPanel();
+  let top = null;
+  BUYERS.forEach(b => { const d = fit(b).overall - before[b.id]; if (d && (!top || Math.abs(d) > Math.abs(top.d))) top = { b, d }; });
+  if (top) {
+    const qi = newQ.indexOf(top.b.id), oi = oldQ.indexOf(top.b.id);
+    const where = qi >= 0 && qi !== oi ? `, now ${ordinal(qi + 1)} in your queue` : "";
+    ok(`${esc(top.b.first)}: ${before[top.b.id]}% → ${fit(top.b).overall}%${where}${moved ? " · queue re-ranked by fit" : ""}`);
+  }
+  clearTimeout(liveClear);
+  liveClear = setTimeout(() => {
+    liveStart = null;
+    document.querySelectorAll(".fit-s").forEach(el => { el.textContent = "with your priorities"; });
+  }, 3500);
+}
+function setPriOpen(open) {
+  state.priOpen = open;
+  const pc = $("#prioCard");
+  pc.classList.toggle("expanded", open);
+  pc.querySelector(".tog-head").setAttribute("aria-expanded", open);
+  pc.querySelector(".tog-t").textContent = open ? "Done" : "Adjust";
+  pc.querySelectorAll(".collapse input, .collapse button").forEach(el => open ? el.removeAttribute("tabindex") : el.setAttribute("tabindex", "-1"));
+}
+
+/* ============================================================
+   BUYER VIEW: the anonymous teaser a buyer sees
+   ============================================================ */
+const REGIONS = [
+  [/Grenoble|Isère|Lyon|Rhône|Annecy|Savoie|Chambéry|Valence|Drôme|Saint-Étienne|Loire|Clermont|Auvergne|Ain\b/i, "Auvergne-Rhône-Alpes"],
+  [/Paris|Île-de-France|Versailles|Hauts-de-Seine/i, "Île-de-France"],
+  [/Bordeaux|Gironde|Limoges|Poitiers|La Rochelle/i, "Nouvelle-Aquitaine"],
+  [/Toulouse|Montpellier|Nîmes|Perpignan/i, "Occitanie"],
+  [/Marseille|Nice|Toulon|Avignon|Provence/i, "Provence-Alpes-Côte d’Azur"],
+  [/Nantes|Angers|Le Mans/i, "Pays de la Loire"],
+  [/Rennes|Brest|Bretagne/i, "Bretagne"],
+  [/Lille|Amiens|Roubaix/i, "Hauts-de-France"],
+  [/Strasbourg|Metz|Nancy|Reims|Mulhouse/i, "Grand Est"],
+  [/Dijon|Besançon/i, "Bourgogne-Franche-Comté"],
+  [/Rouen|Caen|Le Havre/i, "Normandie"],
+  [/Orléans|Tours/i, "Centre-Val de Loire"]
+];
+const regionOf = c => (REGIONS.find(r => r[0].test(c || "")) || [0, "France"])[1];
+function staffBand(v) {
+  const n = parseInt(String(v).replace(/\D/g, ""), 10);
+  if (!n) return "Not given";
+  if (n < 10) return "Under 10";
+  const lo = n < 100 ? Math.floor(n / 10) * 10 : Math.floor(n / 50) * 50;
+  return `${lo}–${lo + (n < 100 ? 10 : 50)}`;
+}
+function revenueBand(v) {
+  const m = String(v).replace(",", ".").match(/([\d.]+)\s*([kKmM])?/);
+  if (!m) return "Not given";
+  let x = parseFloat(m[1]);
+  if (/k/i.test(m[2] || "")) x /= 1000; else if (!m[2] && x >= 1000) x /= 1e6;
+  const bands = [1, 2, 5, 10, 20, 50, 100];
+  if (x < 1) return "Under €1M";
+  for (let i = 1; i < bands.length; i++) if (x < bands[i]) return `€${bands[i - 1]}–${bands[i]}M`;
+  return "Over €100M";
+}
+function foundedBand(v) {
+  const y = parseInt(v, 10);
+  if (!y) return "Not given";
+  return y < 1990 ? "Before 1990" : `${Math.floor(y / 10) * 10}s`;
+}
+const GENERIC = /^(ateliers?|les?|la|de|des|du|et|and|the|sas|sarl|sa|group|groupe|industries|industrie|company|co|&)$/i;
+function redact(text) {
+  let out = esc(text);
+  const words = SELLER.name.split(/\s+/).filter(w => w.length > 2 && !GENERIC.test(w));
+  [SELLER.name, ...words].forEach(w => {
+    const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    out = out.replace(re, `<span class="redact" aria-label="hidden"></span>`);
+  });
+  return out;
+}
+function renderBuyerView() {
+  const S = SELLER;
+  const pri = [...S.priorities].sort((a, b) => b.weight - a.weight);
+  $("#view").innerHTML = `
+  <div class="bv">
+    <div class="bv-banner">${icon("eye", 22)}<span><b>You’re seeing what buyers see</b><small>Your name, address and numbers stay hidden until you accept a buyer and they sign an NDA.</small></span>
+      <button class="btn" data-tab="discover">Back to seller view</button></div>
+    <section class="card">
+      <div class="bv-top">
+        <div class="bv-anon">${icon("building", 30)}</div>
+        <div>
+          <h1>${esc(S.sector || "Company for sale")}</h1>
+          <div class="sub">Founder-owned company in ${esc(regionOf(S.city))}, looking for a successor</div>
+          <div class="by">${icon("shield", 14)} Represented by Mermoz · accounts reviewed</div>
+        </div>
+      </div>
+      <div class="bv-facts">
+        <div><span>Region</span><b>${esc(regionOf(S.city))}</b></div>
+        <div><span>Employees</span><b>${esc(staffBand(S.staff))}</b></div>
+        <div><span>Revenue</span><b>${esc(revenueBand(S.revenue))}</b></div>
+        <div><span>Founded</span><b>${esc(foundedBand(S.founded))}</b></div>
+      </div>
+      ${S.desc ? `<p class="bv-desc">${redact(S.desc)}</p>` : ""}
+    </section>
+    <section class="card">
+      <div class="card-head"><h3>What the founder cares about</h3></div>
+      <p class="card-sub">Your fit is scored against these. Ranked by how much they matter.</p>
+      <ul class="bv-pri">${pri.map(p => `<li><span>${redact(p.t)}</span>${wBar(p.weight)}<span class="wnum">${p.weight}<small>/10</small></span></li>`).join("") || `<li>No priorities shared yet.</li>`}</ul>
+      <p class="bv-note">Mermoz asks every buyer how they would handle each point. Your answers decide your fit score.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><h3>Unlocked after an NDA</h3>${icon("lock", 18)}</div>
+      <ul class="lock-list">
+        <li>${icon("lock", 16)}<span>Company name and address</span><i></i></li>
+        <li>${icon("lock", 16)}<span>Three years of accounts</span><i></i></li>
+        <li>${icon("lock", 16)}<span>Clients and contracts</span><i></i></li>
+        <li>${icon("lock", 16)}<span>Team and data room</span><i></i></li>
+      </ul>
+      <div class="steps">
+        <div class="on"><i></i><b>Teaser</b>Anonymous</div>
+        <div><i></i><b>Interest</b>Founder accepts</div>
+        <div><i></i><b>NDA</b>Signed via Mermoz</div>
+        <div><i></i><b>Reveal</b>Name and data room</div>
+      </div>
+      <div class="bv-cta"><p>The founder only sees buyers who passed Mermoz’s checks, and decides who learns their name.</p>
+        <button class="btn btn-primary" data-bv-interest>Express interest</button></div>
+    </section>
+    <p class="disclaimer" style="margin:8px auto 0">© 2026 Marcos · Concept prototype · Fictional company</p>
+  </div>`;
+}
+function buyerSidePanel() {
+  return `
+  <div class="close-row"><button class="icon-only" data-close-panel aria-label="Close">${icon("close", 18)}</button></div>
+  <section class="card">
+    <div class="card-head"><h3>Why your name stays hidden</h3></div>
+    <ul class="hi-list" style="padding-top:10px">
+      <li>${icon("lock", 20)}<span>Staff, clients and competitors can’t find out you’re selling.</span></li>
+      <li>${icon("shield", 20)}<span>Only buyers who passed Mermoz’s identity and financing checks see this teaser.</span></li>
+      <li>${icon("hand", 20)}<span>You choose who learns your name, and only after they sign an NDA.</span></li>
+      <li>${icon("pencil", 20)}<span>Change your profile or priorities and this teaser updates straight away.</span></li>
+    </ul>
+  </section>
+  <section class="card card-pad"><p class="muted" style="font-size:13px">8 buyers applied this month. 6 of them are looking in ${esc(regionOf(SELLER.city))}.</p></section>`;
+}
+
+/* ============================================================
    RENDER + EVENTS
    ============================================================ */
 function renderAll() {
@@ -1877,6 +2264,7 @@ function renderAll() {
   if (state.tab === "discover") renderDiscover();
   if (state.tab === "matches") renderBoard();
   if (state.tab === "compare") renderCompare();
+  if (state.tab === "buyer") renderBuyerView();
   renderPanel();
 }
 function setTab(tab) {
@@ -1906,10 +2294,17 @@ document.addEventListener("click", e => {
   if (t.hasAttribute("data-close-panel")) return closeDrawers();
   if (t.hasAttribute("data-edit-company")) return openCompanyEditor();
   if (t.hasAttribute("data-close-modal")) return closeModal();
-  if (t.hasAttribute("data-toggle-pri")) { state.editPri = !state.editPri; renderSide(); if (state.editPri) setTimeout(() => $("#prioInput") && $("#prioInput").focus(), 0); return; }
+  if (t.hasAttribute("data-toggle-pri")) return setPriOpen(!state.priOpen);
+  if (t.hasAttribute("data-toggle-co")) {
+    state.coOpen = !state.coOpen;
+    $("#company").classList.toggle("expanded", state.coOpen);
+    t.setAttribute("aria-expanded", state.coOpen);
+    return;
+  }
+  if (t.hasAttribute("data-bv-interest")) return toast(`${icon("info", 18)}<span>The founder gets the buyer’s verified profile through Mermoz and decides whether to share their name.</span>`);
   if (t.dataset.rm) {
     const [p] = SELLER.priorities.splice(+t.dataset.rm, 1);
-    saveSeller(); renderAll(); ok(`Removed “${esc(p.t)}”`); return;
+    saveSeller(); rerank(); renderAll(); ok(`Removed “${esc(p.t)}”`); return;
   }
   if (t.dataset.fillComposer) {
     const box = $("#composerInput");
@@ -1935,12 +2330,18 @@ document.addEventListener("click", e => {
   }
 });
 
-document.addEventListener("change", e => {
-  const s = e.target.closest("[data-lvl]");
+document.addEventListener("input", e => {
+  const s = e.target.closest("[data-w]");
   if (!s) return;
-  SELLER.priorities[+s.dataset.lvl].level = s.value;
-  saveSeller();
-  renderAll();
+  const i = +s.dataset.w;
+  if (!liveStart) liveStart = snapshot();
+  clearTimeout(liveClear);
+  SELLER.priorities[i].weight = +s.value;
+  priRowUpdate(i);
+  liveUpdate();
+});
+document.addEventListener("change", e => {
+  if (e.target.closest("[data-w]")) commitWeights();
 });
 
 document.addEventListener("submit", e => {
@@ -1949,7 +2350,7 @@ document.addEventListener("submit", e => {
     const input = $("#prioInput");
     const t = input.value.trim();
     if (!t) return input.focus();
-    SELLER.priorities.push({ t, level: "important" });
+    SELLER.priorities.push({ t, weight: 5 });
     saveSeller(); renderAll();
     $("#prioInput") && $("#prioInput").focus();
     ok(`Added “${esc(t)}”. Mermoz will ask every buyer about it.`);
@@ -1978,7 +2379,8 @@ $("#resetBtn").onclick = () => {
   gen++;
   state = initialState();
   SELLER = clone(DEFAULT_SELLER);
-  try { localStorage.removeItem("releve-seller-v2"); } catch (e) {}
+  liveStart = null;
+  try { localStorage.removeItem(SELLER_KEY); localStorage.removeItem("releve-seller-v2"); } catch (e) {}
   closeModal(); closeDrawers(); renderAll(); ok("Demo reset");
 };
 
